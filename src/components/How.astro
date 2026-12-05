@@ -1,7 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import appIcon from '../assets/brand/app-icon.png';
-import dewai from '../assets/brand/dewai-face.png';
+import orb from '../assets/brand/dewai-orb.png';
 import frame from '../assets/device/iphone-18-pro-black.png';
 import { HOW, type Shop } from '../data/site';
 import { image } from '../lib/image';
@@ -11,7 +11,9 @@ import type { Lang } from '../i18n/lang';
 interface Props { lang: Lang }
 const t = COPY[Astro.props.lang].how;
 const renders = [HOW.shop.render, HOW.wardrobe.render, HOW.feed.render];
-const post = HOW.feed.post;
+const rooms = [HOW.shop.pieces, HOW.wardrobe.pieces, HOW.feed.pieces];
+// The one piece to buy in each room, if any: its black button is then the shop's, and "ask" joins "change | save" (TryOnScreen).
+const buys = [HOW.shop.buy, -1, HOW.feed.buy];
 // Real shops' first phone screens, in the order the phone swipes through them; the last one is shared.
 const shops = t.shops, pages = HOW.shop.pages, shared = pages[pages.length - 1];
 // What each page shows besides its words, as captured (2026-11-01): the jumper's seven colours with pink chosen, the
@@ -43,16 +45,19 @@ const ICON = {
   scan: ['M3 7V5a2 2 0 0 1 2-2h2', 'M17 3h2a2 2 0 0 1 2 2v2', 'M21 17v2a2 2 0 0 1-2 2h-2', 'M7 21H5a2 2 0 0 1-2-2v-2', 'M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0'],
   change: ['M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8', 'M21 3v5h-5', 'M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16', 'M8 16H3v5'],
   friends: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
-  up: ['m5 12 7-7 7 7', 'M12 19V5'], check: ['M20 6 9 17l-5-5'],
+  up: ['m5 12 7-7 7 7', 'M12 19V5'], check: ['M20 6 9 17l-5-5'], close: ['M18 6 6 18', 'm6 6 12 12'], out: ['M7 7h10v10', 'M7 17 17 7'],
+  store: ['m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7', 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8', 'M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4', 'M2 7h20', 'M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7'],
+  send: ['M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z', 'm21.854 2.147-10.94 10.939'],
+  dots: [], caret: ['m18 15-6-6-6 6'],
   ruler: ['M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z', 'm14.5 12.5 2-2', 'm11.5 9.5 2-2', 'm8.5 6.5 2-2', 'm17.5 15.5 2-2'],
   heart: ['M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'],
 };
 type Icon = keyof typeof ICON;
 // Circles the paths above leave out, per icon.
-const CIRCLES: Partial<Record<Icon, [number, number, number][]>> = { user: [[12, 7, 4]], cart: [[8, 21, 1], [19, 21, 1]], search: [[11, 11, 8]], zoom: [[11, 11, 8]], glasses: [[6, 15, 4], [18, 15, 4]], friends: [[9, 7, 4]], scan: [[12, 12, 1]], find: [[13, 15, 3]] };
+const CIRCLES: Partial<Record<Icon, [number, number, number][]>> = { dots: [[5, 12, 1], [12, 12, 1], [19, 12, 1]], user: [[12, 7, 4]], cart: [[8, 21, 1], [19, 21, 1]], search: [[11, 11, 8]], zoom: [[11, 11, 8]], glasses: [[6, 15, 4], [18, 15, 4]], friends: [[9, 7, 4]], scan: [[12, 12, 1]], find: [[13, 15, 3]] };
 const MENU_ICONS: Icon[] = ['translate', 'share', 'bookmark', 'bookmarkTo', 'find', 'zoom'];
 const ACTION_ICONS: Icon[] = ['copy', 'bookmark', 'glasses', 'down'];
-const TAB_ICONS: Icon[] = ['shirt', 'layers', 'history'];
+const TAB_ICONS: Icon[] = ['shirt', 'layers', 'bookmark'];
 const SHARE_ROW = MENU_ICONS.indexOf('share');
 // Each shop's header icons, right of its logo, as its phone site draws them.
 const NAV: Record<Shop, Icon[]> = { uniqlo: ['search', 'user', 'cart', 'menu'], arcteryx: ['search', 'user', 'bag', 'menu'], zara: ['bookmark', 'search'] };
@@ -145,41 +150,123 @@ const NAV: Record<Shop, Icon[]> = { uniqlo: ['search', 'user', 'cart', 'menu'], 
                   </div>
                 </div>
                 <div class="hsrc wardrobe app-screen">
+                  <!-- The wardrobe, view C (NavWardrobeC): search and select, the three segments, what is left to complete, the
+                       type words with their counts, then the pieces with their brand under them. -->
                   <div class="abar"><svg viewBox="0 0 24 24">{ICON.plus.map((d) => <path d={d} />)}</svg><b>{t.wardrobe.title}</b><i></i></div>
                   <div class="asearch"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />{ICON.search.map((d) => <path d={d} />)}</svg><span>{t.wardrobe.search}</span><svg viewBox="0 0 24 24">{ICON.sliders.map((d) => <path d={d} />)}</svg></span><span class="pill sel">{t.wardrobe.select}</span></div>
                   <div class="segs">{t.wardrobe.tabs.map((tab, k) => <span class={k === 0 ? 'on' : undefined}><svg viewBox="0 0 24 24">{ICON[TAB_ICONS[k]].map((d) => <path d={d} />)}</svg>{tab}</span>)}</div>
-                  <div class="grid">{HOW.wardrobe.grid.map((id) => (
-                    <span class:list={['tile', { hpk: HOW.wardrobe.picks.includes(id) }]}><Picture class="cutout" src={image(id)} formats={['avif', 'webp']} widths={[160, 260]} sizes="80px" alt="" loading="lazy" /><span class="tick"><svg viewBox="0 0 24 24">{ICON.check.map((d) => <path d={d} />)}</svg></span></span>
+                  <div class="wdone"><span class="wdthumbs">{HOW.wardrobe.grid.filter((piece) => piece.missing).map((piece) => <span><Picture class="cutout" src={image(piece.id)} formats={['avif', 'webp']} widths={[60, 120]} sizes="28px" alt="" loading="lazy" /></span>)}</span><b>{t.wardrobe.complete}</b><span class="wdfill">{t.wardrobe.fillIn}</span></div>
+                  <div class="wkinds">{(['all', 'outerwear', 'tops', 'bottoms', 'shoes', 'accessories'] as const).map((kind) => (
+                    <span class={kind === 'all' ? 'on' : undefined}>{t.wardrobe.kinds[kind]}<i>{kind === 'all' ? HOW.wardrobe.grid.length : HOW.wardrobe.grid.filter((piece) => piece.kind === kind).length}</i></span>
+                  ))}</div>
+                  <div class="grid">{HOW.wardrobe.grid.map((piece) => (
+                    <span class:list={['wpiece', { wpick: piece.id === HOW.wardrobe.start }]}>
+                      <span class="tile"><Picture class="cutout" src={image(piece.id)} formats={['avif', 'webp']} widths={[160, 260]} sizes="80px" alt="" loading="lazy" />{piece.fav && <span class="wfav"><svg viewBox="0 0 24 24"><path class="fill" d={ICON.heart[0]} /></svg></span>}{piece.missing && <span class="wdot"></span>}{piece.id === HOW.wardrobe.start && <span class="hring dark"></span>}</span>
+                      <span class="wbrand">{piece.brand}</span>
+                    </span>
                   ))}</div>
                   <div class="tabbar">
                     <span class="glass tabs"><span><svg viewBox="0 0 24 24">{ICON.home.map((d) => <path d={d} />)}</svg></span><span class="on"><svg viewBox="0 0 24 24">{ICON.shirt.map((d) => <path d={d} />)}</svg></span><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />{ICON.search.map((d) => <path d={d} />)}</svg></span><span class="me"></span></span>
-                    <span class="glass orb"><Image src={dewai} width={44} height={44} densities={[1, 2]} alt="" /></span>
+                    <span class="glass orb"><Image src={orb} width={38} height={38} densities={[2, 3]} alt="" /></span>
                   </div>
-                  <span class="htry" data-tap>{t.wardrobe.tryOn}<span class="hring"></span></span>
+                  <!-- The piece's page (NavPieceSheetC): its picture, brand first with Dewaï at the right, the outfits it is in,
+                       and one ink "wear it with…". -->
+                  <div class="wsheet">
+                    <span class="wgrab"></span>
+                    <div class="wsbar"><svg viewBox="0 0 24 24">{(CIRCLES.dots ?? []).map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}</svg><svg viewBox="0 0 24 24">{ICON.close.map((d) => <path d={d} />)}</svg></div>
+                    <span class="wspic"><Picture class="cutout" src={image(HOW.wardrobe.start)} formats={['avif', 'webp']} widths={[300, 600]} sizes="240px" alt="" loading="lazy" /><span class="wfav"><svg viewBox="0 0 24 24"><path class="fill" d={ICON.heart[0]} /></svg></span></span>
+                    <div class="wsid"><span><b>{HOW.wardrobe.grid.find((piece) => piece.id === HOW.wardrobe.start)?.brand}</b><span>{t.wardrobe.piece.name}</span></span><span class="dewai"><Image src={orb} width={28} height={28} densities={[2, 3]} alt="" /></span></div>
+                    <div class="wsin"><span class="wsthumbs">{renders.map((id) => <span><Picture src={image(id)} formats={['avif', 'webp']} widths={[60, 120]} sizes="30px" alt="" loading="lazy" /></span>)}</span><b>{t.wardrobe.piece.inOutfits}</b><svg viewBox="0 0 24 24">{ICON.right.map((d) => <path d={d} />)}</svg></div>
+                    <span class="wstry">{t.wardrobe.piece.wearWith}<span class="hring"></span></span>
+                  </div>
+                  <!-- The outfit maker (NavOutfitMaker): one row per type, the pick large in the middle and its neighbours small
+                       and faint at the edges; a row with nothing in it shows its word; "see it on me" at the foot. -->
+                  <div class="wmaker">
+                    <div class="wmbar"><svg viewBox="0 0 24 24">{ICON.close.map((d) => <path d={d} />)}</svg></div>
+                    <div class="wmrows">{HOW.wardrobe.maker.map((row) => (
+                      <div class:list={['wmrow', row.kind]} data-from={row.from} data-to={row.to}>
+                        {row.items.length
+                          ? <div class="wmtrack">{row.items.map((id, k) => <span class="wmitem" style={`--k:${k}`}><Picture class="cutout" src={image(id)} formats={['avif', 'webp']} widths={[200, 400]} sizes="120px" alt="" loading="lazy" /></span>)}</div>
+                          : <span class="wmword">{t.wardrobe.kinds[row.kind]}</span>}
+                      </div>
+                    ))}</div>
+                    <span class="wmsee" data-tap>{t.wardrobe.see}<span class="hring"></span></span>
+                  </div>
                 </div>
                 <div class="hsrc feed app-screen">
-                  <div class="fhead">
-                    <div class="abar"><svg viewBox="0 0 24 24">{ICON.plus.map((d) => <path d={d} />)}</svg><b>{t.feed.title}</b><svg viewBox="0 0 24 24">{ICON.chat.map((d) => <path d={d} />)}</svg></div>
-                    <div class="asearch"><span class="pill wide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />{ICON.search.map((d) => <path d={d} />)}</svg><span>{t.feed.search}</span></span></div>
-                    <div class="ftabs">{t.feed.tabs.map((tab, k) => <span class={k === 0 ? 'on' : undefined}>{tab}</span>)}</div>
-                  </div>
-                  <div class="fview"><div class="fscroll">{[...HOW.feed.scrolled, post, HOW.feed.next].map((item) => (
-                    <div class="fpost">
-                      <div class="who"><span class="avatar">{item.handle[0].toUpperCase()}</span><b>{item.handle}</b><span class="age">{item.age}</span><svg viewBox="0 0 24 24">{ICON.menu.map((d) => <path d={d} />)}</svg></div>
-                      <div class="post"><Picture src={image(item.image)} formats={['avif', 'webp']} widths={[400, 800]} sizes="262px" alt="" loading="lazy" />{item === post && <span class="glass scan" data-tap><svg viewBox="0 0 24 24">{ICON.scan.map((d) => <path d={d} />)}<circle cx="12" cy="12" r="1" /></svg><span class="hring dark"></span></span>}</div>
-                    </div>
+                  <div class="xhead"><span class="glass xsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />{ICON.search.map((d) => <path d={d} />)}</svg><span>{t.feed.search}</span></span></div>
+                  <div class="xview"><div class="xgrid">{HOW.feed.grid.map((id, k) => (
+                    <span class:list={['xt', { xpick: k === HOW.feed.opened }]}><Picture src={image(id)} formats={['avif', 'webp']} widths={[140, 280]} sizes="88px" alt="" loading="lazy" />{k === HOW.feed.opened && <span class="hring"></span>}</span>
                   ))}</div></div>
                   <div class="tabbar">
                     <span class="glass tabs"><span><svg viewBox="0 0 24 24">{ICON.home.map((d) => <path d={d} />)}</svg></span><span><svg viewBox="0 0 24 24">{ICON.shirt.map((d) => <path d={d} />)}</svg></span><span class="on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />{ICON.search.map((d) => <path d={d} />)}</svg></span><span class="me"></span></span>
-                    <span class="glass orb"><Image src={dewai} width={44} height={44} densities={[1, 2]} alt="" /></span>
+                    <span class="glass orb"><Image src={orb} width={38} height={38} densities={[2, 3]} alt="" /></span>
+                  </div>
+                  <!-- The post view (NavLookTall): it grows open from the tile tapped, and the posts after it follow one
+                       screen each, swiped up to the one tried. -->
+                  <div class="xposts"><div class="xtrack">{HOW.feed.posts.map((item, k) => {
+                    const words = t.feed.posts[k];
+                    return (
+                      <section class="xpost">
+                        <span class="xphoto">
+                          <Picture src={image(item.image)} formats={['avif', 'webp']} widths={[400, 800]} sizes="262px" alt="" loading="lazy" />
+                          <span class="xshade"></span>
+                          <span class="xwho"><span class="avatar">{item.handle[0].toUpperCase()}</span><b>{item.handle}</b><span class="age">{item.age}</span><span class="xfollow">{t.feed.follow}</span></span>
+                          <span class="xside">{(['heart', 'chat', 'bookmark', 'send'] as Icon[]).map((name, n) => (
+                            <span><svg viewBox="0 0 24 24">{ICON[name].map((d) => <path d={d} />)}</svg><i>{item.counts[n]}</i></span>
+                          ))}</span>
+                        </span>
+                        <svg class="xback" viewBox="0 0 24 24">{ICON.back.map((d) => <path d={d} />)}</svg>
+                        <div class="xmeta">
+                          <p>{words.caption}</p>
+                          {'items' in words && <span class="xacts"><span class="xtry" data-tap={k === HOW.feed.posts.length - 1 ? '' : undefined}>{t.feed.try}{k === HOW.feed.posts.length - 1 && <span class="hring dark"></span>}</span><span class="xitems">{words.items}<svg viewBox="0 0 24 24">{ICON.caret.map((d) => <path d={d} />)}</svg></span></span>}
+                        </div>
+                      </section>
+                    );
+                  })}</div>
+                    <!-- The post view keeps the tab bar, dark over the black (NavLookTall). -->
+                    <div class="tabbar dark">
+                      <span class="glass tabs"><span><svg viewBox="0 0 24 24">{ICON.home.map((d) => <path d={d} />)}</svg></span><span><svg viewBox="0 0 24 24">{ICON.shirt.map((d) => <path d={d} />)}</svg></span><span class="on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />{ICON.search.map((d) => <path d={d} />)}</svg></span><span class="me"></span></span>
+                      <span class="glass orb"><Image src={orb} width={38} height={38} densities={[2, 3]} alt="" /></span>
+                    </div>
                   </div>
                 </div>
                 {renders.map((id, i) => (
                   <div class:list={['hren', 'app-screen', { first: i === 0 }]}>
-                    <div class="abar"><svg viewBox="0 0 24 24">{ICON.down.map((d) => <path d={d} />)}</svg><b>{t.tryOn.title}</b><i></i></div>
-                    <div class="rcard"><Picture class="hrimg" src={image(id)} formats={['avif', 'webp']} widths={[400, 800]} sizes="262px" alt="" loading="lazy" /><span class="hsweep"></span></div>
-                    <div class="racts"><span class="pill out"><svg viewBox="0 0 24 24">{ICON.change.map((d) => <path d={d} />)}</svg>{t.tryOn.change}</span><span class="pill out round"><svg viewBox="0 0 24 24">{ICON.bookmark.map((d) => <path d={d} />)}</svg></span><span class="pill out round"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" />{ICON.friends.map((d) => <path d={d} />)}</svg></span></div>
-                    <span class="hin"><span class="field"><span class="hph">{t.tryOn.ask}</span><span class="htype"></span></span><span class="hsend"><svg viewBox="0 0 24 24">{ICON.up.map((d) => <path d={d} />)}</svg></span></span>
+                    <!-- The app's try-on room (NavMaking, NavTryOnRoom, Nav3OneItemToBuy): it rises from the bottom while the
+                         picture is made, then shows it whole in a box of its own shape, "change | save", the pieces, Dewaï's orb,
+                         and one ink button: "ask your friends", or, with one piece to buy, its shop's, "ask" then joining the row. -->
+                    <div class="rbar"><svg viewBox="0 0 24 24">{(CIRCLES.dots ?? []).map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}</svg><svg viewBox="0 0 24 24">{ICON.close.map((d) => <path d={d} />)}</svg></div>
+                    <div class="rview"><div class="rbody">
+                      <div class="rcard">
+                        <Picture class="hrimg" src={image(id)} formats={['avif', 'webp']} widths={[400, 800]} sizes="262px" alt="" loading="lazy" />
+                        <span class="hsweep"></span>
+                        <span class="rmaking"><span class="rspin"></span><b>{t.tryOn.making}</b></span>
+                      </div>
+                      <p class="rline">{t.tryOn.makingLine}</p>
+                      <span class="rbtns">
+                        <span><svg viewBox="0 0 24 24">{ICON.change.map((d) => <path d={d} />)}</svg>{t.tryOn.change}</span>
+                        <span><svg viewBox="0 0 24 24">{ICON.bookmark.map((d) => <path d={d} />)}</svg>{t.tryOn.save}</span>
+                        {buys[i] >= 0 && <span><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" />{ICON.friends.map((d) => <path d={d} />)}</svg>{t.tryOn.ask}</span>}
+                      </span>
+                      <div class="rrows">{rooms[i].map((garment, k) => {
+                        const row = t.tryOn.rooms[i][k];
+                        const size = <span class="rsize"><svg viewBox="0 0 24 24">{ICON.ruler.map((d) => <path d={d} />)}</svg>{row.size}</span>;
+                        return (
+                          <span class="rrow">
+                            <span class="rthumb"><Picture class="cutout" src={image(garment)} formats={['avif', 'webp']} widths={[100, 200]} sizes="44px" alt="" loading="lazy" /></span>
+                            {'from' in row
+                              ? <span class="rname"><span class="rtop"><b>{row.from}</b>{size}</span><span>{row.name}</span></span>
+                              : <span class="rname"><span>{row.name}</span><span class="rtop rmine">{t.tryOn.yours}{size}</span></span>}
+                            {'price' in row && <span class="rprice">{row.price}<svg viewBox="0 0 24 24">{ICON.out.map((d) => <path d={d} />)}</svg></span>}
+                          </span>
+                        );
+                      })}</div>
+                      <span class="dewai rdewai"><Image src={orb} width={28} height={28} densities={[2, 3]} alt="" /><span class="hring dark"></span></span>
+                    </div></div>
+                    <span class="rfoot"><span class="rgo"><span class="rkeep">{t.tryOn.keep}</span>{buys[i] >= 0
+                      ? <span class="rdone">{t.tryOn.buyAt} {(t.tryOn.rooms[i][buys[i]] as { from: string }).from}<i>{(t.tryOn.rooms[i][buys[i]] as { price: string }).price}</i><svg viewBox="0 0 24 24">{ICON.out.map((d) => <path d={d} />)}</svg></span>
+                      : <span class="rdone"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" />{ICON.friends.map((d) => <path d={d} />)}</svg>{t.tryOn.friends}</span>}</span></span>
                   </div>
                 ))}
                 <div class="status"><span>9:41</span><span class="sicons"><svg class="cell" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg><svg class="wifi" viewBox="0 0 24 24"><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.86a10 10 0 0 1 14 0" /><path d="M8.5 16.43a5 5 0 0 1 7 0" /><path d="M12 20h.01" /></svg><span class="battery"><span></span></span></span></div>
@@ -266,13 +353,13 @@ const NAV: Record<Shop, Icon[]> = { uniqlo: ['search', 'user', 'cart', 'menu'], 
   .hring.dark { box-shadow: 0 0 0 3px #0a0a0a; }
 
   /* The system's chrome: status bar and home indicator, as iOS 27 draws them on the iPhone 18 Pro. */
-  .status { position: absolute; left: 0; right: 0; top: 18px; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 34px 0 44px; font-family: -apple-system, BlinkMacSystemFont, var(--font-sans); font-size: 17px; font-weight: 600; pointer-events: none; }
+  .status { position: absolute; left: 0; right: 0; top: 18px; z-index: 9; display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 34px 0 44px; font-family: -apple-system, BlinkMacSystemFont, var(--font-sans); font-size: 17px; font-weight: 600; pointer-events: none; }
   .sicons { display: flex; align-items: center; gap: 7px; }
   .sicons .cell { width: 18px; height: 12px; fill: currentColor; stroke: none; }
   .sicons .wifi { width: 18px; height: 18px; stroke-width: 2.6; }
   .battery { width: 27px; height: 13px; padding: 2px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(10,10,11,.4); }
   .battery span { display: block; width: 80%; height: 100%; border-radius: 2px; background: currentColor; }
-  .home-bar { position: absolute; left: 50%; bottom: 8px; z-index: 5; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 3px; background: #0a0a0b; pointer-events: none; }
+  .home-bar { position: absolute; left: 50%; bottom: 8px; z-index: 9; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 3px; background: #0a0a0b; pointer-events: none; }
   /* Liquid Glass: frosted white, a hairline edge and a soft lift (iOS 27 captures). */
   .glass { background: rgba(255,255,255,.82); box-shadow: inset 0 0 0 1px rgba(10,10,11,.08), inset 0 1px 0 rgba(255,255,255,.9), 0 6px 20px rgba(10,10,11,.1); backdrop-filter: blur(16px) saturate(1.6); }
 
@@ -372,48 +459,160 @@ const NAV: Record<Shop, Icon[]> = { uniqlo: ['search', 'user', 'cart', 'menu'], 
   .segs span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 14px; color: rgba(10,10,11,.55); font-size: 15px; }
   .segs span.on { background: #fbfbfa; color: #0a0a0b; font-weight: 600; box-shadow: 0 1px 3px rgba(10,10,11,.1); }
   .segs svg { width: 18px; height: 18px; }
-  .grid { position: absolute; left: 20px; right: 20px; top: 244px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-  .tile { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 10px; background: #f1f1ef; box-shadow: inset 0 0 0 1px rgba(10,10,11,.08); }
+  /* View C: what is left to complete as one recessed card with its ink pill, the type words with their counts (the
+     chosen one underlined), then the pieces three across, each whole on its tile with its brand under it. */
+  .wdone { position: absolute; left: 20px; right: 20px; top: 240px; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 10px 0 12px; border-radius: 20px; background: rgba(10,10,11,.05); }
+  .wdone b { flex: 1; font-size: 15px; font-weight: 600; }
+  .wdthumbs { display: flex; }
+  .wdthumbs > span { position: relative; width: 30px; height: 38px; margin-left: -8px; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px #f4f4f2; }
+  .wdthumbs > span:first-child { margin-left: 0; }
+  .wdthumbs :global(img.cutout) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8%; background: none; }
+  .wdfill { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 18px; background: #0a0a0b; color: #fff; font-size: 14px; font-weight: 600; }
+  .wkinds { position: absolute; left: 20px; right: 0; top: 314px; display: flex; gap: 18px; height: 30px; overflow: hidden; white-space: nowrap; color: rgba(10,10,11,.6); font-size: 15px; }
+  .wkinds span { display: flex; align-items: baseline; gap: 5px; }
+  .wkinds span.on { color: #0a0a0b; box-shadow: inset 0 -2px 0 #0a0a0b; }
+  .wkinds i { font-style: normal; font-size: 12px; color: rgba(10,10,11,.45); }
+  .grid { position: absolute; left: 20px; right: 20px; top: 356px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; }
+  .wpiece { display: grid; gap: 6px; }
+  .wbrand { font-size: 12px; font-weight: 600; color: rgba(10,10,11,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wfav { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f4f4f2; }
+  .wfav svg { width: 12px; height: 12px; }
+  .wfav .fill, .wspic .fill { fill: #0a0a0b; stroke: none; }
+  .wdot { position: absolute; top: 8px; left: 8px; width: 10px; height: 10px; border-radius: 50%; background: #d69614; }
+  .tile { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 8px; background: #ebeae7; }
   .tile :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; --cutout-bg: none; }
-  .tick { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #0a0a0b; color: #fff; opacity: 0; transform: scale(.6); }
-  .tick svg { width: 14px; height: 14px; stroke-width: 3; }
+  /* A piece's page (NavPieceSheetC): a sheet over the wardrobe; the picture whole, brand first with Dewaï's orb at the
+     right, the outfits it is in, and one ink "wear it with…" at the foot. */
+  .wsheet { position: absolute; left: 0; right: 0; bottom: 0; top: 64px; z-index: 6; display: flex; flex-direction: column; padding: 8px 18px 34px; border-radius: 28px 28px 0 0; background: #f4f4f2; box-shadow: 0 -20px 60px rgba(10,10,11,.18); visibility: hidden; }
+  .wgrab { align-self: center; width: 38px; height: 5px; border-radius: 3px; background: rgba(10,10,11,.16); }
+  .wsbar { display: flex; justify-content: flex-end; gap: 14px; height: 40px; align-items: center; }
+  .wsbar svg { width: 24px; height: 24px; stroke-width: 1.8; }
+  .wsbar circle { fill: currentColor; stroke: none; }
+  .wspic { position: relative; height: 420px; border-radius: 20px; overflow: hidden; background: #ebeae7; }
+  .wspic :global(img.cutout) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; background: none; }
+  .wspic .wfav { top: 12px; right: 12px; }
+  .wsid { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+  .wsid > span:first-child { flex: 1; display: grid; gap: 2px; }
+  .wsid b { font-size: 20px; font-weight: 700; }
+  .wsid > span:first-child > span { color: rgba(10,10,11,.6); font-size: 15px; }
+  .wsin { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .wsin b { flex: 1; font-size: 14px; font-weight: 600; }
+  .wsin > svg { width: 18px; height: 18px; color: rgba(10,10,11,.5); }
+  .wsthumbs { display: flex; gap: 2px; }
+  .wsthumbs > span { position: relative; width: 30px; height: 40px; border-radius: 8px; overflow: hidden; background: #ebeae7; }
+  .wsthumbs :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .wstry, .wmsee { position: relative; display: grid; place-items: center; height: 52px; border-radius: 20px; background: #0a0a0b; color: #fff; font-size: 15px; font-weight: 700; }
+  .wstry { margin-top: auto; }
+  /* Dewaï's button (v281): the orb alone in a 44 pt grey circle. */
+  .dewai { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(10,10,11,.05); }
+  .dewai :global(img) { width: 28px; height: 28px; }
+  /* The outfit maker (NavOutfitMaker): a row per type in outfit order, the pick in the middle at full size, its neighbours
+     at 68 % and 32 % opacity, 172 pt out, so the screen's edges cut them; a row with nothing shows its quiet word. */
+  .wmaker { position: absolute; inset: 0; z-index: 7; background: #fff; visibility: hidden; }
+  .wmbar { position: absolute; right: 20px; top: 58px; }
+  .wmbar svg { width: 24px; height: 24px; stroke-width: 1.8; }
+  .wmrows { position: absolute; left: 0; right: 0; top: 100px; display: grid; gap: 8px; }
+  .wmrow { position: relative; overflow: hidden; display: grid; place-items: center; }
+  .wmrow.outerwear { height: 112px; } .wmrow.tops { height: 128px; } .wmrow.bottoms { height: 168px; } .wmrow.shoes { height: 84px; } .wmrow.accessories { height: 64px; }
+  .wmtrack { position: absolute; inset: 0; }
+  .wmitem { position: absolute; top: 0; bottom: 0; left: calc(50% - 92px + var(--k) * 172px); width: 184px; }
+  .wmitem :global(img.cutout) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 0; background: none; }
+  .wmword { color: rgba(10,10,11,.42); font-size: 15px; }
+  .wmsee { position: absolute; left: 20px; right: 20px; bottom: 34px; }
   .tabbar { position: absolute; left: 20px; right: 20px; bottom: 30px; display: flex; gap: 12px; height: 64px; }
   .tabbar .tabs { flex: 1; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; border-radius: 32px; }
   .tabbar .tabs > span { display: grid; place-items: center; width: 64px; height: 52px; border-radius: 26px; color: rgba(10,10,11,.45); }
   .tabbar .tabs > span.on { background: rgba(10,10,11,.07); color: #0a0a0b; }
   .tabbar .tabs > .me { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(160deg, #d9c7b8, #8c6f5e); }
   .orb { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; }
-  .orb :global(img) { width: 44px; height: 44px; }
-  .htry { position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #0a0a0b; color: #fff; font-weight: 600; opacity: 0; }
-  .ftabs { position: absolute; left: 0; right: 0; top: 176px; display: flex; gap: 32px; height: 44px; padding: 0 24px; box-shadow: 0 1px 0 rgba(10,10,11,.1); font-size: 18px; color: rgba(10,10,11,.45); }
-  .ftabs .on { color: #0a0a0b; box-shadow: 0 2px 0 #0a0a0b; }
-  /* The feed scrolls the way the app's does: its header slides away and the posts take the screen. */
-  .fhead { position: absolute; left: 0; right: 0; top: 0; height: 222px; background: #f4f4f2; }
-  .fview { position: absolute; left: 0; right: 0; top: 222px; bottom: 0; overflow: hidden; }
-  .fpost { position: relative; }
-  .who { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 24px; }
-  .avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0a0a0b; color: #fff; font-size: 14px; font-weight: 600; }
-  .age { margin-left: auto; color: rgba(10,10,11,.5); font-size: 14px; }
-  .post { position: relative; height: 520px; overflow: hidden; background: #e9e8e5; }
-  .post :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .scan { position: absolute; right: 18px; bottom: 20px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; }
+  .tabbar.dark .glass { background: rgba(36,36,40,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .tabbar.dark .tabs > span { color: rgba(255,255,255,.6); }
+  .tabbar.dark .tabs > span.on { background: rgba(255,255,255,.12); color: #fff; }
+  /* Dewaï: its own 64 pt glass circle beside the tabs, the kit's mascot at 38 pt. */
+  .orb :global(img) { width: 38px; height: 38px; }
+  /* Explore (NavExplore): the search field, then posts three across, edge to edge, in the app's 4:5. */
+  /* Explore's search (v266): a 36 pt glass capsule centred where the headers sit, pinned; the grid starts 8 under it and
+     scrolls beneath it. */
+  .xhead { position: absolute; left: 16px; right: 16px; top: 46px; z-index: 2; display: flex; height: 36px; }
+  .xsearch { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 18px; color: rgba(10,10,11,.55); font-size: 15px; }
+  .xsearch svg { width: 17px; height: 17px; }
+  .xview { position: absolute; inset: 0; overflow: hidden; }
+  .xgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-top: 90px; }
+  .xt { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #e9e8e5; }
+  .xt :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .xt .hring { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+  /* The post view (NavLookTall): one post a screen on black, the photo full width in 3:4; who posted it inside the photo's
+     foot at the left, the actions with their counts inside it at the right, then the caption, "try" and the items under it. */
+  .xposts { position: absolute; inset: 0; z-index: 4; overflow: hidden; border-radius: 0; background: #0a0a0b; visibility: hidden; }
+  .xtrack { position: absolute; left: 0; right: 0; top: 0; }
+  .xpost { position: relative; height: 874px; overflow: hidden; color: #fff; }
+  .xphoto { position: absolute; left: 0; right: 0; top: 118px; height: 536px; overflow: hidden; }
+  .xphoto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .xshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.45), rgba(10,10,11,0) 20%, rgba(10,10,11,0) 55%, rgba(10,10,11,.5)); }
+  .xback { position: absolute; left: 14px; top: 62px; width: 28px; height: 28px; stroke-width: 2; }
+  .xwho { position: absolute; left: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .xwho b { font-size: 16px; font-weight: 600; }
+  .xwho .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #0a0a0b; font-size: 13px; font-weight: 600; }
+  .xwho .age { font-family: var(--font-mono); font-size: 11px; opacity: .8; }
+  .xfollow { display: grid; place-items: center; height: 28px; margin-left: 2px; padding: 0 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); font-size: 14px; font-weight: 600; }
+  .xside { position: absolute; right: 8px; bottom: 14px; width: 44px; display: grid; justify-items: center; gap: 16px; }
+  .xside > span { display: grid; justify-items: center; gap: 4px; }
+  .xside svg { width: 26px; height: 26px; stroke-width: 1.7; }
+  .xside i { font-family: var(--font-mono); font-size: 11px; font-style: normal; line-height: 12px; }
+  .xmeta { position: absolute; left: 20px; right: 20px; top: 666px; display: grid; justify-items: start; gap: 14px; }
+  .xmeta p { margin: 0; font-size: 14px; line-height: 1.45; white-space: nowrap; }
+  .xacts { display: flex; align-items: center; gap: 6px; }
+  .xtry { position: relative; display: grid; place-items: center; height: 34px; padding: 0 36px; border-radius: 17px; background: #f4f4f2; color: #0a0a0b; font-size: 14px; font-weight: 700; }
+  .xitems { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+  .xitems svg { width: 16px; height: 16px; stroke-width: 2; }
 
-  /* The try-on in the app: the render on its light card, the actions and the stylist's field above the home bar. */
+  /* The try-on room. It scrolls under its bar and over its foot, as the app's does; the card takes the picture's own
+     3:4, so the picture fills it whole, with no band at its sides and nothing cut (founder, 2026-12-04). */
   .hren { opacity: 0; visibility: hidden; }
   .hren.first { opacity: 1; visibility: visible; }
-  .rcard { position: absolute; left: 16px; right: 16px; top: 108px; height: 548px; border-radius: 28px; overflow: hidden; background: #e9e8e5; }
-  .rcard :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-  .racts { position: absolute; left: 16px; right: 16px; top: 670px; display: flex; gap: 8px; }
-  .racts .out { flex: 1; justify-content: center; height: 50px; background: none; box-shadow: inset 0 0 0 1px rgba(10,10,11,.2); font-size: 16px; }
-  .racts .round { flex: none; width: 50px; padding: 0; }
-  .racts svg { width: 20px; height: 20px; }
-  .hin { position: absolute; left: 16px; right: 16px; bottom: 34px; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 7px 0 20px; border-radius: 26px; background: rgba(10,10,11,.05); font-size: 16px; }
-  .field { position: relative; flex: 1; min-width: 0; height: 22px; line-height: 22px; }
-  .hph { position: absolute; inset: 0; color: rgba(10,10,11,.45); white-space: nowrap; }
-  .htype { position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #0a0a0b; }
-  .hsend { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: rgba(10,10,11,.4); }
-  .hsend svg { width: 20px; height: 20px; stroke-width: 2.2; }
+  .rbar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; justify-content: flex-end; gap: 22px; height: 104px; padding: 58px 20px 0; background: linear-gradient(180deg, #f4f4f2 82%, rgba(244,244,242,0)); }
+  .rbar svg { width: 26px; height: 26px; stroke-width: 1.8; }
+  .rbar circle { fill: currentColor; stroke: none; }
+  .rview { position: absolute; inset: 0; overflow: hidden; }
+  .rbody { position: absolute; left: 20px; right: 20px; top: 98px; display: grid; }
+  .rcard { position: relative; justify-self: center; height: 392px; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; background: #e6e5e1; }
+  .rcard :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* While the picture is made (NavMaking): the card holds a spinner and its words; the line under it says it goes on. */
+  .rmaking { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; opacity: 0; }
+  .rmaking b { font-size: 19px; font-weight: 600; }
+  .rspin { width: 52px; height: 52px; border-radius: 50%; border: 3px solid rgba(10,10,11,.12); border-top-color: #0a0a0b; }
+  /* The line and the two buttons share the row under the card: one while the picture is made, the other once it shows. */
+  .rcard { grid-area: 1 / 1; }
+  .rline, .rbtns { grid-area: 2 / 1; margin-top: 8px; }
+  .rrows { grid-area: 3 / 1; }
+  .rline { align-self: center; margin-bottom: 0; color: rgba(10,10,11,.62); font-size: 13px; text-align: center; white-space: nowrap; opacity: 0; }
+  .rbtns { display: flex; }
+  .rbtns > span { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; font-size: 15px; font-weight: 600; }
+  .rbtns svg { width: 19px; height: 19px; stroke-width: 1.8; }
+  .rrows { display: grid; margin-top: 10px; }
+  .rrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; box-shadow: inset 0 1px 0 rgba(10,10,11,.08); }
+  /* Each piece whole on its tile, as the wardrobe shows it (NavTryOnRoom: 44 by 58, the piece at 84%). */
+  .rthumb { position: relative; flex: none; width: 44px; height: 58px; border-radius: 8px; overflow: hidden; background: #f3f3f3; }
+  .rthumb :global(img.cutout) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8%; background: none; }
+  .rname { flex: 1; min-width: 0; display: grid; gap: 3px; font-size: 14px; }
+  .rname > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rtop { display: flex; align-items: center; gap: 10px; }
+  .rtop b { font-weight: 700; }
+  .rmine { color: rgba(10,10,11,.62); }
+  .rsize { display: inline-flex; align-items: center; gap: 4px; color: rgba(10,10,11,.62); }
+  .rsize svg { width: 12px; height: 12px; stroke-width: 2; }
+  .rprice { display: inline-flex; align-items: center; gap: 3px; font-size: 15px; font-weight: 600; }
+  .rprice svg { width: 16px; height: 16px; stroke-width: 2; opacity: .55; }
+  .rdewai { grid-area: 4 / 1; justify-self: start; margin: 12px 0 140px; }
   .hsweep { position: absolute; left: 0; right: 0; top: 100%; height: 140px; margin-top: -70px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.7) 50%, rgba(255,255,255,0)); opacity: 0; }
+  /* The foot: one ink button over a fade of the paper; "keep browsing" while the picture is made, then the room's action. */
+  .rfoot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 26px 20px 30px; background: linear-gradient(180deg, rgba(244,244,242,0), #f4f4f2 32%); }
+  .rgo { position: relative; display: grid; height: 52px; border-radius: 20px; background: #0a0a0b; color: #fff; font-size: 16px; font-weight: 600; }
+  .rgo > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .rgo svg { width: 20px; height: 20px; }
+  .rgo i { margin-left: .35em; font-style: normal; font-weight: 400; }
+  .rgo i + svg { width: 16px; height: 16px; opacity: .7; }
+  .rkeep { opacity: 0; }
 
   .hpop { position: absolute; inset: 0; pointer-events: none; }
   .hpop > * { opacity: 0; visibility: hidden; }

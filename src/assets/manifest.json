@@ -1275,5 +1275,186 @@
    "retrieved": "2026-11-01"
   },
   "made": "the shop's packshot as published, resized, JPEG"
+ },
+ "feed-w-market": {
+  "id": "feed-w-market",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 163,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 163
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1535
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Black, short natural curls. She walks through a Sunday flower market in Paris carrying a small bunch of tulips, smiling to herself. Outfit: a camel wool coat open over a grey crew-neck knit, straight dark jeans, white leather sneakers. Soft morning light. The whole outfit shows from head to shoes."
+ },
+ "feed-m-bridge": {
+  "id": "feed-m-bridge",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 161,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 161
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1533
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a man in his early thirties, Black, short beard, close-cropped hair. He stands on a stone bridge over the Seine, looking at the river. Outfit: a navy cotton chore jacket over a white tee, olive pleated trousers, brown leather boots. Golden-hour light. The whole outfit shows from head to shoes."
+ },
+ "feed-w-terrace": {
+  "id": "feed-w-terrace",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 166,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 166
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1538
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her mid-twenties, South Asian, long dark hair in a loose braid. She sits sideways on a caf\u00e9 terrace chair, legs crossed, coffee on the small round table. Outfit: a cream cable-knit cardigan, a brown pleated midi skirt, dark brown loafers. Overcast daylight. The whole outfit shows from head to shoes."
+ },
+ "feed-m-stairs": {
+  "id": "feed-m-stairs",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 164,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 164
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1536
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a man in his mid-twenties, Korean, black hair falling over the forehead. He walks down the stairs of an old Paris metro entrance, glancing to the side. Outfit: a black nylon bomber jacket over a grey hoodie, black wide trousers, chunky grey running trainers. Cloudy daylight. The whole outfit shows from head to shoes."
+ },
+ "feed-w-hallway": {
+  "id": "feed-w-hallway",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 166,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 166
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1538
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her early thirties, Latina, chin-length dark bob. A mirror selfie in a bright apartment hallway with wooden floors, phone in front of her chest. Outfit: a blue-and-white striped cotton shirt tucked in, light-wash barrel-leg jeans, red ballet flats. Daylight from a window. The whole outfit shows from head to shoes."
+ },
+ "feed-m-park": {
+  "id": "feed-m-park",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 172,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 172
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1544
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a man in his mid-fifties, white, short grey hair, clean-shaven. He walks along a gravel path in a Paris park with autumn trees, hands in his pockets. Outfit: a navy wool overcoat, a charcoal roll-neck knit, grey flannel trousers, dark brown suede chelsea boots. Soft autumn light. The whole outfit shows from head to shoes."
+ },
+ "feed-w-steps": {
+  "id": "feed-w-steps",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 169,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 169
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1541
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Middle Eastern, wearing a soft beige hijab. She sits on wide stone museum steps, one knee up, looking at the camera with a small smile. Outfit: a long stone-coloured trench coat, a white tee, wide ecru trousers, white sneakers. Bright overcast light. The whole outfit shows from head to shoes."
+ },
+ "feed-w-gallery": {
+  "id": "feed-w-gallery",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 170,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 170
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1542
+  },
+  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her early sixties, white, silver hair in a low bun, small round glasses. She stands in a white-walled art gallery, looking at a painting out of frame. Outfit: a black single-breasted blazer, a white tee, black straight-leg trousers, black leather loafers. Soft gallery light. The whole outfit shows from head to shoes."
+ },
+ "g-black-satin-skirt": {
+  "id": "g-black-satin-skirt",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "high",
+  "usage": {
+   "input_tokens": 93,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 93
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1465
+  },
+  "prompt": "Product packshot for an online shop: a long black satin slip skirt, bias cut, falling to mid-calf, with a narrow elastic waistband, shown flat-front as on an invisible mannequin, perfectly centred and upright, the whole skirt visible with generous empty margin all around. Soft studio light, gentle sheen on the satin. Transparent background, no hanger, no model, no mannequin visible, no text, no logo, no label.",
+  "made": "generated as a packshot on a transparent background, trimmed, alpha WebP"
  }
 }

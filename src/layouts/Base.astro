@@ -4,6 +4,7 @@ import '../styles/base.css';
 import { LINKS, SITE } from '../data/site';
 import { COPY } from '../i18n/copy';
 import { LANGS, localize, type Lang } from '../i18n/lang';
+import { BOOT } from '../lib/boot';
 
 // `path` is language-neutral ("/", "/legal"): the page exists at that path in English and under /fr in French.
 interface Props { lang: Lang; path: string; title?: string; description?: string; noindex?: boolean; nofollow?: boolean }
@@ -45,6 +46,7 @@ const graph = {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script is:inline set:html={BOOT}></script>
     <meta name="theme-color" content="#000000">
     <title>{title}</title>
     <meta name="description" content={description}>

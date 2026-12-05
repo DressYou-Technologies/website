@@ -76,7 +76,7 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
         <div class="ftitle"><h3>{t.friend.title}</h3><p>{t.friend.text}</p></div>
         <div class="fslot" aria-hidden="true">
           <ul class="fpicker">{FRIENDS.map((friend, k) => (
-            <li class="fp" data-friend={k}><span class="fpface"><Image src={image(friend.photo)} width={40} height={40} densities={[1, 2]} alt="" loading="lazy" /><span class="fpcheck"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="ftap"></span></span><span class="fpname">{friend.name}</span></li>
+            <li class="fp" data-friend={k} data-asked={FRIEND_ROUNDS[0].asked.includes(k) ? '' : undefined}><span class="fpface"><Image src={image(friend.photo)} width={40} height={40} densities={[1, 2]} alt="" loading="lazy" /><span class="fpcheck"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fpwait"><i></i><i></i><i></i></span><span class="ftap"></span></span><span class="fpname">{friend.name}</span></li>
           ))}</ul>
           {FRIEND_ROUNDS.map((round, r) => (
             <ul class:list={['fwho', { first: r === 0 }]} data-round={r}>{round.asked.map((f) => (
@@ -232,9 +232,39 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
   .fthumb :global(img), .fimg :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .votes { position: absolute; left: 50%; bottom: -13px; z-index: 3; display: flex; padding-left: 7px; transform: translateX(-50%); }
   .votes :global(img.fvote) { width: 26px; height: 26px; margin-left: -7px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #151517; }
+  /* Stacked (below 1100 px) the card reads like the two above it: the demo first, the caption under it. The demo keeps one
+     frame for the whole round: the looks at one size, then one row under them that is in turn the button, the friends to
+     ask, and the same friends voting (a badge on each face), so nothing jumps and no space waits empty. */
+  .fpwait { position: absolute; right: -6px; bottom: -3px; display: flex; align-items: center; gap: 2px; height: 17px; padding: 0 4px; border-radius: 999px; background: #f4f4f2; box-shadow: 0 0 0 2px #151517; opacity: 0; }
+  .fpwait i { width: 3px; height: 3px; border-radius: 50%; background: #0a0a0a; }
+  @media (max-width: 1099.98px) {
+    .friend { container-type: inline-size; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "stage" "slot" "title"; gap: 20px; padding: clamp(24px, 4vw, 32px) 28px 28px; }
+    .ftitle { margin-top: 4px; }
+    .ftitle h3 { max-width: 16ch; font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+    .ftitle p { max-width: 40ch; font-size: 1rem; }
+    /* Four looks in one row, each as tall as one of the two picked, so the two simply stay while the others leave. */
+    .fstage { min-height: 0; height: min(calc((25cqw - 7.5px) * 1.7 + 14px), 394px); }
+    .fpick4 { grid-template-columns: repeat(4, auto); justify-content: center; }
+    .fthumb { height: calc(100cqh - 14px); }
+    .fslot { grid-template-rows: 64px; min-height: 0; }
+    .fwho { display: none; }
+    .fpicker { grid-area: 1 / 1; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-self: center; width: min(100%, 420px); }
+    .fsend { grid-area: 1 / 1; justify-self: center; align-self: center; }
+    /* Without motion: the first round's friends asked, each with their tick, in place of the button. */
+    :global(html:not(.motion)) .fpicker { visibility: visible; }
+    :global(html:not(.motion)) .fsend { visibility: hidden; }
+    :global(html:not(.motion)) .fp:not([data-asked]) { opacity: .2; }
+    :global(html:not(.motion)) .fp[data-asked] .fpcheck { opacity: 1; }
+  }
+  /* Phones: four looks in a row would be too small to read, so the round starts with the two already picked, as large
+     as the width allows. */
   @media (max-width: 599.98px) {
-    .friend { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 300px auto; grid-template-areas: "title" "stage" "slot"; }
-    .fslot { min-height: 170px; }
+    .friend { padding: 24px 20px 26px; }
+    .ftitle { padding: 0 4px; }
+    .fstage { height: calc((50cqw - 6px) * 1.7 + 14px); }
+    .fduo { gap: 12px; }
+    .fopt { height: min(100%, (50cqw - 6px) * 1.7); }
+    .fpick4 { display: none; }
   }
   /* The friends' pick: a hairline round the look and a small check, set with one press, like selecting a photo. */
   .fpick { position: absolute; inset: -5px; z-index: 2; border-radius: 23px; box-shadow: 0 0 0 1.5px #f4f4f2; pointer-events: none; }
