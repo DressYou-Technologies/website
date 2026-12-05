@@ -5,7 +5,8 @@ import * as site from '../src/data/site.ts';
 
 const ASSETS = new URL('../src/assets/', import.meta.url);
 const GROUPS = ['people', 'feed', 'garments', 'shops'];
-const MODEL = 'gpt-image-2.5-sunburst';
+// The product's image model: 2.5 made the first masters, 2.6 the Explore posts and the skirt added on 2026-12-04.
+const MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.6-sunburst'];
 const WALL_COLUMNS = 9;
 const WALL_ROWS = 3;
 // Founder, 2026-10-30: the hero shows studio renders of 27 different people, women and men within one of each other,
@@ -43,7 +44,7 @@ test('every image id in the data exists as a master', () => {
 test('every master has a manifest entry: its model, or the shop, product and photo it comes from', () => {
   for (const id of masters.keys()) {
     const { model, source } = manifest[id] ?? {};
-    assert.ok(model === MODEL || (source?.brand && source.product && /^https:/.test(source.productUrl) && /^https:/.test(source.imageUrl)), id);
+    assert.ok(MODELS.includes(model) || (source?.brand && source.product && /^https:/.test(source.productUrl) && /^https:/.test(source.imageUrl)), id);
   }
 });
 
@@ -92,7 +93,8 @@ test('each outfit piece comes from its row', () => {
 });
 
 test("the feed story's render wears the post's look", () => {
-  assert.equal(site.HOW.feed.post.image, 'feed-w-shirt');
+  assert.equal(site.HOW.feed.posts.at(-1).image, 'feed-w-shirt');
+  assert.equal(site.HOW.feed.posts[0].image, site.HOW.feed.grid[site.HOW.feed.opened], 'the post opened is the tile tapped');
   assert.equal(site.HOW.feed.render, 'render-w-shirt');
   assert.deepEqual(site.LOOK_PIECES, ['g-black-cap', 'g-trench', 'g-white-tank', 'g-barrel-jeans', 'g-brown-boots']);
 });

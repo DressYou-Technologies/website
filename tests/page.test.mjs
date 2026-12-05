@@ -101,8 +101,8 @@ const THEIR_WORDS = /^how\.(shops|safari)\b/;
 
 // Everything but the stylist's lines is lowercase like the app, names apart (founder, 2026-11-17). Search titles, size
 // letters and the document pages keep their capitals.
-const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit|style)\b/;
-const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|QR|English)\b/g;
+const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit|style)\b|^how\.tryOn\.rooms\.\d+\.\d+\.size\b/;
+const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Arket|QR|English)\b/g;
 test('the site writes in lowercase like the app, apart from what the stylist says', () => {
   for (const lang of LANGS) {
     const said = new Set(stylistLines(lang));
@@ -596,6 +596,11 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   const headersFor = (source) => Object.fromEntries((config.headers.find((h) => h.source === source)?.headers ?? []).map((h) => [h.key.toLowerCase(), h.value]));
   const all = headersFor('/(.*)');
   const csp = all['content-security-policy'] ?? '';
+  // The one inline script, the head's boot, runs by its hash: the page's copy and the policy's must agree.
+  const { BOOT } = await import('../src/lib/boot.ts');
+  const { createHash } = await import('node:crypto');
+  assert.ok(home.en.includes(`<script>${BOOT}</script>`), 'the boot script is inlined as is');
+  assert.ok(csp.includes(`'sha256-${createHash('sha256').update(BOOT).digest('base64')}'`), 'the policy allows the boot script');
   for (const directive of ["default-src 'self'", "script-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"]) assert.ok(csp.includes(directive), directive);
   assert.equal(all['x-content-type-options'], 'nosniff');
   assert.equal(all['referrer-policy'], 'strict-origin-when-cross-origin');

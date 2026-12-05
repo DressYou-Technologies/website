@@ -1,5 +1,7 @@
 export const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 export const WIDE_QUERY = '(min-width: 900px)';   // where the styles' narrow layouts end (max-width: 899.98px)
+export const STACKED_QUERY = '(max-width: 1099.98px)';   // the bento's cards stack full width (More.astro)
+export const PHONE_QUERY = '(max-width: 599.98px)';
 export const SHORT_QUERY = '(orientation: landscape) and (max-height: 499.98px)';   // a phone held sideways (How.astro, Header.astro)
 export const HEADER_FOLD_AT = 80;          // px scrolled before the header becomes a pill
 export const HEADER_AWAY_STEP = 6;         // px scrolled one way before the phone header leaves or returns: less is a finger's tremor

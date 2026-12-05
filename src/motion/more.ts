@@ -129,25 +129,28 @@ function feed(tile: HTMLElement, ctx: gsap.Context) {
 
 // Each round: the person picks two of the looks and taps "Ask friends", which gives way to their friends; they choose
 // three, those friends vote and their photos land under the look they chose, then the pick clicks into place.
-// A woman's round, then a man's, on a loop, each step fading into the next.
+// A woman's round, then a man's, on a loop, each step fading into the next. Stacked, the friends stay in their row and
+// a badge on each face shows their vote coming; on a phone the round starts with the two looks already picked.
 const THUMB_EDGE = '0 0 0 0px #f4f4f2, 0 14px 30px rgba(0,0,0,.4)', THUMB_PICKED = '0 0 0 2px #f4f4f2, 0 14px 30px rgba(0,0,0,.4)';
 const PICK_SECONDS = .6, CHOOSE_SECONDS = .55, VOTE_SECONDS = .6, HOLD_SECONDS = 2.4;
 const UNCHOSEN = .35;   // a friend not yet chosen stays in the shade
+const NOT_ASKED = .2;   // stacked, the friends left out step back once the others are asked
 function press(loop: gsap.core.Timeline, el: Element, tap: Element, at: number) {
   loop.to(el, { scale: .93, duration: .09, ease: 'power2.in' }, at)
     .to(el, { scale: 1, duration: .32, ease: 'power3.out' }, at + .09)
     .fromTo(tap, { scale: .4, opacity: .9 }, { scale: 1.8, opacity: 0, duration: .5, ease: 'power2.out', immediateRender: false }, at);
 }
 function friends(card: HTMLElement, ctx: gsap.Context) {
+  const stacked = ctx.conditions?.stacked === true, phone = ctx.conditions?.phone === true;
   const send = one(card, '.fsend'), picker = one(card, '.fpicker'), people = all(picker, '.fp'), rounds = all(card, '.fround');
   const lists = all(card, '.fwho');
   const loop = gsap.timeline({ repeat: -1, paused: true });
   const reset = (round: HTMLElement, list: HTMLElement, t: number) => loop
-    .set(one(round, '.fpick4'), { autoAlpha: 1 }, t)
+    .set(one(round, '.fpick4'), { autoAlpha: phone ? 0 : 1 }, t)
     .set(all(round, '.fthumb'), { autoAlpha: 1, scale: 1, boxShadow: THUMB_EDGE }, t)
     .set(all(round, '.ftick'), { autoAlpha: 0, scale: .5 }, t)
-    .set(one(round, '.fduo'), { autoAlpha: 0 }, t)
-    .set(all(round, '.fopt'), { autoAlpha: 0, y: 16 }, t)
+    .set(one(round, '.fduo'), { autoAlpha: phone ? 1 : 0 }, t)
+    .set(all(round, '.fopt'), { autoAlpha: phone ? 1 : 0, y: phone ? 0 : 16 }, t)
     .set(all(round, '.fvote'), { autoAlpha: 0, y: -10, scale: .5 }, t)
     .set(one(round, '.fpick'), { opacity: 0, scale: 1.03 }, t)
     .set(one(round, '.fcheck'), { opacity: 0, scale: .6 }, t)
@@ -161,9 +164,9 @@ function friends(card: HTMLElement, ctx: gsap.Context) {
   let t = 0;
   rounds.forEach((round, r) => {
     const list = lists[r], rows = all(list, '.fw');
-    loop.set(people, { opacity: UNCHOSEN }, t).set(all(picker, '.fpcheck'), { opacity: 0, scale: .5 }, t);
+    loop.set(people, { opacity: UNCHOSEN }, t).set(all(picker, '.fpcheck, .fpwait'), { opacity: 0, scale: .5 }, t);
     // The person taps the two looks they hesitate between.
-    const thumbs = all(round, '.fthumb'), chosen = thumbs.filter((thumb) => thumb.classList.contains('chosen'));
+    const thumbs = all(round, '.fthumb'), chosen = phone ? [] : thumbs.filter((thumb) => thumb.classList.contains('chosen'));
     chosen.forEach((thumb, k) => {
       const at = t + .8 + k * PICK_SECONDS;
       press(loop, thumb, one(thumb, '.ftap'), at);
@@ -187,17 +190,30 @@ function friends(card: HTMLElement, ctx: gsap.Context) {
       loop.to(person, { opacity: 1, duration: .2 }, at + .05)
         .to(one(person, '.fpcheck'), { opacity: 1, scale: 1, duration: .25, ease: 'power3.out' }, at + .08);
     });
-    // Sent: the picker fades to the three friends asked, each "voting…".
+    // Sent: the picker fades to the three friends asked, each "voting…". Stacked, the row stays: the others step back
+    // and each tick gives way to a "voting" badge.
     const go = sent + 1.3 + asked.length * CHOOSE_SECONDS + .4;
-    loop.to(picker, { autoAlpha: 0, y: -8, duration: .3, ease: 'power2.in' }, go)
-      .fromTo(list, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out', immediateRender: false }, go + .3)
-      .to(all(list, '.fwait'), { autoAlpha: 1, duration: .2, stagger: .1 }, go + .4);
+    const badge = (f: number, cls: string) => one(people[f], cls);
+    if (stacked) {
+      loop.to(people.filter((_, f) => !asked.includes(f)), { opacity: NOT_ASKED, duration: .3, ease: 'power2.out' }, go)
+        .to(asked.map((f) => badge(f, '.fpcheck')), { opacity: 0, scale: .5, duration: .15, ease: 'power2.in' }, go + .1)
+        .to(asked.map((f) => badge(f, '.fpwait')), { opacity: 1, scale: 1, duration: .25, stagger: .1, ease: 'back.out(2)' }, go + .25);
+    } else {
+      loop.to(picker, { autoAlpha: 0, y: -8, duration: .3, ease: 'power2.in' }, go)
+        .fromTo(list, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out', immediateRender: false }, go + .3)
+        .to(all(list, '.fwait'), { autoAlpha: 1, duration: .2, stagger: .1 }, go + .4);
+    }
     // Each votes: "voting…" turns into a tick and their photo lands under the look they chose.
     rows.forEach((row, k) => {
       const at = go + 1.1 + k * VOTE_SECONDS;
-      loop.to(one(row, '.fwait'), { autoAlpha: 0, duration: .15 }, at)
-        .to(one(row, '.fdone'), { autoAlpha: 1, scale: 1, duration: .25, ease: 'power3.out' }, at + .05)
-        .to(one(round, `.fvote[data-friend="${asked[k]}"]`), { autoAlpha: 1, y: 0, scale: 1, duration: .35, ease: 'power3.out' }, at + .05);
+      if (stacked) {
+        loop.to(badge(asked[k], '.fpwait'), { opacity: 0, scale: .5, duration: .15, ease: 'power2.in' }, at)
+          .to(badge(asked[k], '.fpcheck'), { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.5)' }, at + .05);
+      } else {
+        loop.to(one(row, '.fwait'), { autoAlpha: 0, duration: .15 }, at)
+          .to(one(row, '.fdone'), { autoAlpha: 1, scale: 1, duration: .25, ease: 'power3.out' }, at + .05);
+      }
+      loop.to(one(round, `.fvote[data-friend="${asked[k]}"]`), { autoAlpha: 1, y: 0, scale: 1, duration: .35, ease: 'power3.out' }, at + .05);
     });
     // The pick clicks: a short press, the hairline and the check set in, the other look steps back.
     const end = go + 1.1 + rows.length * VOTE_SECONDS + .2, win = one(round, '.fwin');
@@ -208,7 +224,7 @@ function friends(card: HTMLElement, ctx: gsap.Context) {
       .to(all(round, '.fimg').filter((look) => look !== win), { opacity: .45, duration: .5, ease: 'power2.out' }, end + .14);
     // Hand over: the round and its friends fade out, the next round fades in with its button.
     const swap = end + HOLD_SECONDS, next = rounds[(r + 1) % rounds.length];
-    loop.to([round, list], { autoAlpha: 0, y: -10, duration: .4, ease: 'power2.in' }, swap);
+    loop.to([round, stacked ? picker : list], { autoAlpha: 0, y: -10, duration: .4, ease: 'power2.in' }, swap);
     reset(round, list, swap + .45);
     loop.set(round, { y: 0 }, swap + .45)
       .fromTo(next, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power3.out', immediateRender: false }, swap + .4)

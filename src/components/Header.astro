@@ -15,7 +15,7 @@ const { lang, path } = Astro.props;
 const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
 ---
 <header class="top">
-  <a class="brand" href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" /></a>
+  <a class="brand" href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" loading="eager" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" loading="eager" /></a>
   <div class="bar">
     <GetLink kind="extension" class="hdr-ext"><DownloadIcon size={16} />{t.get.extension}</GetLink>
     <LangSwitch lang={lang} path={path} class="hdr-langs" />
