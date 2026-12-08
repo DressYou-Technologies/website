@@ -1,30 +1,30 @@
-Version 2026-12, effective 1 December 2026
+Version 2026-12, effective 8 December 2026
 
 ## 1. The service and these terms
 
 DressYou lets you organise your clothes, see garments on a generated image of yourself, get size answers and outfit suggestions, ask friends for their opinion, and post photographs of your outfits. It is operated by the company named in the [legal notice](/legal). These terms apply to the DressYou apps for iOS and Android, the browser extension, the website dressyouapp.com and the pages opened from an ask link.
 
-You accept these terms when you create your account, and DressYou records the version you accepted and the date. They are separate from the [privacy notice](/legal/privacy), which explains how DressYou processes your data, and from the consents DressYou asks for on their own; accepting these terms never authorises optional processing.
+You accept these terms before you start, and DressYou records the version you accepted and the date. They are separate from the [privacy notice](/legal/privacy), which explains how DressYou processes your data, and from the consents DressYou asks for on their own; accepting these terms never authorises optional processing.
 
 Sections 6 and 7 cover renders, the paid tier and purchases.
 
 ## 2. Who can use DressYou
 
-DressYou is for people aged 18 or over, in the countries where it is offered: France and the other countries of the European Union. DressYou checks that you're 18 or older before you use the app. On an iPhone with iOS 26 or later, DressYou asks Apple whether you're 18 or older, and refuses anyone under 18. On an older iPhone, or if you decline Apple's prompt, your own declaration that you're 18 or older stands.
+DressYou is for people aged 18 or over, in the countries where it is offered: France and the other countries of the European Union. You confirm that you're 18 or older before you start.
 
 ## 3. Your account
 
-You create an account before body capture and your first try-on. You sign in with your email address and a password, or with Sign in with Apple, and you can add passkeys and two-step verification. Use only your own account and keep its sign-in methods secure. In the app you can see where you are signed in, sign out a device or a linked browser, and sign out everywhere else. If you think someone else has used your account, tell DressYou at support@dressyouapp.com.
+You can make your twin and add pieces before creating an account. What you make is deleted 7 days after you start, unless you create your account. You sign in with your email address and a password, or with Sign in with Apple, and you can add passkeys and two-step verification. Use only your own account and keep its sign-in methods secure. In the app you can see where you are signed in, sign out a device or a linked browser, and sign out everywhere else. If you think someone else has used your account, tell DressYou at support@dressyouapp.com.
 
 ## 4. Body capture and your twin
 
-Body capture takes photographs of you, with the app's camera or from your photo library: the first front, the second back, and any further ones as appearance context. All of them go to the image provider to make your twin. Before you send them, you confirm that you are 18 or over and that they show only you. Never capture or import photographs of another person.
+Body capture takes a front photograph of you, with the app's camera or from your photo library. It goes to the image provider to make your twin. Before you send it, you confirm that you are 18 or over and that it shows only you. Never capture or import photographs of another person.
 
 Capture refuses a photograph that shows more than one person, does not show a whole body, is below the quality needed, or shows nudity, underwear or swimwear, and guides you to try again.
 
-DressYou makes your twin from these photographs: two generated images, front and back. You approve your twin before it is used; before approving it you have one second chance, either a new scan or an adjustment described in your own words. The free plan allows two twin generations per account, the first and that second chance; the paid tier allows two a month. Generating your twin again, for example after a new haircut, counts as a generation.
+DressYou makes your twin from this photograph: a generated image of you, from the front. You approve your twin before it is used; before approving it you have one second chance, either a new scan or an adjustment described in your own words. The free plan allows two twin generations per account, the first and that second chance; the paid tier allows two a month. Generating your twin again, for example after a new haircut, counts as a generation.
 
-The photographs make your twin and nothing else: DressYou takes no measurement from them.
+Your photograph makes your twin and your outfit images, and nothing else: DressYou takes no measurement from it.
 
 ## 5. Generated images, size answers and the stylist
 
@@ -56,8 +56,6 @@ Once open, the paid tier is a monthly subscription. It includes renders under a 
 
 Renders are offered on the screen shown when your allowance runs out, priced in euros; you choose the quantity. A receipt for each purchase is kept under renders you bought, with a route to dispute it through support.
 
-Once per account, when your wardrobe reaches a set number of garments, DressYou offers a discount on the paid tier. The offer states the discounted price, the price at renewal and a deadline; the deadline is real, and the offer does not come back once it has passed.
-
 DressYou tests prices, discounts, offers and limits by assigning accounts to groups at random. A test never changes what DressYou says about fit, your body or a garment, and the price shown is always the price charged.
 
 Deleting your account deletes its render balances, including renders you bought. At launch nothing is sold, so deleting your account ends no subscription.
@@ -66,13 +64,13 @@ Deleting your account deletes its render balances, including renders you bought.
 
 ### 8.1 What a post may show
 
-A post is a real photograph of you wearing clothes you own. Your face need not appear. A post may not be a photograph of garments alone, a generated image, including your twin or a try-on, or a photograph of someone else presented as you.
+A post may show anything that is lawful and follows these terms. Anyone else in the photograph must have agreed to appear. A post may not be a generated image, including your twin or a try-on, or a photograph of someone else presented as you.
 
-Anyone else in the photograph must have agreed to appear; you declare it when you post. A post must not show anyone under 18, and one that does is removed when reported.
+Anyone else in the photograph must have agreed to appear; you declare it before you start.
 
-One automatic check per posted photograph holds a photograph it reads as showing underwear, at a probability of 0.70 or more, until a person at DressYou has reviewed it. Swimwear publishes like any post.
+A photograph a check reads as showing underwear is published, then reviewed by a person at DressYou. Swimwear publishes like any post.
 
-You can add a caption, hashtags and links to the garments you wear. A post without a linked garment is allowed and is shown less often. Some posts come from DressYou itself, or from creators DressYou invited before launch; they are marked as such.
+You can add a caption, hashtags and links to the garments you wear. A post without a linked garment is allowed. Some posts come from DressYou itself, or from creators DressYou invited before launch; they are marked as such.
 
 ### 8.2 Your public profile
 
@@ -80,7 +78,7 @@ You post under a public name you choose. Your public photo stays off unless you 
 
 ### 8.3 Comments, likes, saves, follows and blocks
 
-You can comment on posts in threads, like and save posts, and follow other accounts; following is one-way. Likes and saves are shown without counts. The everyone tab shows posts from everyone; the following tab shows posts from the accounts you follow. You can block an account. A block works both ways: neither of you sees the other's profile, posts or comments or finds the other in search, every follow and request between you ends, and messaging with it, and a try-on by a blocked account earns no reward.
+You can comment on posts in threads, like and save posts, and follow other accounts; following is one-way. You can block an account. A block works both ways: neither of you sees the other's profile, posts or comments or finds the other in search, every follow and request between you ends, and messaging with it, and a try-on by a blocked account earns no reward.
 
 ### 8.4 Community rules
 
@@ -116,7 +114,7 @@ Only genuine try-ons count. DressYou may refuse or withdraw renders earned throu
 
 ## 10. Moderation
 
-**Screening.** Every post, caption, hashtag and comment is screened automatically before it appears, including matching against known child sexual abuse material. Screening either lets an item appear or holds it for a person to review.
+**Screening.** Every post, caption, hashtag and comment is screened automatically before it appears. Screening either lets an item appear or holds it for a person to review.
 
 **Review by a person.** A person reviews every held item and every report. DressYou's review targets are 24 hours for held posts, 24 hours for reports in a serious category, whose item is hidden as soon as it is reported, and 72 hours for other reports. The serious categories are child safety, nudity or sexual content, and a photo of someone posted without their agreement. Reports of impersonation, harassment or something else are reviewed within 24 hours, without hiding the item.
 
@@ -126,7 +124,7 @@ Only genuine try-ons count. DressYou may refuse or withdraw renders earned throu
 
 **Reports from anyone.** With an account, you report content in the app. Someone without the app reports an ask page with its "Report this page" link, which opens an email to support@dressyouapp.com, or writes to support@dressyouapp.com directly. DressYou informs the authorities of suspected offences that threaten someone's life or safety, as the law requires.
 
-**How the feed is ordered.** In the first release the everyone tab orders posts by a small fixed rule from taste and engagement, and shows you lower a post whose garment comes in no size that fits you. Commission never affects the order, and DressYou does not rank by comparing one person's body with another's.
+**How the feed is ordered.** In the first release the everyone tab shows the posts of the accounts you follow first, then public posts, each newest first. Commission never affects the order, and DressYou does not rank by comparing one person's body with another's.
 
 ## 11. Ask a friend and sharing
 
@@ -165,4 +163,4 @@ DressYou provides the service with care but cannot promise that it will always b
 
 ## 17. Complaints, mediation and applicable law
 
-Send a complaint to DressYou at support@dressyouapp.com. If your written complaint does not resolve the matter, you can refer it free of charge to a consumer mediator, which DressYou names before any paid service opens.
+Send a complaint to DressYou at support@dressyouapp.com. If your written complaint does not resolve the matter, you can refer it free of charge to a consumer mediator, which DressYou names before any paid service opens. French law governs these terms, and the mandatory consumer protection of the country where you live still applies.

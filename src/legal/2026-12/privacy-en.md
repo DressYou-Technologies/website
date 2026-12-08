@@ -1,4 +1,4 @@
-Version 2026-12, effective 1 December 2026
+Version 2026-12, effective 8 December 2026
 
 ## 1. Who is responsible
 
@@ -18,35 +18,33 @@ DressYou uses this data to create your account, sign you in, keep the account se
 
 ### 2.2 Body capture and your twin
 
-The photographs of you that you provide, taken in the app or imported: the first front, the second back, and any further ones as appearance context; your twin, the two images, front and back, generated from them; and, if you use Adjust, the words you add to describe a change. Before the first upload you confirm that you are 18 or over and that the photographs show only you; DressYou records both confirmations with the notice version and the date.
+The front photograph of you that you provide, taken in the app or imported; your twin, the image generated from it; and, if you use Adjust, the words you add to describe a change. Before you start, you confirm that you are 18 or over and that the photos for your twin show only you; DressYou records both confirmations with the notice version and the date, and each upload refers to them.
 
 Your photograph makes your twin and your outfit images, and nothing else: DressYou takes no measurement from a photograph. Your photographs are never sold and never used for ads. Your outfit images show garments on you when you ask, made from your photograph, which is kept until you replace or delete it.
 
 Legal basis: your explicit consent (Article 9(2)(a) GDPR), which you withdraw by removing your capture in the app. DressYou then erases the photographs and the twin, while the outfit images already made stay until you delete them, erase all your data in the settings or delete your account; storage keeps an earlier copy of each for recovery until it is deleted, as section 6 describes. Consenting to body capture is not consenting to the generation or publication of a portrait for a card.
 
-DressYou checks that you're 18 or older before you use the app. On an iPhone with iOS 26 or later, DressYou asks Apple whether you're 18 or older, and refuses anyone under 18. On an older iPhone, or if you decline Apple's prompt, your own declaration that you're 18 or older stands.
-
 <h3 id="ai">2.3 AI: OpenAI and TypeSafe</h3>
 
-DressYou asks your permission once, before any of your photographs or messages reaches an AI provider, a photograph you post aside (below): when you make your twin, add a photographed garment or write to the stylist, whichever comes first. With it, OpenAI receives your front and back photographs, to make your twin, then your photograph for each outfit image, and photographs of your garments, to make their images. It also receives your messages to the stylist and the wardrobe facts each reply needs, to answer you (section 2.6). TypeSafe receives your messages to the stylist and the stylist's replies, to check them. The weather and country code a message carries are described in section 2.12. Once posting opens, a photograph you post is screened by OpenAI's moderation and by TypeSafe whether or not you gave this permission, since screening is a condition of posting (section 2.8). Once its key is set, TypeSafe also reads photographs of your garments, any face cut out on your phone, for their category and the role of each photo.
+DressYou asks your permission once, before any of your photographs or messages reaches an AI provider, a photograph you post aside (below). With it, OpenAI receives your photograph, to make your twin and each outfit image, and photographs of your garments, to make their images. It also receives your messages to the stylist and the wardrobe facts each reply needs, to answer you (section 2.6). TypeSafe receives your messages to the stylist and the stylist's replies, and the words you add to adjust your twin, to check them. The weather and country code a message carries are described in section 2.12. A photograph you post is screened by OpenAI's moderation and by TypeSafe whether or not you gave this permission, since screening is a condition of posting (section 2.8). TypeSafe also reads photographs of your garments, any face cut out on your phone, for their category and the role of each photo.
 
 DressYou keeps your twin photographs until you replace or delete them. They are never measured or used for anything else. DressYou stores your data in the EU (Sweden), and OpenAI processes what it receives in the United States, outside the European Economic Area, until European processing is approved (section 5). You withdraw this permission in privacy & safety, in the app, where deleting your twin photographs is a separate control. Withdrawing refuses every new send at once, other than the screening of a photograph you post (section 2.8), and keeps your twin, photographs and images until you delete them.
 
-DressYou generates images with OpenAI's image model. OpenAI receives, for your twin, all your capture photographs, front, back and any further ones, and any Adjust words; for an outfit image, your photograph and the garment images; for a garment image, the framed garment alone. For an outfit image it also receives a pose description chosen from your pose answer, never the answer itself.
+DressYou generates images with OpenAI's image model. OpenAI receives, for your twin, your photograph and any Adjust words; for an outfit image, your photograph and the garment images; for a garment image, the framed garment alone. For an outfit image it also receives a pose description chosen from your pose answer, never the answer itself.
 
 DressYou's production service uses OpenAI's global processing, outside the European Economic Area, until OpenAI approves European processing for DressYou. OpenAI processes this data under its API terms: data sent to its API is not used to train its models, and its abuse-monitoring logs are kept for up to 30 days, unless the law requires longer or longer is reasonably necessary to protect its services or anyone from harm. Deleting data in DressYou does not delete OpenAI's copies before then.
 
-Generated images carry no visible mark, in the app or on a friend's ask page. Planned: signed provenance metadata (C2PA Content Credentials) and an imperceptible watermark on each.
+Generated images carry no visible mark, in the app or on a friend's ask page.
 
 ### 2.4 Measurements you enter
 
 Measurements are optional, and none is asked at sign-up or during capture: you add them in the app whenever you choose. They are your height and the tape measurements you enter, and your fit reports on garments you own, including a correction you make to an image of a garment you own; the size of a garment you own also serves as a size anchor. DressYou stores them as ranges, never asks your weight, and takes none from a photograph.
 
-DressYou uses them to tell you which size of a garment will fit and, in the feed, to show you lower a post whose garment comes in no size that fits you (section 2.7). When it has too little to go on, the size answer says so and offers two ways to get one: add a garment you own with its size, or add your measurements; the try-on works either way. Legal basis: your explicit consent, as for body capture; the questions in section 2.2 apply. You can withdraw a measurement at any time; it stops influencing results at once, and its history stays until you delete your account.
+DressYou uses them to tell you which size of a garment will fit. When it has too little to go on, the size answer says so and offers two ways to get one: add a garment you own with its size, or add your measurements; the try-on works either way. Legal basis: the contract. You can withdraw a measurement at any time; it stops influencing results at once, and its history stays until you delete your account.
 
 ### 2.5 The pose answer
 
-Before the scan DressYou asks once, optionally: woman, man or skip. The answer is used only to choose the poses of your outfit images. It is never inferred, and never used for sizing, the stylist, recaps or the product's wording. It is kept with your capture photographs and erased with them, and it never reaches analytics or error reports.
+Before the scan DressYou asks once, optionally: woman, man, other or skip. The answer is used only to choose the poses of your outfit images. It is never inferred, and never used for sizing, the stylist, recaps or the product's wording. We keep it with your account until you change it, erase your data or delete your account. It never reaches analytics or error reports.
 
 ### 2.6 Wardrobe, try-ons and the stylist
 
@@ -60,15 +58,17 @@ Legal basis: the contract.
 
 ### 2.7 Posts and the feed
 
-Your posts: your photographs, captions, hashtags and garment links, and your declaration that anyone else pictured agreed to appear. Your public name and, if you add one, your public photo, which is off by default. Your comments, likes, saves, follows and blocks. Likes and saves are shown without counts.
+Your posts: your photographs, captions, hashtags and garment links, and the declaration you make before you start, that anyone else in your photos agreed to be posted, with its version and date. Your public name and, if you add one, your public photo, which is off by default. Your comments, likes, saves, follows and blocks.
 
-A photograph you post is read for its style, never for your body. In the first release the everyone tab orders posts with a small fixed rule from taste and engagement, and shows you lower a post whose garment comes in no size that fits you; commission never affects the order, and DressYou does not compare one person's body with another's. When another adult tries on a garment your post links, DressYou counts it toward your earned renders. Someone who shares your post outside DressYou shares only a link that opens it in DressYou; no copy of your photograph leaves DressYou that way.
+A photograph you take of a garment you own is shown to no other account, and neither is any image made from it, except a copy you choose to add to an ask (section 2.9). To link such a garment in a post, you add its shop link: your phone reads the shop's page, as for any link, and the garment's picture becomes the shop's picture of it, or an image made from the shop's picture by OpenAI's image model, which counts in your monthly image limit and is shown to others once you accept it. That picture is what others see on your post, and it stays the garment's picture. For shoes, bags and accessories whose shop shows them only worn, your post shows the shop's picture and your wardrobe keeps your photograph. Your photograph stays private, is still used for your outfit images, and is deleted with the garment or your account. Someone who saves a piece from your post keeps their own copy of its picture and shop details, never your size or fit.
+
+A photograph you post is read for its style, never for your body. In the first release the everyone tab shows the posts of the accounts you follow first, then public posts, each newest first; commission never affects the order, and DressYou does not compare one person's body with another's. When another adult tries on a garment your post links, DressYou counts it toward your earned renders. Someone who shares your post outside DressYou shares only a link that opens it in DressYou; no copy of your photograph leaves DressYou that way.
 
 Legal basis: the contract, since DressYou publishes what you ask it to. Who sees a post follows the poster's profile: a public profile's posts reach every signed-in account, and a followers profile's posts reach only the followers it accepted. A new profile starts at followers. A post's share link opens the App Store and shows nothing of the post outside DressYou.
 
 ### 2.8 Moderation and safety
 
-Reports from accounts, with the reason chosen and any words added; decisions, with their statements of reasons; appeals; and account suspensions. Once posting opens, each post is screened before it is published: OpenAI's moderation and TypeSafe read the photograph, and TypeSafe the caption and hashtags. DressYou also takes a fingerprint (PDQ hash) of the photograph and compares it with your own recent renders, since a post must be a real photograph. DressYou keeps the record of each check with the post, and a post a check flags waits for a person's review. A photograph you delete while its post is being screened is kept until screening finishes, usually within minutes, then erased; while a check cannot answer, it is kept until one does. Arachnid Shield, which matches that fingerprint against known child sexual abuse material, is not enabled in the first release. Once it is, it receives only the fingerprint, before any other check, and if it matches a photograph to known child sexual abuse material, DressYou keeps the photograph, its post and a match record, which names the account's email and username so that a report to the authorities stays possible after the account is deleted, for 12 months from the match unless an authority's order extends that; the record is never mailed, logged or exported (section 6). TypeSafe also screens comments and profile text before another account reads them. Planned: notices from anyone, with the notifier's contact details if given.
+Reports from accounts, with the reason chosen and any words added; decisions, with their statements of reasons; appeals; and account suspensions. Each post is screened before it is published: OpenAI's moderation and TypeSafe read the photograph, and TypeSafe the caption and hashtags. DressYou also takes a fingerprint (PDQ hash) of the photograph and compares it with your own recent renders, since a post must be a real photograph. DressYou keeps the record of each check with the post, and a post a check flags waits for a person's review. A photograph you delete while its post is being screened is kept until screening finishes, usually within minutes, then erased; while a check cannot answer, it is kept until one does. Arachnid Shield, which matches that fingerprint against known child sexual abuse material, is not enabled in the first release. Once it is, it receives only the fingerprint, before any other check, and if it matches a photograph to known child sexual abuse material, DressYou keeps the photograph, its post and a match record, which names the account's email and username so that a report to the authorities stays possible after the account is deleted, for 12 months from the match unless an authority's order extends that; the record is never mailed, logged or exported (section 6). TypeSafe also screens comments and profile text before another account reads them. Planned: notices from anyone, with the notifier's contact details if given.
 
 DressYou uses this data to apply its rules and the law, to answer notices and to inform the authorities where the law requires. Legal basis: DressYou's legal obligations under the Digital Services Act (Article 6(1)(c)) and its legitimate interest in keeping the service safe.
 
@@ -76,7 +76,11 @@ While a report concerning a child's safety is under review, a post its author de
 
 ### 2.9 Ask a friend
 
+For now an ask is sent only as a poll in a message to friends who have an account; the ask link and its web page described below are not offered yet.
+
 When you ask friends for an opinion, DressYou keeps the outfit or the options you send, your optional question and, if you include them, copies of your garment photographs or an outfit image of your twin; by default friends see garments alone. Anyone with the link can open it and forward it.
+
+An ask can also be sent as a poll in a message to friends who have an account. They vote from their account, and the asker sees each friend's username with their vote and, if they add one, their line saying why. When you vote on a friend's poll in a message, your friend sees the same of you. A friend who votes from their account on the ask's link is named with their vote; a vote and a line left on the link's web page without an account carry no name.
 
 A friend votes without an account. DressYou keeps the vote, an optional one-line comment and a random identifier set as a cookie on that link's pages; the database keeps only a hash of the identifier, and no IP address. Product pictures on the ask page load from the retailers' own servers, which therefore see the visit.
 
@@ -98,13 +102,13 @@ DressYou's server forwards only consented events, under your account's identifie
 
 When you delete your account, DressYou first adds the account to counts kept by sign-up week and by where the app was installed from, such as the App Store or TestFlight: how many accounts left, and how many of them were active one, four and twelve weeks after signing up. These counts name no one and keep no exact date, and a report never shows a figure for fewer than five people. Legal basis: DressYou's legitimate interest in measuring how many people stay, counting those who leave (Article 6(1)(f)).
 
-The apps send crash reports, and the server sends technical traces, to Sentry, hosted in the EU. They never carry an image, body data, a measurement or the pose answer.
+The apps send crash reports, and the server sends error reports and technical traces, to Sentry, hosted in the EU. They never carry an image, body data, a measurement or the pose answer. Legal basis: DressYou's legitimate interest in keeping the service working (Article 6(1)(f)).
 
 ### 2.12 Notifications, weather and support
 
-The apps do not offer notifications yet. Once you allow them, DressYou keeps your device's push token, its platform, for Apple which of its two services issued it, and when it was first and last registered; the kinds of notification you turn on: votes on an ask and a support reply, and, once they are built, an ask's result, a friend's ask waiting for your vote, a render ready and the check-in after a purchase; and, for each notification owed to a device, its kind, the record of yours it concerns and whether it went. Apple's or Google's notification service delivers it carrying only its kind, that record's identifier, the key of the words your app shows and a default sound; your app supplies the words, so the service never receives them. Legal basis: your consent, which you withdraw by turning a kind off in the app, or notifications off in your device settings; the device's token stays until one of the events in section 6. When you open a notification, the app records it, with the notification's kind, only if you allowed usage analytics (section 2.11).
+Once you allow notifications, DressYou keeps your device's push token, its platform, for Apple which of its two services issued it, and when it was first and last registered; the kinds of notification you turn on; and, for each notification owed to a device, its kind, the record of yours it concerns and whether it went. Apple's or Google's notification service delivers it carrying only its kind, that record's identifier, the key of the words your app shows and a default sound; your app supplies the words, so the service never receives them. Legal basis: your consent, which you withdraw by turning a kind off in the app, or notifications off in your device settings; the device's token stays until one of the events in section 6. When you open a notification, the app records it, with the notification's kind, only if you allowed usage analytics (section 2.11).
 
-Weather is not in the app yet: today no location, weather or country code leaves your phone. Once it ships, it works as follows. The app asks to use your location the first time weather would change an outfit. If you allow it, the app reads your location at city level, only while you use it; it never tracks your location in the background and never uses your precise location. If you decline, outfit suggestions leave weather out. Each message you send the stylist carries the 10-day forecast and the 12 monthly averages for your phone's city, never your location. DressYou uses only the days you ask about and keeps only the dates of the forecast days it used. The message also carries your city's country code, which DressYou does not keep. Apple's WeatherKit and Apple's map service receive your approximate location from your phone. On Android, Open-Meteo provides the forecast and receives your approximate location from your phone instead. Legal basis: your consent, which you withdraw in your device settings.
+The app asks to use your location the first time weather would change an outfit. If you allow it, the app reads your location at city level, only while you use it; it never tracks your location in the background and never uses your precise location. If you decline, outfit suggestions leave weather out. Each message you send the stylist carries the 10-day forecast and the 12 monthly averages for your phone's city, never your location. DressYou uses only the days you ask about and keeps only the dates of the forecast days it used. The message also carries your city's country code, which DressYou does not keep. Apple's WeatherKit and Apple's map service receive your approximate location from your phone. Legal basis: your consent, which you withdraw in your device settings.
 
 Support is one channel in the app. DressYou keeps your messages and its replies to answer you. Legal basis: the contract.
 
@@ -126,28 +130,25 @@ An email address, or Sign in with Apple, is needed to create an account. Everyth
 
 Other users see what you post and your public profile; the people you send an ask to see what the ask contains.
 
-DressYou's processors act on its instructions. The state column records where each stood on 13 October 2026, and OpenAI's text model, TypeSafe, PostHog, the notification services, store purchases and post screening on 9 November 2026: *live* is in use; *configured* means the code calls it once its setting is present; *declared* means the infrastructure is described and not applied; *planned* means decided, with no code. Each provider processes data only to run its part of the service, under its own terms: AWS runs the service in Stockholm (eu-north-1), OpenAI's API, on its global endpoint, makes the images and answers through the stylist, and Vercel hosts the website.
+DressYou's processors act on its instructions. Each provider processes data only to run its part of the service, under its own terms: AWS runs the service in Stockholm (eu-north-1), OpenAI's API, on its global endpoint, makes the images and answers through the stylist, and Vercel hosts the website.
 
-| Recipient | What it receives | Where | State |
-|---|---|---|---|
-| OpenAI, image model | Section 2.3 | Outside the EEA, including the United States, until European processing is approved | Configured |
-| OpenAI, text model | Your first capture photograph, to check that it shows one whole person before your twin is made, and your conversations with the stylist (section 2.6) | Outside the EEA, including the United States, until European processing is approved | Configured |
-| Amazon Web Services: hosting, database, file storage, logs | Everything the service stores and logs | Stockholm, Sweden | Declared |
-| Amazon SES | Account emails: your address and the verification and reset links | Stockholm, Sweden | Declared |
-| Sentry | Crash reports and technical traces, section 2.11 | EU | Configured for the server; planned for the apps |
-| PostHog | Consented events and aggregate figures, section 2.11 | EU (Frankfurt) | Configured |
-| Apple | Sign in with Apple: the check of your sign-in, and the revocation of its token when you delete your account. Nothing for App Store purchases, which DressYou verifies itself from Apple's signed records | Apple's own terms | Configured |
-| Google | Google Play purchases, and each purchase's token, which DressYou checks with Google Play and then acknowledges | Google's own terms | Configured |
-| Apple Push Notification service; Google's Firebase Cloud Messaging | Your device's push token, and each notification you allow: its kind and the identifier of the record it concerns, never its words (section 2.12) | Apple's and Google's own terms | Configured |
-| Vercel | Connection data of the website's visitors | Vercel's own terms | Live |
-| Brevo (Sendinblue SAS) | The email address of a website visitor who asks to be told when the app is out, section 2.13 | EU (France) | Live |
-| The age-assurance provider | Section 2.2 | Section 2.2 | Planned |
-| Arachnid Shield | The fingerprint (PDQ hash) of each photograph you post, never the photograph, once Shield is enabled. It is not in the first release (section 2.8) | Section 2.8 | Configured |
-| OpenAI, moderation model | Each photograph you post (section 2.8) | Outside the EEA, including the United States, until European processing is approved | Configured |
-| Other moderation vendors | Screening of comments and profile text (section 2.8) | Section 2.8 | Planned |
-| TypeSafe | Your messages to the stylist and its replies, to check them (section 2.6); each photograph you post, with its caption and hashtags, and comments and profile text (section 2.8); and, once its key is set, photographs of your garments for their category and the role of each photo (section 2.3) | Outside the EEA, including the United States | Configured |
-| Apple: WeatherKit and its map service | Your approximate location, from your phone (section 2.12) | Apple's own terms | Planned |
-| Open-Meteo | Your approximate location, from your Android phone (section 2.12) | Open-Meteo's own terms | Planned |
+| Recipient | What it receives | Where |
+|---|---|---|
+| OpenAI, image model | Section 2.3 | Outside the EEA, including the United States, until European processing is approved |
+| OpenAI, text model | Your first capture photograph, to check that it shows one whole person before your twin is made, and your conversations with the stylist (section 2.6) | Outside the EEA, including the United States, until European processing is approved |
+| Amazon Web Services: hosting, database, file storage, logs | Everything the service stores and logs | Stockholm, Sweden |
+| Amazon SES | Account emails: your address and the verification and reset links | Stockholm, Sweden |
+| Sentry | Crash reports, error reports and technical traces, section 2.11 | EU |
+| PostHog | Consented events and aggregate figures, section 2.11 | EU (Frankfurt) |
+| Apple | Sign in with Apple: the check of your sign-in, and the revocation of its token when you delete your account. Before you create an account, the check that the app and your phone are genuine. Nothing for App Store purchases, which DressYou verifies itself from Apple's signed records | Apple's own terms |
+| Google | Google Play purchases, and each purchase's token, which DressYou checks with Google Play and then acknowledges | Google's own terms |
+| Apple Push Notification service; Google's Firebase Cloud Messaging | Your device's push token, and each notification you allow: its kind and the identifier of the record it concerns, never its words (section 2.12) | Apple's and Google's own terms |
+| Vercel | Connection data of the website's visitors | Vercel's own terms |
+| Brevo (Sendinblue SAS) | The email address of a website visitor who asks to be told when the app is out, section 2.13 | EU (France) |
+| Arachnid Shield | The fingerprint (PDQ hash) of each photograph you post, never the photograph, once Shield is enabled. It is not in the first release (section 2.8) | Section 2.8 |
+| OpenAI, moderation model | Each photograph you post (section 2.8) | Outside the EEA, including the United States, until European processing is approved |
+| TypeSafe | Your messages to the stylist and its replies, to check them (section 2.6); each photograph you post, with its caption and hashtags, and comments and profile text (section 2.8); and photographs of your garments for their category and the role of each photo (section 2.3) | Outside the EEA, including the United States |
+| Apple: WeatherKit and its map service | Your approximate location, from your phone (section 2.12) | Apple's own terms |
 
 OpenAI's text model is also set up in the code to read retailer page text and size charts; for that it receives no content from your account.
 
@@ -155,12 +156,13 @@ Retailers and affiliate networks receive the visit when you open a shop link, an
 
 ## 5. Transfers outside the European Economic Area
 
-DressYou stores your data in Stockholm, Sweden. OpenAI processes the images of section 2.3, your conversations with the stylist (section 2.6) and, once posting opens, the photographs you post (section 2.8) outside the European Economic Area, including in the United States, until it approves European processing for DressYou. TypeSafe checks your messages to the stylist and its replies (section 2.6) and, once posting opens, the photographs, captions and text of section 2.8 outside the European Economic Area, including in the United States.
+DressYou stores your data in Stockholm, Sweden. OpenAI processes the images of section 2.3, your conversations with the stylist (section 2.6) and the photographs you post (section 2.8) outside the European Economic Area, including in the United States, until it approves European processing for DressYou. TypeSafe checks your messages to the stylist and its replies (section 2.6) and the photographs, captions and text of section 2.8 outside the European Economic Area, including in the United States.
 
 ## 6. How long DressYou keeps your data
 
 | Data | How long |
 |---|---|
+| Before you create an account | Your twin, photographs and pieces are deleted 7 days after you start, unless you create your account, which keeps them. |
 | Account | Until you delete your account. Storage keeps an earlier copy of a replaced or deleted profile photo for recovery: it becomes due for deletion at the first midnight UTC at least 7 days later, and is then deleted automatically, which can take some further time |
 | Capture photographs, your twin and the images made from them | Until you replace or remove them, or delete your account. Outfit images stay when you replace or remove your photograph or twin, until you delete them, erase all your data in the settings or delete your account. Storage keeps an earlier copy of a deleted file for recovery: it becomes due for deletion at the first midnight UTC at least 7 days later, and is then deleted automatically, which can take some further time |
 | Measurements | Until you delete your account; a withdrawn measurement stops influencing results at once (section 2.4) |
@@ -202,11 +204,11 @@ You can complain to the [CNIL](https://www.cnil.fr/fr/plaintes) or to the superv
 
 ## 8. Automated decisions
 
-DressYou makes no decision about you with legal or similarly significant effects by automated means alone. Size answers are recommendations. Once posting opens, automatic screening holds a post a check flags, and a person then decides (section 2.8). Whether a refusal by the age check, or a hold by screening, is such a decision remains open (sections 2.2 and 2.8).
+DressYou makes no decision about you with legal or similarly significant effects by automated means alone. Size answers are recommendations. Automatic screening can hold a post, and a person then decides (section 2.8).
 
 ## 9. Age
 
-DressYou is for people aged 18 or over. You confirm your age before capture, and an age check takes place before any photograph is processed (section 2.2). If you tell the stylist you are under 18, DressYou records a failed age check, which does not keep your words, pauses your twin, your try-ons, and the images and readings made from photographs of your own garments, and hides your account and posts from every other account; support can lift both when they were made in error. These records stay until you delete your account.
+DressYou is for people aged 18 or over. You confirm your age before you start (section 2.2). If you tell the stylist you are under 18, DressYou records a failed age check, which does not keep your words, pauses your twin, your try-ons, and the images and readings made from photographs of your own garments, and hides your account and posts from every other account; support can lift both when they were made in error. These records stay until you delete your account.
 
 ## 10. Security
 

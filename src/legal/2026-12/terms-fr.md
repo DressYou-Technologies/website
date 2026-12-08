@@ -1,30 +1,30 @@
-Version 2026-12, en vigueur le 1er décembre 2026
+Version 2026-12, en vigueur le 8 décembre 2026
 
 ## 1. Le service et les présentes conditions
 
 DressYou vous permet d'organiser vos vêtements, de voir des vêtements sur une image générée de vous-même, d'obtenir des recommandations de taille et des suggestions de tenues, de demander l'avis de vos proches et de publier des photos de vos tenues. Le service est exploité par la société désignée dans les [mentions légales](/fr/legal). Les présentes conditions générales d'utilisation (les « conditions ») s'appliquent aux applications DressYou pour iOS et Android, à l'extension de navigateur, au site dressyouapp.com et aux pages ouvertes depuis un lien de demande d'avis.
 
-Vous acceptez les conditions lors de la création de votre compte, et DressYou enregistre la version acceptée et sa date. Elles sont distinctes de la [politique de confidentialité](/fr/legal/privacy), qui explique comment DressYou traite vos données, et des consentements que DressYou vous demande séparément ; accepter les conditions n'autorise jamais un traitement facultatif.
+Vous acceptez les conditions avant de commencer, et DressYou enregistre la version acceptée et sa date. Elles sont distinctes de la [politique de confidentialité](/fr/legal/privacy), qui explique comment DressYou traite vos données, et des consentements que DressYou vous demande séparément ; accepter les conditions n'autorise jamais un traitement facultatif.
 
 Les sections 6 et 7 portent sur les rendus, l'offre payante et les achats.
 
 ## 2. Qui peut utiliser DressYou
 
-DressYou est réservé aux personnes de 18 ans ou plus, dans les pays où il est proposé : la France et les autres pays de l'Union européenne. DressYou vérifie que vous avez 18 ans ou plus avant que vous utilisiez l'application. Sur un iPhone sous iOS 26 ou plus récent, DressYou demande à Apple si vous avez 18 ans ou plus, et refuse toute personne de moins de 18 ans. Sur un iPhone plus ancien, ou si vous refusez la demande d'Apple, votre propre déclaration d'avoir 18 ans ou plus s'applique.
+DressYou est réservé aux personnes de 18 ans ou plus, dans les pays où il est proposé : la France et les autres pays de l'Union européenne. Vous confirmez avoir 18 ans ou plus avant de commencer.
 
 ## 3. Votre compte
 
-Vous créez un compte avant la capture du corps et votre premier essayage. Vous vous connectez avec votre adresse e-mail et un mot de passe, ou avec « Se connecter avec Apple », et vous pouvez ajouter des clés d'accès et la vérification en deux étapes. N'utilisez que votre propre compte et protégez ses moyens de connexion. Dans l'application, vous pouvez voir où votre compte est connecté, déconnecter un appareil ou un navigateur associé, et vous déconnecter partout ailleurs. Si vous pensez que quelqu'un d'autre a utilisé votre compte, prévenez DressYou en écrivant à support@dressyouapp.com.
+Vous pouvez créer votre jumeau et ajouter des pièces avant de créer un compte. Ce que vous créez est supprimé 7 jours après votre début, sauf si vous créez votre compte. Vous vous connectez avec votre adresse e-mail et un mot de passe, ou avec « Se connecter avec Apple », et vous pouvez ajouter des clés d'accès et la vérification en deux étapes. N'utilisez que votre propre compte et protégez ses moyens de connexion. Dans l'application, vous pouvez voir où votre compte est connecté, déconnecter un appareil ou un navigateur associé, et vous déconnecter partout ailleurs. Si vous pensez que quelqu'un d'autre a utilisé votre compte, prévenez DressYou en écrivant à support@dressyouapp.com.
 
 ## 4. Capture du corps et votre jumeau
 
-La capture du corps repose sur des photos de vous, prises avec l'appareil photo de l'application ou choisies dans votre photothèque : la première de face, la deuxième de dos, les suivantes servant de contexte d'apparence. Toutes sont envoyées au prestataire d'images pour créer votre jumeau. Avant de les envoyer, vous confirmez que vous avez 18 ans ou plus et que les photos ne montrent que vous. Ne capturez ni n'importez jamais de photos d'une autre personne.
+La capture du corps repose sur une photo de vous, de face, prise avec l'appareil photo de l'application ou choisie dans votre photothèque. Elle est envoyée au prestataire d'images pour créer votre jumeau. Avant de l'envoyer, vous confirmez que vous avez 18 ans ou plus et que la photo ne montre que vous. Ne capturez ni n'importez jamais de photos d'une autre personne.
 
 La capture refuse une photo qui montre plusieurs personnes, ne montre pas le corps entier, n'atteint pas la qualité requise, ou montre de la nudité, des sous-vêtements ou un maillot de bain, et vous guide pour recommencer.
 
-DressYou crée votre jumeau à partir de ces photos : deux images générées, de face et de dos. Vous validez votre jumeau avant qu'il soit utilisé ; avant de le valider, vous disposez d'une seconde chance, soit un nouveau scan, soit un ajustement décrit avec vos propres mots. L'offre gratuite permet deux générations du jumeau par compte, la première et cette seconde chance ; l'offre payante en permet deux par mois. Générer à nouveau votre jumeau, par exemple après une nouvelle coupe de cheveux, compte comme une génération.
+DressYou crée votre jumeau à partir de cette photo : une image générée de vous, de face. Vous validez votre jumeau avant qu'il soit utilisé ; avant de le valider, vous disposez d'une seconde chance, soit un nouveau scan, soit un ajustement décrit avec vos propres mots. L'offre gratuite permet deux générations du jumeau par compte, la première et cette seconde chance ; l'offre payante en permet deux par mois. Générer à nouveau votre jumeau, par exemple après une nouvelle coupe de cheveux, compte comme une génération.
 
-Les photos servent à créer votre jumeau, et à rien d'autre : DressYou n'en tire aucune mesure.
+Votre photo sert à créer votre jumeau et vos images de tenues, et à rien d'autre : DressYou n'en tire aucune mesure.
 
 ## 5. Images générées, recommandations de taille et styliste
 
@@ -56,8 +56,6 @@ Une fois ouverte, l'offre payante est un abonnement mensuel. Elle comprend des r
 
 Les rendus sont proposés sur l'écran qui s'affiche lorsque votre allocation est épuisée, à un prix indiqué en euros ; vous choisissez la quantité. Un reçu de chaque achat est conservé dans « rendus achetés », avec un moyen de le contester auprès de l'assistance.
 
-Une fois par compte, lorsque votre garde-robe atteint un nombre défini de vêtements, DressYou propose une réduction sur l'offre payante. L'offre indique le prix réduit, le prix au renouvellement et une date limite ; cette date est réelle, et l'offre ne revient pas une fois passée.
-
 DressYou teste des prix, réductions, offres et limites en répartissant les comptes en groupes au hasard. Un test ne change jamais ce que DressYou dit de l'ajustement, de votre corps ou d'un vêtement, et le prix affiché est toujours le prix facturé.
 
 La suppression de votre compte supprime ses soldes de rendus, y compris les rendus achetés. Au lancement, rien n'est vendu : supprimer votre compte ne résilie donc aucun abonnement.
@@ -66,13 +64,13 @@ La suppression de votre compte supprime ses soldes de rendus, y compris les rend
 
 ### 8.1 Ce qu'une publication peut montrer
 
-Une publication est une vraie photo de vous portant des vêtements qui vous appartiennent. Votre visage n'a pas à apparaître. Une publication ne peut pas être une photo de vêtements seuls, une image générée, y compris votre jumeau ou un essayage, ni la photo d'une autre personne présentée comme vous.
+Une publication peut montrer tout contenu licite qui respecte les présentes conditions. Toute autre personne visible sur la photo doit avoir accepté d'apparaître. Une publication ne peut pas être une image générée, y compris votre jumeau ou un essayage, ni la photo d'une autre personne présentée comme vous.
 
-Toute autre personne visible sur la photo doit avoir accepté d'apparaître ; vous le déclarez au moment de publier. Une publication ne doit montrer aucune personne de moins de 18 ans, et une publication qui en montre une est retirée dès qu'elle est signalée.
+Toute autre personne visible sur la photo doit avoir accepté d'apparaître ; vous le déclarez avant de commencer.
 
-Une vérification automatique par photo publiée met en attente une photo qu'elle lit comme montrant des sous-vêtements, avec une probabilité de 0,70 ou plus, jusqu'à son examen par une personne chez DressYou. Un maillot de bain se publie comme toute autre publication.
+Une photo qu'une vérification lit comme montrant des sous-vêtements est publiée, puis examinée par une personne chez DressYou. Un maillot de bain se publie comme toute autre publication.
 
-Vous pouvez ajouter une légende, des hashtags et des liens vers les vêtements que vous portez. Une publication sans vêtement lié est autorisée et apparaît moins souvent. Certaines publications proviennent de DressYou ou de créateurs et créatrices invités par DressYou avant le lancement ; elles sont signalées comme telles.
+Vous pouvez ajouter une légende, des hashtags et des liens vers les vêtements que vous portez. Une publication sans vêtement lié est autorisée. Certaines publications proviennent de DressYou ou de créateurs et créatrices invités par DressYou avant le lancement ; elles sont signalées comme telles.
 
 ### 8.2 Votre profil public
 
@@ -80,7 +78,7 @@ Vous publiez sous un nom public de votre choix. Votre photo publique reste désa
 
 ### 8.3 Commentaires, mentions « j'aime », enregistrements, abonnements et blocages
 
-Vous pouvez commenter les publications par fils de discussion, aimer et enregistrer des publications, et vous abonner à d'autres comptes ; l'abonnement est à sens unique. Les mentions « j'aime » et les enregistrements s'affichent sans compteur. L'onglet « tout le monde » montre les publications de tous les comptes ; l'onglet « abonnements » montre celles des comptes que vous suivez. Vous pouvez bloquer un compte. Un blocage s'applique dans les deux sens : aucun de vous deux ne voit le profil, les publications ou les commentaires de l'autre ni ne le trouve dans la recherche, tout abonnement et toute demande entre vous prennent fin, et les messages avec eux, et un essayage par un compte bloqué ne rapporte aucune récompense.
+Vous pouvez commenter les publications par fils de discussion, aimer et enregistrer des publications, et vous abonner à d'autres comptes ; l'abonnement est à sens unique. Vous pouvez bloquer un compte. Un blocage s'applique dans les deux sens : aucun de vous deux ne voit le profil, les publications ou les commentaires de l'autre ni ne le trouve dans la recherche, tout abonnement et toute demande entre vous prennent fin, et les messages avec eux, et un essayage par un compte bloqué ne rapporte aucune récompense.
 
 ### 8.4 Règles de la communauté
 
@@ -116,7 +114,7 @@ Seuls les essayages authentiques comptent. DressYou peut refuser ou retirer des 
 
 ## 10. Modération
 
-**Filtrage.** Chaque publication, légende, hashtag et commentaire est filtré automatiquement avant d'apparaître, y compris par comparaison avec les contenus pédocriminels connus. Le filtrage laisse l'élément apparaître ou le met en attente pour qu'une personne l'examine.
+**Filtrage.** Chaque publication, légende, hashtag et commentaire est filtré automatiquement avant d'apparaître. Le filtrage laisse l'élément apparaître ou le met en attente pour qu'une personne l'examine.
 
 **Examen par une personne.** Une personne examine chaque élément mis en attente et chaque signalement. Les délais d'examen visés par DressYou sont de 24 heures pour les publications mises en attente, de 24 heures pour les signalements relevant d'une catégorie grave, dont l'élément est masqué dès le signalement, et de 72 heures pour les autres signalements. Les catégories graves sont la sécurité des enfants, la nudité ou le contenu sexuel, et une photo d'une personne publiée sans son accord. Les signalements d'usurpation d'identité, de harcèlement ou d'autre chose sont examinés sous 24 heures, sans masquer l'élément.
 
@@ -126,7 +124,7 @@ Seuls les essayages authentiques comptent. DressYou peut refuser ou retirer des 
 
 **Signalements de toute personne.** Avec un compte, vous signalez un contenu dans l'application. Une personne sans l'application signale une page de demande d'avis avec son lien « Signaler cette page », qui ouvre un e-mail à support@dressyouapp.com, ou écrit directement à support@dressyouapp.com. DressYou informe les autorités des soupçons d'infractions menaçant la vie ou la sécurité d'une personne, comme la loi l'exige.
 
-**Ordre du fil.** Dans la première version, l'onglet « tout le monde » classe les publications selon une règle simple et fixe, à partir des goûts et de l'engagement, et vous montre plus bas une publication dont le vêtement n'existe dans aucune taille qui vous convienne. La commission n'influence jamais l'ordre, et DressYou ne classe pas les publications en comparant le corps d'une personne à celui d'une autre.
+**Ordre du fil.** Dans la première version, l'onglet « tout le monde » montre d'abord les publications des comptes que vous suivez, puis les publications publiques, chaque fois des plus récentes aux plus anciennes. La commission n'influence jamais l'ordre, et DressYou ne classe pas les publications en comparant le corps d'une personne à celui d'une autre.
 
 ## 11. Demander un avis et partager
 
@@ -165,4 +163,4 @@ DressYou fournit le service avec soin, sans pouvoir garantir qu'il sera toujours
 
 ## 17. Réclamations, médiation et droit applicable
 
-Envoyez toute réclamation à DressYou à support@dressyouapp.com. Si votre réclamation écrite n'aboutit pas, vous pouvez saisir gratuitement un médiateur de la consommation, que DressYou désigne avant l'ouverture de toute offre payante.
+Envoyez toute réclamation à DressYou à support@dressyouapp.com. Si votre réclamation écrite n'aboutit pas, vous pouvez saisir gratuitement un médiateur de la consommation, que DressYou désigne avant l'ouverture de toute offre payante. Les présentes conditions sont régies par le droit français, et les règles impératives de protection des consommateurs de votre pays de résidence continuent de s'appliquer.
