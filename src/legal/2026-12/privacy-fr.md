@@ -156,7 +156,7 @@ Les commerçants et les réseaux d'affiliation reçoivent la visite lorsque vous
 
 ## 5. Transferts hors de l'Espace économique européen
 
-DressYou conserve vos données à Stockholm, en Suède. OpenAI traite les images de la section 2.3, vos conversations avec le styliste (section 2.6) et les photos que vous publiez (section 2.8) hors de l'Espace économique européen, y compris aux États-Unis, jusqu'à ce qu'il accorde le traitement européen à DressYou. TypeSafe vérifie vos messages au styliste et ses réponses (section 2.6) et les photos, légendes et textes de la section 2.8 hors de l'Espace économique européen, y compris aux États-Unis.
+DressYou conserve vos données à Stockholm, en Suède. OpenAI traite les images de la section 2.3, vos conversations avec le styliste (section 2.6) et les photos que vous publiez (section 2.8) hors de l'Espace économique européen, y compris aux États-Unis, jusqu'à ce qu'il accorde le traitement européen à DressYou. TypeSafe vérifie vos messages au styliste et ses réponses (section 2.6) et les photos, légendes et textes de la section 2.8 hors de l'Espace économique européen, y compris aux États-Unis. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne, prévues par les conditions de traitement des données de chaque prestataire.
 
 ## 6. Combien de temps DressYou conserve vos données
 

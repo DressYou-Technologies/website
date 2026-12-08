@@ -156,7 +156,7 @@ Retailers and affiliate networks receive the visit when you open a shop link, an
 
 ## 5. Transfers outside the European Economic Area
 
-DressYou stores your data in Stockholm, Sweden. OpenAI processes the images of section 2.3, your conversations with the stylist (section 2.6) and the photographs you post (section 2.8) outside the European Economic Area, including in the United States, until it approves European processing for DressYou. TypeSafe checks your messages to the stylist and its replies (section 2.6) and the photographs, captions and text of section 2.8 outside the European Economic Area, including in the United States.
+DressYou stores your data in Stockholm, Sweden. OpenAI processes the images of section 2.3, your conversations with the stylist (section 2.6) and the photographs you post (section 2.8) outside the European Economic Area, including in the United States, until it approves European processing for DressYou. TypeSafe checks your messages to the stylist and its replies (section 2.6) and the photographs, captions and text of section 2.8 outside the European Economic Area, including in the United States. These transfers rely on the European Commission's standard contractual clauses, in each provider's data-processing terms.
 
 ## 6. How long DressYou keeps your data
 
