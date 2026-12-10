@@ -1,0 +1,11 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { LINKS } from '../../data/site';
+import { localize } from '../../i18n/lang';
+
+// The support page in French; see ../support.astro.
+---
+<Doc lang="fr" title="Assistance" path="/support" description="Besoin d’aide avec l’app DressYou : écris à support@dressyouapp.com.">
+  <p>Pour toute aide avec l’app DressYou, écris à <a href={`mailto:${LINKS.support}`}>{LINKS.support}</a>. Cette adresse reçoit aussi tes questions sur ton compte et tes données, et tes demandes pour exercer tes droits.</p>
+  <p>Lis la <a href={localize('fr', '/legal/privacy')}>politique de confidentialité</a> et les <a href={localize('fr', '/legal/terms')}>conditions d’utilisation</a> de l’app.</p>
+</Doc>

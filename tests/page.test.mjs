@@ -17,7 +17,7 @@ const html = home.fr;
 const metaIn = (page, attr, key) => page.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]*)"`))?.[1];
 // &amp; last, so an escaped entity such as &amp;quot; is decoded once, not twice.
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-const INDEXED = ['/', '/legal', '/privacy'];
+const INDEXED = ['/', '/legal', '/privacy', '/support'];
 // The pages that had no content yet are gone until they have some (founder, 2026-11-16).
 const REMOVED = ['/journal', '/terms'];
 

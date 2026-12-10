@@ -1,0 +1,11 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { LINKS } from '../data/site';
+import { localize } from '../i18n/lang';
+
+// The App Store's support URL.
+---
+<Doc lang="en" title="Support" path="/support" description="Help with the DressYou app: write to support@dressyouapp.com.">
+  <p>For help with the DressYou app, write to <a href={`mailto:${LINKS.support}`}>{LINKS.support}</a>. The same address takes questions about your account and your data, and requests to exercise your rights.</p>
+  <p>Read the app’s <a href={localize('en', '/legal/privacy')}>privacy notice</a> and <a href={localize('en', '/legal/terms')}>terms of use</a>.</p>
+</Doc>
