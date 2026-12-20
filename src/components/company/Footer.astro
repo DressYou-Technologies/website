@@ -1,0 +1,15 @@
+---
+import { COMPANY_NAV } from '../../i18n/company';
+import { localize, type Lang } from '../../i18n/lang';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = COMPANY_NAV[lang];
+---
+<footer class="site">
+  <span>{t.city}</span>
+  <nav aria-label={t.legal}>
+    <a href={localize(lang, '/legal')}>{t.legal}</a>
+    <a href={localize(lang, '/privacy')}>{t.privacy}</a>
+  </nav>
+</footer>

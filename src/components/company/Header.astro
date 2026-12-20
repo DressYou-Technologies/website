@@ -1,0 +1,20 @@
+---
+// The company pages' own header: the name, the two pages, help, and the other language. On phones the links move into a
+// full-screen menu (scripts/company/motion.js).
+import { COMPANY_NAV } from '../../i18n/company';
+import { LANGS, localize, type Lang } from '../../i18n/lang';
+
+interface Props { lang: Lang; path: '/team' | '/manifesto' }
+const { lang, path } = Astro.props;
+const t = COMPANY_NAV[lang], other = LANGS.find((l) => l !== lang)!;
+const here = (p: string) => (p === path ? { class: 'on', 'aria-current': 'page' as const } : {});
+---
+<header class="site">
+  <a class="brand" href={localize(lang, '/')}>DressYou</a>
+  <nav aria-label="DressYou">
+    <a href={localize(lang, '/manifesto')} data-page {...here('/manifesto')}>{t.manifesto}</a>
+    <a href={localize(lang, '/team')} data-page {...here('/team')}>{t.team}</a>
+    <a href={localize(lang, '/support')}>{t.support}</a>
+    <a href={localize(other, path)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+  </nav>
+</header>

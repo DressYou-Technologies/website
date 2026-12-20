@@ -1,0 +1,82 @@
+---
+// The team page: a hero of the five teams, a card per team, and each team's view (its hero, its open roles) in the same
+// document, switched by scripts/company/team.js. Without scripts the page shows the five teams and each card links its view.
+import Base from '../../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { LINKS } from '../../data/site';
+import { TEAM_COPY, TEAM_KEYS } from '../../i18n/company';
+import { localize, type Lang } from '../../i18n/lang';
+import '../../styles/company/base.css';
+import '../../styles/company/team.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = TEAM_COPY[lang];
+const path = '/team', base = localize(lang, path);
+// the figure on each team's card
+const FACE = { engineering: 'e4', product: 'p1a', marketing: 'm5a', design: 'd1', operations: 'o5' } as const;
+const count = (n: number) => (n ? `${n} ${n > 1 ? t.count.many : t.count.one}` : t.count.zero);
+const first = t.open.engineering;
+---
+<Base lang={lang} path={path} title={t.meta.title} description={t.meta.description}>
+  <Header lang={lang} path={path} />
+  <main id="main">
+    <section class="hero">
+      <div class="stage">
+        <canvas class="gl" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <canvas class="hud" aria-hidden="true"></canvas>
+      </div>
+      <a class="back" href={base} hidden>{t.back}</a>
+      <div class="copy">
+        <h1 data-decode>{t.hero[0]}<br>{t.hero[1]}</h1>
+        <p class="tagline" hidden></p>
+        <p class="lede" hidden></p>
+      </div>
+    </section>
+
+    <div class="views">
+      <section class="teams v-home">
+        <div class="head"><h2 data-decode>{t.join}</h2></div>
+        <div class="grid home">
+          <canvas aria-hidden="true"></canvas>
+          {TEAM_KEYS.map((k, i) => (
+            <a class="card" data-world={k} data-img={FACE[k]} href={`${base}?team=${k}`}>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <div><b class="name">{t.teams[k].name}</b><span class="go"><span class="count">{count(t.open[k].length)}</span> <i>→</i></span></div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="teams v-team" hidden>
+        <div class="head"><h2>{t.roles}</h2></div>
+        <div class="grid three members">
+          <canvas aria-hidden="true"></canvas>
+          {[0, 1, 2].map((i) => (
+            <button type="button" class="card" data-world="engineering" data-img={first[i]?.img ?? first[0].img} hidden>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <div><b class="name"></b><span class="go"><span class="lv"></span> <i>→</i></span></div>
+            </button>
+          ))}
+        </div>
+        <p class="none" hidden>{t.none}</p>
+        <p class="any">{t.any} <button type="button" class="open-any">{t.anyButton} <i>→</i></button></p>
+        <nav class="others" aria-label={t.join}></nav>
+      </section>
+    </div>
+  </main>
+  <Footer lang={lang} />
+
+  <div class="scrim" hidden></div>
+  <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <button class="close" type="button">{t.sheet.close}</button>
+    <div class="sheet-body"></div>
+  </aside>
+  <script type="application/json" id="company-copy" set:html={JSON.stringify({ ...t, email: LINKS.email })}></script>
+</Base>
+
+<script>
+  import '../../scripts/company/team.js';
+</script>

@@ -1,0 +1,65 @@
+/* The company pages (team, manifesto): a night palette, black with a mix of white (near-black ink, cool greys, one warm white accent),
+   one family (IBM Plex Mono), one motion language (things settle, light passes, nothing bounces). */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/IBMPlexMono-300-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/IBMPlexMono-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/IBMPlexMono-600-latin.woff2') format('woff2'); }
+html body {
+  --ink: #080c10;        /* page: the darkest teal of the sky, never pure black */
+  --night: #101820;      /* raised surfaces */
+  --slate: #5e656e;      /* lines, quiet text */
+  --haze: #a3a8b0;       /* cool grey: secondary text */
+  --mist: #ecebf1;       /* primary text */
+  --rose: #d9d4ca;       /* warm white: rare accent (focus, active, taglines) */
+  --line: rgba(163, 168, 176, .16);
+  --pad: clamp(16px, 3vw, 48px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #080c10; }
+html body { background: var(--ink); color: var(--mist); font-family: 'IBM Plex Mono', ui-monospace, monospace; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--haze); color: var(--ink); }
+:focus-visible { outline: 1px solid var(--rose); outline-offset: 3px; }
+
+/* type scale: one family, three weights, lowercase titles that end with a full stop */
+.eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--haze); }
+h1 { font-size: clamp(34px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; }
+h2 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -.04em; font-weight: 600; }
+.lede { font-size: 14px; line-height: 1.55; color: var(--haze); font-weight: 400; }
+
+header.site { position: absolute; top: 0; left: 0; right: 0; transition: opacity .5s var(--ease); display: flex; justify-content: space-between; align-items: center; padding: 26px var(--pad); font-size: 13px; z-index: 50; }
+header.site .brand { font-weight: 600; font-size: 17px; letter-spacing: -.03em; }
+header.site nav { display: flex; gap: 26px; color: var(--haze); }
+header.site nav a:hover, header.site nav .on { color: var(--mist); }
+header.site nav .on { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--rose); }
+
+/* page to page: the page fades out on the way out and in on arrival (see site.js). No cross-document view transition:
+   it holds the old page frozen until the new one has drawn its first picture. */
+body { animation: page-in .7s var(--ease) both; }
+body.page-out { opacity: 0; transition: opacity .32s ease; }
+@keyframes page-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } body.page-out { transition: none; } }
+
+/* titles resolve letter by letter (see site.js); before the script runs they are simply shown */
+[data-decode] { font-variant-ligatures: none; }
+
+/* phones and small tablets: the brand on the left, a menu on the right that opens the pages over the whole screen */
+header.site .menu { display: none; font: inherit; color: var(--mist); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.menu-sheet { position: fixed; inset: 0; z-index: 80; background: var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 26px var(--pad) 40px; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+.menu-sheet.on { opacity: 1; pointer-events: auto; }
+.menu-sheet .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.menu-sheet .top b { font-weight: 600; font-size: 17px; letter-spacing: -.03em; }
+.menu-sheet .top button { font: inherit; color: var(--mist); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.menu-sheet nav { display: grid; gap: 6px; }
+.menu-sheet nav a, .menu-sheet nav span { font-size: clamp(40px, 12vw, 72px); font-weight: 600; letter-spacing: -.055em; line-height: 1.05; color: var(--mist);
+  transform: translateY(14px); opacity: 0; transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.menu-sheet nav span { color: var(--slate); }
+.menu-sheet.on nav > * { transform: none; opacity: 1; }
+.menu-sheet.on nav > *:nth-child(2) { transition-delay: .05s; } .menu-sheet.on nav > *:nth-child(3) { transition-delay: .1s; }
+.menu-sheet .foot { font-size: 12px; color: var(--slate); }
+@media (max-width: 760px) {
+  header.site nav { display: none; }
+  header.site .menu { display: inline-block; }
+  header.site { padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-sheet, .menu-sheet nav a, .menu-sheet nav span { transition: none; } }

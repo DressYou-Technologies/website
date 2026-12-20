@@ -17,7 +17,7 @@ const html = home.fr;
 const metaIn = (page, attr, key) => page.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]*)"`))?.[1];
 // &amp; last, so an escaped entity such as &amp;quot; is decoded once, not twice.
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-const INDEXED = ['/', '/legal', '/privacy', '/support'];
+const INDEXED = ['/', '/legal', '/privacy', '/support', '/team', '/manifesto'];
 // The pages that had no content yet are gone until they have some (founder, 2026-11-16).
 const REMOVED = ['/journal', '/terms'];
 
@@ -633,7 +633,10 @@ test('on phones the header bar has no height, so Safari paints no strip behind t
   assert.match(phone, /[{;]height:0[;}]/, 'a fixed box across the top of the screen makes Safari on iOS 26 and later draw a solid strip there');
 });
 
-const builtCss = async () => (await Promise.all((await readdir(new URL('_astro/', DIST))).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)))).join('');
+// The stylesheets as built: the files, and the small shared one Astro inlines in each page (the tokens, once the company
+// pages made it a chunk of its own).
+const builtCss = async () => (await Promise.all((await readdir(new URL('_astro/', DIST))).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)))).join('')
+  + [...(await read('index.html')).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
 
 // Each section once set its own side room, width and title size, so their text started on four different left edges
 // (founder, 2026-11-16: "alignment between elements"). They read the shared tokens (tokens.css).

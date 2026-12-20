@@ -1,0 +1,84 @@
+---
+// The manifesto, laid out like a printed essay: a page of text that dissolves into black silk, a contents rail, chapters
+// with large numerals, pull quotes (each after its chapter, after any plate), and plates made live (scripts/company/mf-fx.js) under the Team page's light.
+import Base from '../../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { MANIFESTO_COPY } from '../../i18n/company';
+import { localize, type Lang } from '../../i18n/lang';
+import '../../styles/company/base.css';
+import '../../styles/company/manifesto.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = MANIFESTO_COPY[lang];
+const path = '/manifesto';
+const last = t.chapters[t.chapters.length - 1].id;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} path={path} title={t.meta.title} description={t.meta.description}>
+  <canvas class="beam" aria-hidden="true"></canvas>
+  <Header lang={lang} path={path} />
+  <main id="main">
+    <section class="m-hero">
+      <div class="page-of-text" aria-hidden="true"></div>
+      <div class="glow"></div>
+      <canvas class="silk" data-fx="silk" role="img" aria-label={t.silk}></canvas>
+      <div class="inner">
+        <div class="eyebrow">{t.eyebrow.map((e) => <span>{e}</span>)}</div>
+        <h1 data-decode>{t.title}</h1>
+        <p class="stand">{t.stand}<b>{t.byline}</b></p>
+      </div>
+      <span class="cue">{t.cue}</span>
+    </section>
+
+    <div class="m-body">
+      <div class="rail-wrap"><nav class="rail" aria-label={t.contents}>
+        <div class="eyebrow">{t.contents}</div>
+        <ol>{t.chapters.map((c, i) => <li><a href={`#${c.id}`}><span>{n(i)}</span>{c.title}</a></li>)}</ol>
+        <p class="time">{t.time}</p>
+      </nav></div>
+
+      {t.chapters.map((c, i) => (
+        <Fragment>
+          <section class="chapter" id={c.id}>
+            <span class="num" aria-hidden="true">{n(i)}</span>
+            <div class="kicker">{c.kicker}</div>
+            <h2>{c.title}</h2>
+            <p class="lead">{c.lead}</p>
+            {c.body.map((p) => <p>{p}</p>)}
+          </section>
+          {c.id !== last && t.plates.filter((f) => f.after === c.id).map((f) => (
+            <figure class="plate">
+              <canvas class="img" data-fx={f.fx} data-word={t.you} role="img" aria-label={f.label}></canvas>
+              <figcaption><b>fig. {n(t.plates.indexOf(f))}</b><span>{f.caption}</span></figcaption>
+            </figure>
+          ))}
+          {t.pulls.filter((q) => q.after === c.id).map((q) => <blockquote class="pull"><p>{q.text}</p><cite>{q.cite}</cite></blockquote>)}
+        </Fragment>
+      ))}
+    </div>
+
+    {t.plates.filter((f) => f.after === last).map((f) => (
+      <figure class="plate">
+        <canvas class="img" data-fx={f.fx} role="img" aria-label={f.label}></canvas>
+        <figcaption><b>fig. {n(t.plates.indexOf(f))}</b><span>{f.caption}</span></figcaption>
+      </figure>
+    ))}
+
+    <section class="closing">
+      <div class="eyebrow">{t.closing.eyebrow}</div>
+      <div class="say">
+        <h2 data-decode>{t.closing.title}</h2>
+        {t.closing.lines.map((l) => <p>{l}</p>)}
+        <p class="sign">{t.closing.sign}</p>
+        <a class="go" href={localize(lang, '/team')} data-page>{t.closing.join}</a>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  import '../../scripts/company/manifesto.js';
+</script>
