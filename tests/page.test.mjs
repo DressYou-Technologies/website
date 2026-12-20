@@ -36,12 +36,11 @@ test('each home page carries its language, title, description, canonical and alt
 });
 
 // English is the default (founder, 2026-10-31): English at the root, French under /fr, and the old /en links land at the root.
+// Which language the root page opens in: tests/language.test.mjs.
 test('the root is English and French lives under /fr', async () => {
   for (const [file, lang] of [['index.html', 'en'], ['legal.html', 'en'], ['fr.html', 'fr'], ['fr/legal.html', 'fr']]) {
     assert.match(await read(file), new RegExp(`<html lang="${lang}"`), file);
   }
-  const { redirects = [] } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-  assert.deepEqual(redirects, [{ source: '/en', destination: '/', permanent: true }, { source: '/en/:path*', destination: '/:path*', permanent: true }]);
 });
 
 // The public address is info@ (founder, 2026-11-01, from the content brief), never hello@ or contact@.
@@ -403,11 +402,11 @@ test('the footer links the home page sections, then the legal notice and privacy
   }
 });
 
-// Only finished pages are linked (founder, 2026-10-31): the company pages wait, so the menu keeps the other language.
-// Wide screens have no menu: the header shows the two languages itself (founder, 2026-11-17).
-test('the header logo goes home, and the header and the menu offer the other language with no page in the works', async () => {
+// Only finished pages are linked (founder, 2026-10-31): the company pages wait. The language follows the browser, so
+// neither the header nor the menu links another page (hub ruling, 2026-12-20).
+test('the header logo goes home, and the header and the menu link no other page', async () => {
   for (const lang of LANGS) {
-    const header = home[lang].match(/<header[\s\S]*?<\/header>/)[0], other = LANGS.find((l) => l !== lang);
+    const header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
     const brand = header.match(/<a class="brand"[\s\S]*?<\/a>/)?.[0] ?? '';
     assert.match(brand, new RegExp(`^<a class="brand"[^>]*href="${localize(lang, '/')}"[^>]*aria-label="DressYou"`), `${lang}: the logo is not a link home`);
     // The wordmark alone, white and black, crossfaded as the menu button changes colour.
@@ -415,8 +414,8 @@ test('the header logo goes home, and the header and the menu offer the other lan
     assert.match(header, /<button[^>]*popovertarget="menu"/, `${lang}: no menu button`);
     const linksOf = (part, link) => [...part.matchAll(link)].map(([, href, label]) => [decode(text(label)), href]);
     const bar = header.match(/<div class="bar"[\s\S]*?(?=<div id="menu")/)[0], menu = header.slice(header.indexOf('id="menu"'));
-    assert.deepEqual(linksOf(bar, /<a\b[^>]*href="([^"]+)"[^>]*hreflang[^>]*>([\s\S]*?)<\/a>/g), [[other.toUpperCase(), localize(other, '/')]], `${lang}: the header`);
-    assert.deepEqual(linksOf(menu, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [[other.toUpperCase(), localize(other, '/')]], `${lang}: the menu`);
+    assert.deepEqual(linksOf(bar, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [], `${lang}: the header`);
+    assert.deepEqual(linksOf(menu, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [], `${lang}: the menu`);
     for (const path of ['/about', '/careers', '/press', '/help']) {
       await assert.rejects(access(new URL(fileOf(lang, path), DIST)), `${lang} ${path} is still built`);
     }
@@ -653,13 +652,6 @@ test('every page lets the keyboard skip the header, in its language', async () =
   }
 });
 
-test('the link to the other language is named by the letters it shows', () => {
-  for (const lang of LANGS) {
-    const [, name, shown] = home[lang].match(/<a href="[^"]*" hreflang="\w+" lang="\w+" aria-label="([^"]*)"[^>]*>(\w+)<\/a>/) ?? [];
-    assert.ok(shown && decode(name).startsWith(shown), `${lang}: "${name}" does not start with "${shown}" (WCAG 2.5.3)`);
-  }
-});
-
 // On a phone the stylist's chat is set smaller than on a wide screen, so a whole answer fits above the input (founder,
 // 2026-11-17: "a bit too big on mobile phone", its end "cropped at the footer").
 test('the stylist chat is set smaller on phones', async () => {
@@ -675,12 +667,11 @@ test('the script and the styles agree on a phone held sideways and on where wide
   const sideways = `(orientation:landscape) and (height<=${short})`;
   assert.ok(css.replaceAll(' ', '').includes(sideways.replaceAll(' ', '')), `no rule for ${SHORT_QUERY}`);
   assert.match(css, /\.away:not\(:focus-within,:has\(\.menu-pop:popover-open\)\)\{[^}]*opacity:0/, 'the header never leaves (Header.astro)');
-  // The menu button and the header's own language links trade places where the phone layout ends. The rule that hides
-  // the button comes after the one that lays it out, or it hides nothing.
+  // The menu button shows only where the phone layout ends. The rule that hides it comes after the one that lays it out,
+  // or it hides nothing.
   const phone = FULL_MENU_QUERY.match(/max-width: ([\d.]+)px/)[1], past = Math.ceil(Number(phone));
   const shown = css.search(/\.hdr-burger\[[^\]]*\]\{/), gone = css.search(new RegExp(`@media \\(width>=${past}px\\)\\{\\.hdr-burger[^{]*\\{display:none`));
   assert.ok(shown >= 0 && gone > shown, 'wide screens still show the menu button');
-  assert.match(css, new RegExp(`@media \\(width<=${phone.replace('.', '\\.')}px\\)\\{[^@]*\\.hdr-langs[^{]*\\{display:none`), 'phones show the language links outside the menu');
   const wide = Number(WIDE_QUERY.match(/min-width: (\d+)px/)[1]);
   assert.ok(css.includes(`(width<=${wide - .02}px)`), `the styles' narrow layouts do not end where ${WIDE_QUERY} starts`);
 });

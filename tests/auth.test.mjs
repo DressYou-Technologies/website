@@ -13,21 +13,22 @@ test('a verification link is verified unless the API added an error', () => {
   assert.equal(readVerifiedLink('?lang=en'), 'verified');
 });
 
-test("the browser's language is its first one the site has", () => {
+test("the browser's language is its first one, when the site has it", () => {
   assert.equal(browserLang(['fr-FR', 'en-US']), 'fr');
+  assert.equal(browserLang(['FR-ca']), 'fr');
   assert.equal(browserLang(['en-GB', 'fr']), 'en');
-  assert.equal(browserLang(['de-DE', 'FR-ca']), 'fr');
-  assert.equal(browserLang(['de', 'it']), undefined);
+  assert.equal(browserLang(['de-DE', 'fr']), undefined);
   assert.equal(browserLang([]), undefined);
 });
 
-// Founder, 2026-11-13: French automatically when the browser's language is French, the /fr page as it is, the switch kept.
+// Founder, 2026-11-13: French automatically when the browser's language is French, the /fr page as it is. There is no
+// switch: the language follows the browser, as on the root page.
 test('a French browser on the root page goes to French, and nothing else moves', () => {
   assert.equal(opensInFrench('en', '', ['fr-FR', 'en']), true);
   assert.equal(opensInFrench('en', '?error=TOKEN_EXPIRED', ['fr']), true);
   assert.equal(opensInFrench('en', '', ['en-GB', 'fr']), false);
-  assert.equal(opensInFrench('en', '', ['de']), false);
-  // The switch brought this browser to English, so it stays.
+  assert.equal(opensInFrench('en', '', ['de-DE', 'fr']), false);
+  // The link asked for English, so it stays.
   assert.equal(opensInFrench('en', '?lang=en', ['fr-FR']), false);
   assert.equal(opensInFrench('en', '?error=INVALID_TOKEN&lang=en', ['fr-FR']), false);
   // The French page never moves, so the two pages cannot loop.
