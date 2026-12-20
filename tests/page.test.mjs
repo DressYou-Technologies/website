@@ -161,10 +161,11 @@ const readable = (page) => [
 
 test('no page, title, description or llms.txt breaks the copy rules', async () => {
   const sources = [...await Promise.all(pages.map(async (page) => [page, readable(await read(page))])), ['llms.txt', await read('llms.txt')]];
-  // The privacy notice and terms, drafts and the published version 2026-12, are counsel's text, kept word for word (they
-  // use semicolons) until counsel and the founder settle them.
+  // The privacy notice and terms, drafts and the published versions, are counsel's text, kept word for word (they use
+  // semicolons) until counsel and the founder settle them.
   const COUNSEL_TEXT = new Set(['privacy-draft.html', 'fr/privacy-draft.html', 'terms-draft.html', 'fr/terms-draft.html',
-    'legal/privacy.html', 'fr/legal/privacy.html', 'legal/terms.html', 'fr/legal/terms.html']);
+    'legal/privacy.html', 'fr/legal/privacy.html', 'legal/terms.html', 'fr/legal/terms.html',
+    'legal/2026-12/privacy.html', 'fr/legal/2026-12/privacy.html']);
   for (const [name, body] of sources) for (const [bad, what] of BANNED) {
     if (bad === ';' && COUNSEL_TEXT.has(name)) continue;
     const at = body.toLowerCase().indexOf(bad);
@@ -559,6 +560,19 @@ test('no link on a draft page points at a repository file or at a page the site 
       if (url.origin !== SITE.url || href.startsWith('#')) continue;
       const found = await Promise.any(built(decodeURI(url.pathname)).map((name) => access(new URL(name, DIST)))).then(() => true, () => false);
       assert.ok(found, `${file} links ${href}, which the site does not have`);
+    }
+  }
+});
+
+// The app links /legal/privacy, which serves the current version; each earlier one stays at /legal/<version>/privacy.
+test('the app privacy notice serves version 2026-12-22, and version 2026-12 keeps its own address', async () => {
+  const VERSIONS = { en: ['Version 2026-12-22, effective 22 December 2026', 'Version 2026-12, effective 8 December 2026'],
+    fr: ['Version 2026-12-22, en vigueur le 22 décembre 2026', 'Version 2026-12, en vigueur le 8 décembre 2026'] };
+  for (const [lang, [current, earlier]] of Object.entries(VERSIONS)) {
+    for (const [path, line] of [['/legal/privacy', current], ['/legal/2026-12/privacy', earlier]]) {
+      const article = (await read(fileOf(lang, path))).match(/<article class="doc"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+      assert.equal(decode(text(article.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? '')), line, `${lang} ${path}`);
+      assert.match(article, /<h3 id="ai">/, `${lang} ${path}: no #ai`);
     }
   }
 });
