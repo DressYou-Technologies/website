@@ -63,7 +63,6 @@ function menuPop(menu: HTMLElement) {
   menu.addEventListener('toggle', (e) => {
     if (!(e instanceof ToggleEvent) || e.newState !== 'open' || !motion()) return;
     gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: .25, ease: 'power2.out' });
-    gsap.from(menu.querySelectorAll('.menu-item'), { y: 10, opacity: 0, duration: .3, stagger: .04, delay: .06, ease: 'power3.out' });
   });
 }
 

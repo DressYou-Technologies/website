@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import GetLink from './GetLink.astro';
 import DownloadIcon from './DownloadIcon.astro';
-import LangSwitch from './LangSwitch.astro';
 import { LINKS } from '../data/site';
 import { qrSvg } from '../lib/qr';
 import { COPY } from '../i18n/copy';
@@ -10,15 +9,14 @@ import { localize, type Lang } from '../i18n/lang';
 import wordWhite from '../assets/brand/wordmark-white.png';
 import wordBlack from '../assets/brand/wordmark-black.png';
 
-interface Props { lang: Lang; path: string }
-const { lang, path } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
 ---
 <header class="top">
   <a class="brand" href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" loading="eager" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" loading="eager" /></a>
   <div class="bar">
     <GetLink kind="extension" class="hdr-ext"><DownloadIcon size={16} />{t.get.extension}</GetLink>
-    <LangSwitch lang={lang} path={path} class="hdr-langs" />
     <span class="hdr-app">
       <GetLink kind="app">{appLabel}</GetLink>
       {LINKS.appUrl && (
@@ -34,7 +32,6 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
       <GetLink kind="app" class="menu-app">{appLabel}</GetLink>
       <GetLink kind="extension" class="menu-ext"><DownloadIcon size={16} />{t.get.extension}</GetLink>
     </div>
-    <LangSwitch lang={lang} path={path} class="menu-item menu-langs" />
   </div>
 </header>
 
@@ -76,9 +73,6 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
     transition: transform .55s cubic-bezier(.65,0,.35,1), height .42s cubic-bezier(.32,.94,.3,1), font-size .42s cubic-bezier(.32,.94,.3,1), border-radius .42s cubic-bezier(.32,.94,.3,1);
   }
 
-  /* Wide screens: the two languages sit in the header and there is no menu, which held nothing else (founder, 2026-11-17). */
-  .bar :global(.hdr-langs) { min-height: 44px; margin: 0 12px; }
-
   /* The export's burger, on phones: two bars that cross while the menu is open. 44 px keeps the touch target. */
   .hdr-burger { display: grid; place-items: center; width: 44px; height: 44px; margin-left: 2px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: #fff; cursor: pointer; transition: color .45s ease; }
   @media (min-width: 600px) { .hdr-burger { display: none; } }
@@ -113,7 +107,7 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
     .hdr-burger.on-light { color: #0a0a0a; }
     /* 44 px tall to tap, and inset like the menu button's bars. */
     .brand { height: 44px; padding: 0 14px; }
-    .hdr-app, .bar :global(.hdr-langs) { display: none; }
+    .hdr-app { display: none; }
     .menu-pop { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; padding: calc(env(safe-area-inset-top) + 96px) 28px calc(env(safe-area-inset-bottom) + 28px); border-radius: 0; color: #fff; background: #0a0a0b; box-shadow: none; }
     .menu-pop:popover-open { display: flex; flex-direction: column; }
     .menu-close { position: absolute; top: calc(env(safe-area-inset-top) + 20px); right: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 16px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
@@ -121,7 +115,6 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
     .menu-get { display: grid; gap: 10px; margin-top: auto; padding-top: 28px; }
     .menu-get :global(.menu-app) { background: #fff; color: #0a0a0a; }
     .menu-get :global(.menu-ext) { background: rgba(255,255,255,.1); color: #fff; }
-    .menu-pop :global(.menu-langs) { margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
     :global(html:has(.menu-pop:popover-open)) { overflow: hidden; }
   }
 

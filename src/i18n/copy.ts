@@ -24,7 +24,6 @@ const en = {
   },
   // Until the app has a store page its button offers the waitlist (founder, 2026-11-17).
   get: { app: 'get the app', waitlist: 'join the waitlist', extension: 'get the extension', qr: 'QR code to download the app' },
-  lang: { label: 'lire en français' },
   menu: { label: 'menu' },
   hero: { lines: ['try it on', "before it’s yours."], sub: 'your digital twin. your style. your AI stylist.' },
   how: {
@@ -166,7 +165,6 @@ const fr: Copy = {
     tagline: "Essaie-le avant qu’il soit à toi.",
   },
   get: { app: "télécharger l’app", waitlist: 'rejoindre la liste d’attente', extension: "installer l’extension", qr: "QR code pour télécharger l’app" },
-  lang: { label: 'read in English' },
   menu: { label: 'menu' },
   hero: { lines: ['essaie-le', "avant qu’il soit à toi."], sub: 'ton jumeau numérique. ton style. ton styliste IA.' },
   how: {
