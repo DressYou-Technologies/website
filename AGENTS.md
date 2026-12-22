@@ -31,7 +31,7 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - `src/lib/schema.ts` — every page's JSON-LD.
 - `src/motion/` — one GSAP module per section, started from `index.ts` under `gsap.matchMedia`.
 - `src/assets/{people,feed,garments}/` — image masters; Astro serves AVIF/WebP at each slot's size.
-- `src/assets/manifest.json` — provenance of every master (model, prompt). They are generated, temporary placeholders.
+- `src/assets/manifest.json` — where every master comes from: its model and prompt, or its shop and product. All are temporary.
 - `public/` — served as-is: fonts with their OFL licences, icons, crawler files, the share images, the IndexNow key (`<key>.txt`).
 - `tests/` — Node's built-in runner. No framework.
 
@@ -52,6 +52,7 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - The logo mark is white on transparency. Anything that may sit on a light background (favicons,
   touch icons) needs the black plate baked in, or it disappears.
 - The information pages' people (`look-*`) stand on one flat ground, the `--studio` token, so no frame shows around them.
+  The home page's (`wall-*`, `render-*`) stand on paper of several tones. Everyone wears real products, named in the manifest.
   How they and the shops' garments are made: `tools/imagery/README.md`.
 - Fonts are latin and latin-ext subsets. Keep each OFL licence beside its font.
 

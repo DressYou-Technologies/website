@@ -9,9 +9,11 @@ const byId = new Map(Object.entries(masters).map(([path, mod]) => [path.slice(pa
 const SHARES: [RegExp, number][] = [[/-(loafers|boots|trainers|bag)$/, .62], [/-(jeans|cords|trousers|skirt)$/, .86]];
 export const shareOf = (id: ImageId) => SHARES.find(([name]) => name.test(id))?.[1] ?? 1;
 
-// How the information pages serve a picture. Astro's own quality, 50 in AVIF, wipes the weave off wool and the edge off a
-// print (founder, 2026-12-22: "make them at max quality").
-const QUALITY = 78;
+// Astro's own quality, 50 in AVIF, wipes the weave off wool and the edge off a print (founder, 2026-12-22: "make them at
+// max quality").
+export const QUALITY = 78;
+
+// How the information pages serve a picture.
 const WIDTHS = { person: [180, 270, 400, 600, 900, 1200, 1600], item: [80, 120, 180, 270, 400, 600, 900] };
 /** Hundredths of the screen's width, on a phone, a tablet and a computer. */
 export type Span = [phone: number, tablet: number, computer: number];

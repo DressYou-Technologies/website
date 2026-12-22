@@ -2,7 +2,7 @@
 import { Image, Picture } from 'astro:assets';
 import AppButton from './AppButton.astro';
 import { FEED_TRACKS, FRIENDS, FRIEND_ROUNDS, LOOK_PIECES, OUTFITS, WARDROBE_ROWS } from '../data/site';
-import { image } from '../lib/image';
+import { QUALITY, image } from '../lib/image';
 import { COPY } from '../i18n/copy';
 import type { Lang } from '../i18n/lang';
 
@@ -18,6 +18,8 @@ const picks = OUTFITS.map((o) => o.pieces.map((piece, row) => WARDROBE_ROWS[row]
 const first = OUTFITS[0];
 // The friends' pick in each round: the picked look (0 or 1) with the most votes.
 const winners = FRIEND_ROUNDS.map((round) => (round.votes.filter((v) => v === 1).length * 2 > round.votes.length ? 1 : 0));
+// The looks to pick from and the two picked are drawn at one size, so they share their files.
+const friendLook = { formats: ['avif' as const, 'webp' as const], quality: QUALITY, widths: [150, 290, 440, 600, 780], sizes: '(min-width: 1100px) 145px, (min-width: 600px) 285px, 52vw', alt: '', loading: 'lazy' as const };
 const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z';
 const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z';
 ---
@@ -35,7 +37,7 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
         <div class="wlayer">
           {first.pieces.map((id) => <Image class="wfly cutout" src={image(id)} width={80} height={80} densities={[1, 2]} alt="" loading="lazy" />)}
           <div class="wout">
-            {OUTFITS.map((outfit, i) => <Picture src={image(outfit.render)} formats={['avif', 'webp']} widths={[480, 800, 1152]} sizes="(min-width: 900px) 380px, 70vw" alt="" loading="lazy" pictureAttributes={{ 'data-outfit': String(i), class: i === 0 ? 'shown' : '' }} />)}
+            {OUTFITS.map((outfit, i) => <Picture src={image(outfit.render)} formats={['avif', 'webp']} quality={QUALITY} widths={[260, 520, 780, 1152]} sizes="(min-width: 1700px) 470px, (min-width: 1100px) 375px, 260px" alt="" loading="lazy" pictureAttributes={{ 'data-outfit': String(i), class: i === 0 ? 'shown' : '' }} />)}
             <span class="wshine"></span>
           </div>
         </div>
@@ -89,11 +91,11 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
         <div class="fstage" aria-hidden="true">{FRIEND_ROUNDS.map((round, r) => (
           <div class:list={['fround', { first: r === 0 }]}>
             <div class="fpick4">{round.looks.map((id, k) => (
-              <span class:list={['fthumb', { chosen: round.picked.includes(k) }]}><Picture src={image(id)} formats={['avif', 'webp']} widths={[180, 340]} sizes="170px" alt="" loading="lazy" /><span class="ftick"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="ftap"></span></span>
+              <span class:list={['fthumb', { chosen: round.picked.includes(k) }]}><Picture src={image(id)} {...friendLook} /><span class="ftick"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="ftap"></span></span>
             ))}</div>
             <div class="fduo">{round.picked.map((k, side) => (
               <div class="fopt">
-                <div class:list={['fimg', { fwin: side === winners[r] }]}><Picture src={image(round.looks[k])} formats={['avif', 'webp']} widths={[320, 480]} sizes="190px" alt="" loading="lazy" /></div>
+                <div class:list={['fimg', { fwin: side === winners[r] }]}><Picture src={image(round.looks[k])} {...friendLook} /></div>
                 {side === winners[r] && <><span class="fpick"></span><span class="fcheck"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span></>}
                 <span class="votes">{round.asked.map((f, k) => round.votes[k] === side && <Image class="fvote" data-friend={f} src={image(FRIENDS[f].photo)} width={26} height={26} densities={[1, 2]} alt="" loading="lazy" />)}</span>
               </div>

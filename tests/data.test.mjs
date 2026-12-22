@@ -7,8 +7,7 @@ import { PAGES } from '../src/info/index.ts';
 
 const ASSETS = new URL('../src/assets/', import.meta.url);
 const GROUPS = ['people', 'feed', 'garments', 'shops'];
-// The product's image model: 2.5 made the first masters, 2.6 the Explore posts, the skirt added on 2026-12-04 and the
-// information pages' looks.
+// The product's image model: 2.5 made half of the feed's posts, 2.6 the other half and everyone the site dresses.
 const MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.6-sunburst'];
 const WALL_COLUMNS = 9;
 const WALL_ROWS = 3;
@@ -79,6 +78,21 @@ test('every look stands on the panel\'s flat ground, with the same room above as
     for (let x = 0; x < width; x++) for (const y of [0, height - 1]) assert.ok(off(x, y) <= FLAT, `${id}: its edge shows at ${x}, ${y}`);
     const rows = Array.from({ length: height }, (_, y) => y).filter((y) => { for (let x = 0; x < width; x++) if (off(x, y) > BODY) return true; return false; });
     for (const room of [rows[0] / height, 1 - (rows.at(-1) + 1) / height]) assert.ok(room > ROOM[0] && room < ROOM[1], `${id}: ${(room * 100).toFixed(1)}% of room`);
+  }));
+});
+
+// The home page's people stand on paper of several tones, a little darker behind them than on the floor: what a row holds
+// besides its own two ends is the person.
+test('everyone on the wall and in the try-ons has one size, with the same room above as below', async () => {
+  const WIDTH = 256, BODY = 24, ROOMS = { wall: .10, render: .07 }, SLACK = .012;
+  const people = [...masters.keys()].filter((id) => /^(wall|render)-/.test(id));
+  assert.ok(people.length > WALL_PEOPLE);
+  await Promise.all(people.map(async (id) => {
+    const { data, info: { width, height } } = await sharp(new URL(`people/${id}.jpg`, ASSETS).pathname).resize(WIDTH).raw().toBuffer({ resolveWithObject: true });
+    const at = (x, y, c) => data[(y * width + x) * 3 + c];
+    const holds = (y) => { for (let x = 0; x < width; x++) for (let c = 0; c < 3; c++) if (Math.abs(at(x, y, c) - (at(0, y, c) + at(width - 1, y, c)) / 2) > BODY) return true; return false; };
+    const rows = Array.from({ length: height }, (_, y) => y).filter(holds);
+    for (const room of [rows[0] / height, 1 - (rows.at(-1) + 1) / height]) assert.ok(Math.abs(room - ROOMS[id.split('-')[0]]) < SLACK, `${id}: ${(room * 100).toFixed(1)}% of room`);
   }));
 });
 

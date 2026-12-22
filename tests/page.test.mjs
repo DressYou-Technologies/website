@@ -104,7 +104,7 @@ const THEIR_WORDS = /^how\.(shops|safari)\b/;
 // Everything but the stylist's lines is lowercase like the app, names apart (founder, 2026-11-17). Search titles, size
 // letters and the document pages keep their capitals.
 const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit|style)\b|^how\.tryOn\.rooms\.\d+\.\d+\.size\b/;
-const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Arket|QR|English|French|Paris|Safari|iPhone)\b/g;
+const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Omnes|QR|English|French|Paris|Safari|iPhone)\b/g;
 test('the site writes in lowercase like the app, apart from what the stylist says', () => {
   for (const lang of LANGS) {
     const said = new Set(stylistLines(lang));
@@ -665,7 +665,7 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   for (const path of ['/', '/fr', '/legal/privacy', '/guides/feed.xml', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
     assert.deepEqual(policy(path), ['same-site'], path);
   }
-  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-red.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
+  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-redblazer.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
     assert.deepEqual(policy(path), ['cross-origin'], path);
   }
   assert.match(all['permissions-policy'] ?? '', /camera=\(\)/);

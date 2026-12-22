@@ -4,7 +4,7 @@ import appIcon from '../assets/brand/app-icon.png';
 import orb from '../assets/brand/dewai-orb.png';
 import frame from '../assets/device/iphone-18-pro-black.png';
 import { HOW, type Shop } from '../data/site';
-import { image } from '../lib/image';
+import { QUALITY, image } from '../lib/image';
 import { COPY } from '../i18n/copy';
 import type { Lang } from '../i18n/lang';
 
@@ -174,9 +174,9 @@ const NAV: Record<Shop, Icon[]> = { uniqlo: ['search', 'user', 'cart', 'menu'], 
                   <div class="wsheet">
                     <span class="wgrab"></span>
                     <div class="wsbar"><svg viewBox="0 0 24 24">{(CIRCLES.dots ?? []).map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}</svg><svg viewBox="0 0 24 24">{ICON.close.map((d) => <path d={d} />)}</svg></div>
-                    <span class="wspic"><Picture class="cutout" src={image(HOW.wardrobe.start)} formats={['avif', 'webp']} widths={[300, 600]} sizes="240px" alt="" loading="lazy" /><span class="wfav"><svg viewBox="0 0 24 24"><path class="fill" d={ICON.heart[0]} /></svg></span></span>
+                    <span class="wspic"><Picture class="cutout" src={image(HOW.wardrobe.start)} formats={['avif', 'webp']} widths={[300, 560, 780]} sizes="260px" alt="" loading="lazy" /><span class="wfav"><svg viewBox="0 0 24 24"><path class="fill" d={ICON.heart[0]} /></svg></span></span>
                     <div class="wsid"><span><b>{HOW.wardrobe.grid.find((piece) => piece.id === HOW.wardrobe.start)?.brand}</b><span>{t.wardrobe.piece.name}</span></span><span class="dewai"><Image src={orb} width={28} height={28} densities={[2, 3]} alt="" /></span></div>
-                    <div class="wsin"><span class="wsthumbs">{renders.map((id) => <span><Picture src={image(id)} formats={['avif', 'webp']} widths={[60, 120]} sizes="30px" alt="" loading="lazy" /></span>)}</span><b>{t.wardrobe.piece.inOutfits}</b><svg viewBox="0 0 24 24">{ICON.right.map((d) => <path d={d} />)}</svg></div>
+                    <div class="wsin"><span class="wsthumbs">{renders.map((id) => <span><Picture src={image(id)} formats={['avif', 'webp']} quality={QUALITY} widths={[60, 120]} sizes="30px" alt="" loading="lazy" /></span>)}</span><b>{t.wardrobe.piece.inOutfits}</b><svg viewBox="0 0 24 24">{ICON.right.map((d) => <path d={d} />)}</svg></div>
                     <span class="wstry">{t.wardrobe.piece.wearWith}<span class="hring"></span></span>
                   </div>
                   <!-- The outfit maker (NavOutfitMaker): one row per type, the pick large in the middle and its neighbours small
@@ -239,7 +239,7 @@ const NAV: Record<Shop, Icon[]> = { uniqlo: ['search', 'user', 'cart', 'menu'], 
                     <div class="rbar"><svg viewBox="0 0 24 24">{(CIRCLES.dots ?? []).map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}</svg><svg viewBox="0 0 24 24">{ICON.close.map((d) => <path d={d} />)}</svg></div>
                     <div class="rview"><div class="rbody">
                       <div class="rcard">
-                        <Picture class="hrimg" src={image(id)} formats={['avif', 'webp']} widths={[400, 800]} sizes="262px" alt="" loading="lazy" />
+                        <Picture class="hrimg" src={image(id)} formats={['avif', 'webp']} quality={QUALITY} widths={[220, 440, 640]} sizes="210px" alt="" loading="lazy" />
                         <span class="hsweep"></span>
                         <span class="rmaking"><span class="rspin"></span><b>{t.tryOn.making}</b></span>
                       </div>

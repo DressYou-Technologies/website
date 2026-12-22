@@ -1,5 +1,6 @@
 // Writes the share images: public/og-image.jpg, five wall people above the white logo, and public/og/<page>.jpg, one per
 // information page, its looks or its items side by side with no word on them (Google shows such pictures larger).
+// Also public/email/models.jpg, the banner of the sign-up emails (emails/ in the dressyou repo), four more of the wall.
 // node scripts/og-image.mjs
 import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -25,6 +26,13 @@ async function home() {
     .jpeg(JPEG).toFile('public/og-image.jpg');
 }
 
+// The emails show it 540 px wide, from this address: the file is replaced, never renamed.
+async function email() {
+  const people = ['wall-w-burgundysuit', 'wall-m-denimset', 'wall-w-creampleats', 'wall-m-jacquard'], width = 280, height = 560;
+  const tiles = await Promise.all(people.map(async (id, i) => ({ input: await sharp(master(id)).resize(width, height).toBuffer(), left: i * width, top: 0 })));
+  await sharp({ create: { width: people.length * width, height, channels: 3, background: NIGHT } }).composite(tiles).jpeg(JPEG).toFile('public/email/models.jpg');
+}
+
 // Each picture has the same share of the width: a person at the image's whole height, an item with room around it.
 async function looks(file, ids) {
   const MARGIN = 40, ITEM_ROOM = 18, ITEM_HEIGHT = 320, width = Math.floor((WIDTH - 2 * MARGIN) / ids.length);
@@ -38,5 +46,5 @@ async function looks(file, ids) {
 }
 
 await mkdir('public/og', { recursive: true });
-await Promise.all([home(), looks('guides', GUIDES.map((page) => page.picture)), ...PAGES.map((page) => looks(slug(page.path), page.share))]);
-console.log(`public/og-image.jpg and ${PAGES.length + 1} images in public/og/`);
+await Promise.all([home(), email(), looks('guides', GUIDES.map((page) => page.picture)), ...PAGES.map((page) => looks(slug(page.path), page.share))]);
+console.log(`public/og-image.jpg, public/email/models.jpg and ${PAGES.length + 1} images in public/og/`);

@@ -1,5 +1,5 @@
 // Every image slot on the page, by master file stem in src/assets/{people,feed,garments}.
-// The images are temporary generated placeholders; swapping one is a change here and a new master.
+// The images are temporary; swapping one is a change here and a new master.
 
 export type ImageId = string;
 export interface Post { handle: string; age: string; image: ImageId; liked?: boolean }
@@ -27,15 +27,15 @@ export const LINKS: { appUrl: string | null; extensionUrl: string | null; email:
 
 // Column-major: 9 columns on the hero cylinder, 3 tiles each.
 export const WALL: ImageId[][] = [
-  ['wall-w-tank', 'wall-m-locs', 'wall-w-silver'],
-  ['wall-m-suit', 'wall-w-braids', 'wall-m-knit'],
-  ['wall-w-curls', 'wall-m-skate', 'wall-w-hijab'],
-  ['wall-m-polo', 'wall-w-afro', 'wall-m-camel'],
-  ['wall-w-street', 'wall-m-athletic', 'wall-w-wrap'],
-  ['wall-m-denim', 'wall-w-linen', 'wall-m-leather'],
-  ['wall-w-red', 'wall-m-overshirt', 'wall-w-pleats'],
-  ['wall-m-workwear', 'wall-w-knitset', 'wall-m-varsity'],
-  ['wall-w-blonde', 'wall-m-preppy', 'wall-w-track'],
+  ['wall-w-redblazer', 'wall-m-denimset', 'wall-w-handknit'],
+  ['wall-m-tweedsuit', 'wall-w-plaidcoat', 'wall-m-camo'],
+  ['wall-w-suedeskirt', 'wall-m-patchknit', 'wall-w-orangerugby'],
+  ['wall-m-yellowhoodie', 'wall-w-fairisle', 'wall-m-stripedpolo'],
+  ['wall-w-greencoat', 'wall-m-cordcoat', 'wall-w-anorak'],
+  ['wall-m-rustjacket', 'wall-w-greencardigan', 'wall-m-skijacket'],
+  ['wall-w-creampleats', 'wall-m-shearlingcoat', 'wall-w-shearling'],
+  ['wall-m-leather', 'wall-w-burgundysuit', 'wall-m-jacquard'],
+  ['wall-w-honeydress', 'wall-m-checkjacket', 'wall-w-rubydress'],
 ];
 
 // Real shops' product pages as their phone sites lay them out, each with the shop's own packshot (founder, 2026-11-01):

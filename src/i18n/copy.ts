@@ -70,7 +70,7 @@ const en = {
       rooms: [
         [{ name: 'midi wool blend coat', from: 'Zara', size: 'M', price: '149 €' }, { name: 'black wide trousers', size: 'M' }],
         [{ name: 'black knit polo', size: 'L' }, { name: 'ecru wide trousers', size: '32' }, { name: 'brown loafers', size: '43' }],
-        [{ name: 'black satin midi skirt', from: 'Arket', size: 'S', price: '59 €' }, { name: 'white oxford shirt', size: 'S' }],
+        [{ name: 'black satin maxi skirt', from: 'Omnes', size: '8', price: '£59' }, { name: 'white oxford shirt', size: 'S' }],
       ],
     },
     // Per scene: the card beside the phone, then the question. A piece from a shop or the feed gets its size the way the app
@@ -79,7 +79,7 @@ const en = {
     scenes: [
       { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'what goes with it?', a: 'Great pick! It goes with your black trousers and turtleneck. Here are 3 outfits.' },
       { kind: 'facts' as const, label: 'your friday', rows: [['18°', 'weather', 'dry all evening'], ['3', 'outfits', 'with this polo']], q: 'good for friday’s dinner?', a: 'Yes, perfect for dinner. It will be 18° and dry, so no jacket needed.' },
-      { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L'], fit: 'S', style: 'M', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
+      { kind: 'size' as const, sizes: ['6', '8', '10', '12'], fit: '8', style: '10', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
     ],
   },
   more: {
@@ -223,14 +223,14 @@ const fr: Copy = {
       rooms: [
         [{ name: 'manteau mi-long en laine', from: 'Zara', size: 'M', price: '149 €' }, { name: 'pantalon large noir', size: 'M' }],
         [{ name: 'polo en maille noir', size: 'L' }, { name: 'pantalon large écru', size: '32' }, { name: 'mocassins marron', size: '43' }],
-        [{ name: 'jupe midi en satin noire', from: 'Arket', size: 'S', price: '59 €' }, { name: 'chemise oxford blanche', size: 'S' }],
+        [{ name: 'jupe longue noire en satin', from: 'Omnes', size: '8', price: '59 £' }, { name: 'chemise oxford blanche', size: 'S' }],
       ],
     },
     sizeCard: { label: 'taille recommandée', fit: 'ta taille', style: 'comme tu l’aimes' },
     scenes: [
       { kind: 'size', sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'ça va avec quoi ?', a: 'Beau choix ! Ton pantalon noir et ton col roulé vont très bien avec. Voici 3 tenues.' },
       { kind: 'facts', label: 'ton vendredi', rows: [['18°', 'météo', 'sec toute la soirée'], ['3', 'tenues', 'avec ce polo']], q: 'pour le dîner de vendredi ?', a: 'Oui, parfait pour ce dîner. Il fera 18° et sec, pas besoin de veste.' },
-      { kind: 'size', sizes: ['XS', 'S', 'M', 'L'], fit: 'S', style: 'M', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
+      { kind: 'size', sizes: ['6', '8', '10', '12'], fit: '8', style: '10', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
     ],
   },
   more: {
