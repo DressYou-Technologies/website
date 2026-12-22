@@ -23,7 +23,7 @@ const { blocks, lang, shots } = Astro.props;
   // telling a screen reader it is a table.
   const { caption, head, rows, stack } = block.table;
   return (
-    <div class:list={['table', { stack }]}>
+    <div class:list={['table', { stack, 'many-columns': head.length > 2 }]}>
       <table role="table">
         <caption>{typeset(caption, lang)}</caption>
         <thead role="rowgroup"><tr role="row">{head.map((cell) => <th role="columnheader" scope="col">{typeset(cell, lang)}</th>)}</tr></thead>
