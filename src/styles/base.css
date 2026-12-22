@@ -19,6 +19,8 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Headings balance their lines and paragraphs avoid a lone last word. */
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
+/* An address set as code has no space to break at: narrow phones slid the whole page sideways (/bot). */
+code { overflow-wrap: anywhere; }
 img { display: block; }
 /* The twin and the garments are cutouts: whole, centred on the studio grey, with room on every side. */
 img.cutout { object-fit: contain; padding: var(--cutout-pad); background: var(--cutout-bg); }
