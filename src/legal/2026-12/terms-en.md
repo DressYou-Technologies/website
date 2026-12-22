@@ -22,7 +22,7 @@ Body capture takes a front photograph of you, with the app's camera or from your
 
 Capture refuses a photograph that shows more than one person, does not show a whole body, is below the quality needed, or shows nudity, underwear or swimwear, and guides you to try again.
 
-DressYou makes your digital twin from this photograph: a generated image of you, from the front. You approve your digital twin before it is used; before approving it you have one second chance, either a new scan or an adjustment described in your own words. The free plan allows two digital twin generations per account, the first and that second chance; the paid tier allows two a month. Generating your digital twin again, for example after a new haircut, counts as a generation.
+DressYou makes your digital twin from this photograph: a generated image of you, from the front. You approve your digital twin before it is used. If it does not look like you, or later, for example after a new haircut, you take or choose a new photograph and DressYou makes it again, within the fair-use limits that apply to every account.
 
 Your photograph makes your digital twin and your outfit images, and nothing else: DressYou takes no measurement from it.
 

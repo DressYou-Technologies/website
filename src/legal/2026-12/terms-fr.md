@@ -22,7 +22,7 @@ La capture du corps repose sur une photo de vous, de face, prise avec l'appareil
 
 La capture refuse une photo qui montre plusieurs personnes, ne montre pas le corps entier, n'atteint pas la qualité requise, ou montre de la nudité, des sous-vêtements ou un maillot de bain, et vous guide pour recommencer.
 
-DressYou crée votre jumeau numérique à partir de cette photo : une image générée de vous, de face. Vous validez votre jumeau numérique avant qu'il soit utilisé ; avant de le valider, vous disposez d'une seconde chance, soit un nouveau scan, soit un ajustement décrit avec vos propres mots. L'offre gratuite permet deux générations du jumeau numérique par compte, la première et cette seconde chance ; l'offre payante en permet deux par mois. Générer à nouveau votre jumeau numérique, par exemple après une nouvelle coupe de cheveux, compte comme une génération.
+DressYou crée votre jumeau numérique à partir de cette photo : une image générée de vous, de face. Vous validez votre jumeau numérique avant qu'il soit utilisé. S'il ne vous ressemble pas, ou plus tard, par exemple après une nouvelle coupe de cheveux, vous prenez ou choisissez une nouvelle photo et DressYou le crée à nouveau, dans les limites d'usage raisonnable qui s'appliquent à chaque compte.
 
 Votre photo sert à créer votre jumeau numérique et vos images de tenues, et à rien d'autre : DressYou n'en tire aucune mesure.
 
