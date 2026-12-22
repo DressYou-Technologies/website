@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeLight } from './light.js';
+import { PIC, drop, picture } from './pictures.js';
 
 const NOISE = /* glsl */`
   float h11(float p){ p = fract(p * .1031); p *= p + 33.33; p *= p + p; return fract(p); }
@@ -33,12 +34,7 @@ export function cards(grid) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x080c10);
   const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -10, 10);
   const loader = new THREE.TextureLoader(new THREE.LoadingManager());
-  const imgLoader = new THREE.ImageLoader(loader.manager);
-  const tex = (src, srgb = true) => { // retries twice if the network drops a picture
-    const t = new THREE.Texture(); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    const get = (n) => imgLoader.load(src + (n ? `?r=${n}` : ''), (img) => { t.image = img; t.needsUpdate = true; }, undefined, () => { if (n < 2) setTimeout(() => get(n + 1), 400 * (n + 1)); });
-    get(0); return t;
-  };
+  const tex = (src, srgb = true) => picture(src, { srgb, manager: loader.manager });
   const els = [...grid.querySelectorAll('.card')];
 
   const list = els.map((el, i) => {
@@ -49,6 +45,7 @@ export function cards(grid) {
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
       fragmentShader: /* glsl */`
         uniform sampler2D uMap, uDepth; uniform vec3 uFit; uniform float uImgAspect, uAspect, uFocus, uLit, uTime, uKind, uFlash, uSeed; uniform vec2 uPar, uSize, uFlashAt; varying vec2 vUv;
+        ${PIC}
         ${NOISE}
         vec2 cover(vec2 s){ vec2 uv = s - .5; float r = uAspect / uImgAspect;
           if (r > 1.) uv.y /= r; else uv.x *= r;
@@ -59,6 +56,7 @@ export function cards(grid) {
           float s = (uFit.y - uFit.x) / (${FEET.toFixed(3)} - ${HEAD.toFixed(3)});
           float top = uFit.x + ((1. - v.y) - ${HEAD.toFixed(3)}) * s;
           return vec2(uFit.z + (v.x - .5) * s * uAspect / uImgAspect, 1. - top); }
+        float depth(vec2 p){ return texture2D(uDepth, vec2(p.x, 1. - p.y), 3.).r; }
         // small specks on a grid of cells, each rising at its own pace: cheap particles inside the card
         float specks(vec2 q, float rise, float dens){
           vec2 g = vec2(9., 14.); q.y -= uTime * rise; vec2 c = floor(q * g), f = fract(q * g) - .5;
@@ -70,10 +68,10 @@ export function cards(grid) {
           vec2 uv = fit(vUv);
           // soft depth (a lower mip) so the lean stretches edges a little instead of doubling the character
           vec2 o = uPar * vec2(1., -1.);
-          float d = texture2D(uDepth, uv, 3.).r;
-          for (int i = 0; i < 3; i++) d = texture2D(uDepth, uv - o * (d - .4), 3.).r;
+          float d = depth(uv);
+          for (int i = 0; i < 3; i++) d = depth(uv - o * (d - .4));
           vec2 p = uv - o * (d - .4);
-          vec3 col = texture2D(uMap, p).rgb;
+          vec3 col = PIC(uMap, p).rgb;
           // the background turns to a dark neutral charcoal (the person keeps their colours), then: dark at rest, lifted when lit
           float bg = 1. - smoothstep(.15, .45, d);
           col = mix(col, vec3(dot(col, vec3(.2126, .7152, .0722))) * .8, bg * .6);
@@ -108,6 +106,7 @@ export function cards(grid) {
   });
 
   function setImage(c, id, focus = .5) {
+    for (const u of [c.mat.uniforms.uMap, c.mat.uniforms.uDepth]) if (u.value) drop(u.value);
     c.mat.uniforms.uMap.value = tex(`/media/company/${id}.webp`);
     c.mat.uniforms.uDepth.value = tex(`/media/company/${id}_depth.webp`, false);
     c.mat.uniforms.uFocus.value = focus;

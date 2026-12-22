@@ -4,7 +4,7 @@
 // The words come from the page (#company-copy, src/i18n/company.ts), the pictures from /media/company.
 import { scene } from './scene.js';
 import { cards } from './cards.js';
-import { decode, decodeOnView, pageLinks, menu } from './motion.js';
+import { pageLinks, rise, riseOnView } from './motion.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -33,16 +33,13 @@ const urlOf = (w) => (w ? `${BASE}?team=${w}` : BASE);
 
 // ------------------------------------------------------------------ the hero and the two card grids
 let current = teamFromUrl();
-const hero = scene($('.stage'), current ? HEROES[current] : HOME);
+const hero = scene($('.stage'), current ? HEROES[current] : HOME, HOME);
 cards($('.grid.home'));
-const roleCards = cards($('.grid.members'));
-$$('.grid.home .card').forEach((c) => {
-  const n = T.open[c.dataset.world].length;
-  $('.count', c).textContent = n ? `${n} ${n > 1 ? T.count.many : T.count.one}` : T.count.zero;
-});
+const members = $('.grid.members'), roleCards = members && cards(members);   // only when a role is open
 document.addEventListener('stage-ready', () => $('.stage').classList.add('ready'));
-// fetch the five team pictures once the page is calm, so opening a team never waits
-(window.requestIdleCallback || setTimeout)(() => NAMES.forEach((w) => hero.load(HEROES[w])), { timeout: 2500 });
+// download the five teams' pictures once the page is calm, so opening a team waits for nothing but their decoding, which
+// the light covers
+if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(() => NAMES.forEach((w) => hero.warm(HEROES[w])), { timeout: 2500 });
 
 // put the words and pictures of a team (or of the team page, w = null) in place, without any motion
 function apply(w) {
@@ -52,7 +49,6 @@ function apply(w) {
   $$('.v-team').forEach((e) => (e.hidden = !w));
   $('.back').hidden = !w;
   const h1 = $('h1'), tag = $('.copy .tagline'), lede = $('.copy .lede');
-  delete h1.dataset.done;
   if (!w) {
     h1.innerHTML = `${esc(T.hero[0])}<br>${esc(T.hero[1])}`; tag.hidden = lede.hidden = true;
     document.title = T.meta.title;
@@ -63,21 +59,23 @@ function apply(w) {
   tag.textContent = team.tagline; lede.textContent = team.lede;
   document.title = `${team.name} · DressYou`;
   const roles = T.open[w];
-  $$('.grid.members .card').forEach((el, i) => { el.hidden = !roles[i]; });
-  $$('.grid.members .card').forEach((el, i) => {
-    const r = roles[i]; if (!r) return;
-    roleCards.setAt(i, r.img, w); el.dataset.i = i;
-    $('.name', el).textContent = r.t; $('.lv', el).textContent = r.lv;
-  });
-  $('.grid.members').hidden = !roles.length; $('.none').hidden = !!roles.length;
-  $('.grid.members').style.setProperty('--n', Math.max(1, roles.length));
+  $('.v-team .any span').textContent = roles.length ? T.any : T.noneHere;
+  if (members) {
+    $('.hiring').hidden = !roles.length;
+    members.style.setProperty('--n', Math.max(1, roles.length));
+    const slots = $$('.card', members);
+    slots.forEach((el, i) => { el.hidden = !roles[i]; });
+    slots.forEach((el, i) => {
+      const r = roles[i]; if (!r) return;
+      roleCards.setAt(i, r.img, w); el.dataset.i = i;
+      $('.name', el).textContent = r.t; $('.lv', el).textContent = r.lv;
+    });
+  }
   $('.others').innerHTML = NAMES.filter((x) => x !== w).map((x) => `<a href="${urlOf(x)}" data-team="${x}">${esc(T.teams[x].name)} →</a>`).join('');
 }
 apply(current);
-decode($('h1'));
-decodeOnView();
+riseOnView();
 pageLinks();
-menu();
 
 // ------------------------------------------------------------------ changing view: light crosses the whole screen
 // A band of light runs across the screen and the night closes behind it, the view changes in the dark, a second band
@@ -91,6 +89,7 @@ const BEAMS = [ // [where in the band 0..1, width px, strength, drift, colour fr
 function sweepEl(dir) {
   const W = innerWidth, F = Math.round(Math.max(160, W * .42));
   const o = document.createElement('div'); o.className = 'beams' + (dir === 'back' ? ' back' : '');
+  o.dataset.tone = 'dark';   // it covers the page when the header reads its ground (chrome.ts)
   const beam = ([x, w, a, d, c], zone) => `<i class="beam${c ? ' fringe' : ''}" style="left:${Math.round(zone + x * F - w / 2)}px;width:${w}px;opacity:${a}" data-d="${d}"></i>`;
   o.innerHTML = `<div class="sweep" style="width:${W + 2 * F}px;--f:${F}px"><div class="veil"></div><div class="glow lead"></div><div class="glow trail"></div>`
     + BEAMS.map((b) => beam(b, 0)).join('') + BEAMS.map((b) => beam([1 - b[0], b[1], b[2], b[3], b[4]], W + F)).join('') + '</div>';
@@ -128,7 +127,7 @@ async function go(w, dir) {
   if (busy) { queued = [w, dir]; return; }
   if (w === current) return;
   busy = true;
-  const loading = w ? Promise.race([hero.load(HEROES[w]), sleep(3500)]) : Promise.resolve();
+  const loading = Promise.race([hero.load(w ? HEROES[w] : HOME), sleep(3500)]);
   const from = current;
   await sweep(dir, async () => {
     apply(w);
@@ -137,7 +136,7 @@ async function go(w, dir) {
     else { const card = $(`.grid.home .card[data-world="${from}"]`); scrollTo(0, card ? Math.max(0, card.getBoundingClientRect().top + scrollY - innerHeight * .3) : 0); }
     await loading; await frames(2);
   });
-  decode(w || scrollY < innerHeight * .5 ? $('h1') : $('.v-home h2'));
+  rise(w || scrollY < innerHeight * .5 ? $('h1') : $('.v-home h2'));
   busy = false;
   if (queued) { const [x, d] = queued; queued = null; go(x, d); }
 }
@@ -164,30 +163,18 @@ addEventListener('popstate', (e) => {
   go(teamFromUrl(), dir);
 });
 
-// ------------------------------------------------------------------ the role sheet: what the role is, and how to apply
-const sheet = $('.sheet'), scrim = $('.scrim');
-let opener = null;
-function openRole(i) {
-  const r = T.open[current][i] || { ...T.application, open: true };
-  const S = T.sheet, list = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+// ------------------------------------------------------------------ the sheet: what a role is, or the open application, and how to apply
+const sheet = $('.sheet');
+function openSheet(role) {
+  const r = role ?? T.application, S = T.sheet, list = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const mail = `mailto:${T.email}?subject=${encodeURIComponent(`${S.subject}: ${r.t}`)}`;
-  $('.sheet-body').innerHTML = `<div class="eyebrow">${esc(T.teams[current].name)}</div><h3 id="sheet-title">${esc(r.t)}</h3><p class="tagline">${esc(r.l)}</p>
-    ${r.open ? `<h4>${esc(S.bar)}</h4>${list(T.bar)}`
-    : `<p class="meta">${esc(r.lv)} · ${esc(S.where)}</p><h4>${esc(S.own)}</h4>${list(r.d)}<h4>${esc(S.who)}</h4>${list(r.y)}<h4>${esc(S.proof)}</h4>${list(r.p)}<h4>${esc(S.barAll)}</h4>${list(T.bar)}`}
-    <div class="apply"><h4>${esc(S.apply)}</h4><p>${esc(S.applyText)}</p><a class="write" href="${esc(mail)}">${esc(S.write)} →</a></div>`;
-  scrim.hidden = sheet.hidden = false;
-  requestAnimationFrame(() => { scrim.classList.add('on'); sheet.classList.add('on'); });
-  document.documentElement.classList.add('locked');
-  $('.close', sheet).focus();
+  $('.sheet-body').innerHTML = `<p class="eyebrow">${esc(current ? T.teams[current].name : 'DressYou')}</p><h3 id="sheet-title">${esc(r.t)}</h3><p class="tagline">${esc(r.l)}</p>
+    ${role ? `<p class="meta">${esc(r.lv)} · ${esc(S.where)}</p><h4>${esc(S.own)}</h4>${list(r.d)}<h4>${esc(S.who)}</h4>${list(r.y)}<h4>${esc(S.proof)}</h4>${list(r.p)}<h4>${esc(S.barAll)}</h4>${list(T.bar)}`
+    : `<h4>${esc(S.bar)}</h4>${list(T.bar)}`}
+    <h4>${esc(S.apply)}</h4><p>${esc(S.applyText)}</p><a class="write" href="${esc(mail)}">${esc(S.write)}</a>`;
+  sheet.showModal();
+  sheet.scrollTop = 0;
 }
-function closeRole() {
-  scrim.classList.remove('on'); sheet.classList.remove('on');
-  document.documentElement.classList.remove('locked');
-  setTimeout(() => { scrim.hidden = sheet.hidden = true; }, reduce ? 0 : 450);
-  opener?.focus();
-}
-$('.grid.members').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; opener = b; openRole(+b.dataset.i); });
-$('.open-any').addEventListener('click', (e) => { opener = e.currentTarget; openRole(T.open[current].length); });
-$('.close', sheet).addEventListener('click', closeRole);
-scrim.addEventListener('click', closeRole);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) closeRole(); });
+members?.addEventListener('click', (e) => { const b = e.target.closest('.card'); if (b) openSheet(T.open[current][+b.dataset.i]); });
+$$('.open-any').forEach((a) => a.addEventListener('click', (e) => { if (plain(e)) return; e.preventDefault(); openSheet(); }));
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });   // the backdrop

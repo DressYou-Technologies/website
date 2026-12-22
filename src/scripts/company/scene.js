@@ -9,6 +9,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeLight } from './light.js';
+import { PIC, bytes, drop, picture } from './pictures.js';
 
 const VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
 const NOISE = /* glsl */`
@@ -17,7 +18,8 @@ const NOISE = /* glsl */`
     return mix(mix(h21(i), h21(i + vec2(1, 0)), u.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), u.x), u.y); }`;
 const DEPTH = [1, .55, .3, .12];          // how much each layer follows the lean: people and ground, near land, far land, sky
 
-export function scene(stage, first) {
+// `hub`: the scene every other goes back to; it stays on the card.
+export function scene(stage, first, hub) {
   const params = new URLSearchParams(location.hash.slice(1));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('still');
   const canvas = stage.querySelector('canvas.gl');
@@ -26,16 +28,15 @@ export function scene(stage, first) {
   const root = new THREE.Scene(); root.background = new THREE.Color(0x080c10);
   const camera = new THREE.OrthographicCamera(0, 1, 1, 0, -10, 10);   // stage pixels, y up
   const manager = new THREE.LoadingManager();
-  const imgLoader = new THREE.ImageLoader(manager);
+  // a phone shows a hero some 1,200 pixels wide: half the master's width, a quarter of its memory
+  const width = stage.clientWidth < 700 ? 1280 : 0;
+  const files = (c) => [0, 1, 2, 3].map((k) => [`/media/company/${c.plate}_L${k}.webp`, true]).concat([[`/media/company/${c.plate}_N.webp`, false]]);
   const cache = {};
-  // a texture that loads once, retries twice if the network drops it, and says when it is ready (or given up on)
-  const tex = (src, srgb = true) => cache[src] || (cache[src] = (() => {
-    let done; const ready = new Promise((r) => (done = r));
-    const t = new THREE.Texture(); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.ready = ready;
+  const tex = ([src, srgb]) => (cache[src] ??= (() => {
+    const t = picture(src, { srgb, width, manager });
     t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4;
-    const get = (n) => imgLoader.load(src + (n ? `?r=${n}` : ''), (img) => { t.image = img; t.needsUpdate = true; try { renderer.initTexture(t); } catch (e) {} done(); },
-      undefined, () => (n < 2 ? setTimeout(() => get(n + 1), 400 * (n + 1)) : done()));
-    get(0); return t;
+    t.ready.then(() => { if (cache[src] === t && t.image) renderer.initTexture(t); });
+    return t;
   })());
 
   const U = { uTime: { value: 0 }, uStage: { value: new THREE.Vector2(1, 1) }, uLight: { value: new THREE.Vector2() }, uKeyCol: { value: new THREE.Color(1, .95, .88) },
@@ -48,6 +49,7 @@ export function scene(stage, first) {
     vertexShader: VERT,
     fragmentShader: /* glsl */`
       uniform sampler2D uMap, uNrm; uniform vec2 uStage, uLight, uFlashAt; uniform vec3 uLamp, uKeyCol; uniform vec4 uQuad, uRect; uniform float uImgAspect, uFocus, uTime, uFlash, uK, uPoster; varying vec2 vUv;
+      ${PIC}
       ${NOISE}
       vec2 cover(vec2 s){ vec2 uv = s - .5; float r = (uQuad.z / uQuad.w) / uImgAspect;
         if (r > 1.) uv.y /= r; else uv.x *= r;
@@ -59,15 +61,15 @@ export function scene(stage, first) {
         vec2 p = uPoster > .5 ? poster(vUv) : cover(vUv);
         float far = step(2.5, uK);
         float inside = uPoster > .5 ? step(0., p.x) * step(p.x, 1.) * step(0., p.y) * step(p.y, 1.) : 1.;
-        float below = uPoster > .5 ? smoothstep(0., -.06, p.y) : 0.;
+        float below = uPoster > .5 ? 1. - smoothstep(0., .085, p.y) : 0.;   // the ground is in the night before the picture ends
         if (uPoster > .5 && far > .5) p = clamp(p, vec2(.002), vec2(.998));
         p += far * vec2(sin(uTime * .021) * .004, 0.) + far * (vn(p * 3. + uTime * .03) - .5) * .003;   // the far sky drifts a little
-        vec4 t = texture2D(uMap, p);
+        vec4 t = PIC(uMap, p);
         vec2 px = uQuad.xy + (vUv - .5) * uQuad.zw;
         float person = 0.; vec3 col = t.rgb;
         if (uK < .5) {
           // the front layer: the people keep their own colours; only the ground and sky take the grade
-          person = texture2D(uNrm, p).a;
+          person = PIC(uNrm, p).a;
         }
         // the background goes to a neutral, dark charcoal (no hue test: that made blocks on near-grey pixels); people keep their colours
         float bgw = uK < .5 ? 1. - person : 1.;
@@ -77,7 +79,7 @@ export function scene(stage, first) {
         float fall = exp(-pow(length(px - uLight) / uStage.y, 2.) * 1.4);
         col *= mix(.8, 1.06, fall);
         col += col * uFlash * exp(-length(px - uFlashAt) / uStage.y * 3.) * 1.2;
-        col = mix(col, vec3(.031, .047, .063), below * far);
+        col = mix(col, vec3(.031, .047, .063), below);
         gl_FragColor = vec4(col, far > .5 ? 1. : t.a * inside);
       }`,
     transparent: true, depthTest: false, depthWrite: false,
@@ -133,9 +135,10 @@ export function scene(stage, first) {
   let cfg = null, W = 1, H = 1;
   function show(c) {
     cfg = c;
+    const maps = files(c).map(tex);
     layers.forEach((m, k) => {
-      const u = m.material.uniforms; u.uMap.value = tex(`/media/company/${c.plate}_L${k}.webp`); u.uFocus.value = c.focus ?? .5;
-      if (k === 0) u.uNrm.value = tex(`/media/company/${c.plate}_N.webp`, false);
+      const u = m.material.uniforms; u.uMap.value = maps[k]; u.uFocus.value = c.focus ?? .5;
+      if (k === 0) u.uNrm.value = maps[4];
     });
     U.uKeyCol.value.setRGB(...(c.keyCol || [1, .95, .88]));
     const m = motes.material.uniforms, mc = c.motes || {};
@@ -215,10 +218,16 @@ export function scene(stage, first) {
   show(first);
   manager.onLoad = () => { layout(); document.dispatchEvent(new Event('stage-ready')); };
   draw();
-  const needs = (c) => [0, 1, 2, 3].map((k) => tex(`/media/company/${c.plate}_L${k}.webp`).ready).concat([tex(`/media/company/${c.plate}_N.webp`, false).ready]);
   return {
     show(c) { show(c); opened = timer.getElapsed(); },
-    load(c) { return Promise.all(needs(c)).then(() => layout()); },
+    // downloaded only, so a scene that may never open costs no memory
+    warm(c) { return Promise.allSettled(files(c).map(([src]) => bytes(src))); },
+    // ready to show. A scene that is neither shown, next nor the hub leaves the card.
+    load(c) {
+      const stay = new Set([hub, cfg, c].flatMap(files).map(([src]) => src));
+      for (const src of Object.keys(cache)) if (!stay.has(src)) { drop(cache[src]); delete cache[src]; }
+      return Promise.all(files(c).map((f) => tex(f).ready)).then(() => layout());
+    },
     pause(b) { paused = b; },
   };
 }

@@ -26,6 +26,7 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 
 - `src/data/site.ts` — every image slot on the page, the site's name, tagline, description and store links.
 - `src/components/` — one component per section, scoped CSS.
+- `src/lib/schema.ts` — every page's JSON-LD.
 - `src/motion/` — one GSAP module per section, started from `index.ts` under `gsap.matchMedia`.
 - `src/assets/{people,feed,garments}/` — image masters; Astro serves AVIF/WebP at each slot's size.
 - `src/assets/manifest.json` — provenance of every master (model, prompt). They are generated, temporary placeholders.
@@ -38,6 +39,9 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - No runtime request to a third-party origin: no CDN script, font or stylesheet.
 - Without the `motion` class on `<html>` (reduced motion, or no JS) every section shows its end state, still.
 - No `href="#"`: a link without a destination is not rendered.
+- `/` opens in the browser's language (`vercel.json`). The footer, never the header, lists every language (`LANGS`, `LANG_NAMES` in
+  `src/i18n/lang.ts`).
+- A section on a dark ground says so with `data-tone="dark"`: the phone header reads it to choose its colours (`src/scripts/chrome.ts`).
 
 ## Assets
 
@@ -47,6 +51,9 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 
 ## Metadata
 
-`src/layouts/Base.astro` (head and JSON-LD), `src/pages/sitemap.xml.ts`, `public/llms.txt` and
-`public/site.webmanifest` repeat the canonical URL, the name, the tagline and the description from
-`src/data/site.ts` and `src/i18n/copy.ts`. If one changes, change all of them; `tests/page.test.mjs` checks they agree.
+`src/layouts/Base.astro` (head), `src/lib/schema.ts` (JSON-LD) and `src/pages/sitemap.xml.ts` read the canonical URL, the
+name, the tagline and the description from `src/data/site.ts` and `src/i18n/copy.ts`. `public/llms.txt` and
+`public/site.webmanifest` repeat them by hand: if they change, change both too. `tests/page.test.mjs` checks they agree.
+
+DressYou's own profiles elsewhere (App Store, Instagram, LinkedIn…) go in `PROFILES` in `src/data/site.ts` as they open:
+search engines use them to tell this DressYou from others of the same name.

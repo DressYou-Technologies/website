@@ -1,11 +1,18 @@
 # Company pages: team and manifesto
 
-`/team` and `/manifesto` (and `/fr/...`), from the founder's sessions of 19–20 Dec 2026.
+`/team`, `/manifesto` and one page per open role, `/team/<role>` (and `/fr/...`), from the founder's sessions of 19–20 Dec 2026.
 
 - Words: `src/i18n/company.ts` (English and French together). The team stays anonymous; open roles are as few as possible.
-- Pages: `src/components/company/` (own header and footer), `src/pages/{,fr/}{team,manifesto}.astro`.
+- Pages: `src/components/company/`, `src/pages/{,fr/}{team,manifesto}.astro`, `src/pages/{,fr/}team/[role].astro`. They share the
+  site's header, waitlist, footer and Manrope titles (`src/layouts/Company.astro`); their night ground, pictures, light and words
+  are their own (founder, 2026-12-22).
+- Roles: none is open (founder, 2026-12-22). The ones written so far wait in `TEAM_COPY`, `jobs`. To open one, add its `slug` to
+  `OPEN` with the day it goes online: it gets its card, its own page, a place in the sitemap and a JobPosting, which Google's job
+  search and job boards read. Take it out of `OPEN` the day it is filled: a posting left up for a closed job gets a site dropped
+  from job search.
 - Scripts: `src/scripts/company/`. three.js (bundled, no CDN) draws the heroes from flat layers with a light pass
-  (`light.js`), the team cards (`cards.js`) and the manifesto's live plates and light (`mf-fx.js`).
+  (`light.js`), the team cards (`cards.js`) and the manifesto's live plates and light (`mf-fx.js`). A hero takes some 80 MB
+  once decoded, so `pictures.js` keeps the downloads and decodes only what is about to show, at half width on phones.
 - Media: `public/media/company/`. Each hero is a front layer (the people and their ground, `_L0`), three layers behind
   cut by depth (`_L1`–`_L3`) and the people's mask (`_N`). Cards and role figures come with a depth map (`_depth`).
   Masters were made with the image model the app uses (gpt-image-2.6-sunburst, quality max); their prompts and

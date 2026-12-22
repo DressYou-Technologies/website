@@ -9,7 +9,7 @@ import type { Lang } from './lang';
 // and the French wardrobe is the dressing (founder, 2026-11-16).
 
 // What the stylist checked before an answer: the kind of thing (its icon) and one short line saying what it found.
-export type CheckKind = 'weather' | 'calendar' | 'wardrobe' | 'style' | 'budget' | 'size' | 'delivery' | 'outfits';
+export type CheckKind = 'weather' | 'wardrobe' | 'outfits' | 'rule';
 type Check = [kind: CheckKind, line: string];
 const checks = (...rows: Check[]): Check[] => rows;
 
@@ -17,19 +17,20 @@ const en = {
   meta: {
     // The category first, then the two features people search for (founder, 2026-11-16).
     title: 'DressYou: social fashion app with virtual try-on and AI stylist',
-    description: 'DressYou is the social fashion app. Try on clothes from any shop on your twin, style your wardrobe, ask your AI stylist and share looks with friends.',
+    description: 'DressYou is the social fashion app. Try on clothes from any shop on your digital twin, style your wardrobe, ask your AI stylist and share looks with friends.',
     ogAlt: 'People in different outfits on a curved wall, with the DressYou logo.',
     locale: 'en_GB',
     tagline: "Try it on before it’s yours.",
+    who: 'The Paris company that makes the DressYou social fashion app. Its only website is dressyouapp.com.',
   },
   // Until the app has a store page its button offers the waitlist (founder, 2026-11-17).
-  get: { app: 'get the app', waitlist: 'join the waitlist', extension: 'get the extension', qr: 'QR code to download the app' },
+  get: { app: 'get the app', waitlist: 'join the waitlist', waitlistShort: 'join the waitlist', extension: 'get the extension', qr: 'QR code to download the app' },
   menu: { label: 'menu' },
   hero: { lines: ['try it on', "before it’s yours."], sub: 'your digital twin. your style. your AI stylist.' },
   how: {
     // Per source, in the phone's order (shop, wardrobe, feed): its heading and its four steps, as the content brief words
     // them (founder, 2026-11-01).
-    heads: ['try on from your favorite stores.', 'style your own wardrobe.', 'discover looks that match your style.'],
+    heads: ['try on from your favorite stores.', 'style your own wardrobe.', 'discover looks people really wear.'],
     next: 'next source',
     pause: 'pause the demos',
     steps: [
@@ -76,49 +77,52 @@ const en = {
     sizeCard: { label: 'recommended size', fit: 'fits you', style: 'as you like it' },
     scenes: [
       { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'what goes with it?', a: 'Great pick! It goes with your black trousers and turtleneck. Here are 3 outfits.' },
-      { kind: 'facts' as const, label: 'your friday', rows: [['18°', 'weather', 'clear at 8 pm'], ['8 pm', 'calendar', 'dinner']], q: 'good for friday’s dinner?', a: 'Yes, perfect for dinner. It will be 18° and dry, so no jacket needed.' },
+      { kind: 'facts' as const, label: 'your friday', rows: [['18°', 'weather', 'dry all evening'], ['3', 'outfits', 'with this polo']], q: 'good for friday’s dinner?', a: 'Yes, perfect for dinner. It will be 18° and dry, so no jacket needed.' },
       { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L'], fit: 'S', style: 'M', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
     ],
   },
   more: {
     title: 'more than virtual try-on.',
     wardrobe: { lines: ['your wardrobe.', 'more looks.'], text: 'add items once. mix and match them on your digital twin.' },
-    feed: { title: 'looks that match your style.', text: 'discover items worn by people who share your taste.', tryOutfit: 'try the outfit', tryOn: 'try on' },
+    feed: { title: 'looks people really wear.', text: 'people you follow first, then everyone, newest first.', tryOutfit: 'try the outfit', tryOn: 'try on' },
     friend: { ask: 'ask your friends', voting: 'voting…', title: 'get a second opinion.', text: 'share a look. see what your friends think.' },
   },
+  // What the stylist does in the app's first release, and nothing it does later: no price, budget, size, calendar, delivery
+  // or purchase (the app's docs/ai.md, 2026-12-22). tests/page.test.mjs holds it to that.
   stylist: {
     title: 'a stylist who knows you.',
     tabsLabel: 'what the stylist does',
-    tabs: ['get an opinion', 'dress for today', 'pack for a trip', 'find an item', 'shop for an event'],
+    tabs: ['get an opinion', 'dress for today', 'style an item', 'improve a look', 'dress for an event'],
     // Before each answer the stylist ticks off what it checked (founder, 2026-10-30), in the order the spec checks them.
     checked: 'checked for you',
     opinion: {
-      q: 'should i buy this coat?', item: 'wool blend coat · €89.95',
-      checks: checks(['size', 'Size M, like the coat you kept'], ['wardrobe', 'You own a similar camel coat'], ['outfits', 'Goes with 2 of your outfits']),
-      a: 'Good eye! Your camel coat already does the same job, so I’d skip this one.',
+      q: 'does this coat go with what i own?', item: 'wool blend coat',
+      checks: checks(['wardrobe', '52 items in your wardrobe'], ['outfits', 'Goes with 3 of your outfits'], ['wardrobe', 'You own a similar camel coat']),
+      a: 'Yes, with your ecru trousers and white sneakers. It’s very close to your camel coat, though, so you may not need both.',
     },
     day: {
       q: 'what should i wear today?',
-      checks: checks(['weather', '14°, rain at 6 pm'], ['calendar', 'Dinner at 8 pm'], ['wardrobe', '52 items in your wardrobe']),
+      checks: checks(['weather', '14°, rain at 6 pm'], ['rule', 'Your rule: no red for work'], ['wardrobe', '52 items in your wardrobe']),
       a: 'Your white oxford, black trousers, overshirt and Chelsea boots would be lovely. Rain is coming, so I’d save the suede for another day.',
       cta: 'try it on',
     },
-    trip: {
-      q: 'pack for lisbon, 4 days in may.',
-      checks: checks(['calendar', '14 to 17 May'], ['weather', '23° on average'], ['calendar', '1 dinner planned'], ['wardrobe', '52 items in your wardrobe']),
-      head: 'Lisbon · 4 days', count: '6 items · 5 outfits',
-      a: 'Everything comes from your wardrobe, so there’s nothing to buy. Have a lovely trip!',
+    item: {
+      q: 'what goes with these?', item: 'ecru wide trousers', yours: 'yours',
+      checks: checks(['weather', '21° and dry'], ['wardrobe', '6 of your tops go with them'], ['outfits', 'Already in 3 of your outfits']),
+      a: 'Your black knit polo and brown loafers go very well with them. Take the navy overshirt if the evening gets cool.',
+      cta: 'try it on',
     },
-    find: {
-      q: 'a black knit polo under €150, for friday.',
-      checks: checks(['budget', '€150 max'], ['size', 'Size M in stock'], ['style', 'You like black knits'], ['outfits', 'Goes with 3 of your outfits'], ['delivery', 'Delivery not guaranteed by Friday']),
-      name: 'knit polo', price: '€149 · Les Deux', fit: 'Goes with your ecru trousers', cta: 'try it on',
+    look: {
+      q: 'what would you change?', item: 'your look', worn: 'jeans and sneakers',
+      checks: checks(['outfits', 'The look you just tried on'], ['weather', '9° this evening'], ['wardrobe', 'You own Chelsea boots']),
+      a: 'Only the shoes. Your Chelsea boots are warmer tonight, and they dress up the jeans.',
+      name: 'chelsea boots', yours: 'yours', swap: 'Instead of the white sneakers', cta: 'try the change',
     },
-    buy: {
-      q: 'an outfit for saturday, under €100.',
-      checks: checks(['calendar', 'Birthday dinner'], ['wardrobe', 'You own black trousers and boots'], ['budget', '€100 max'], ['size', 'Size M in stock'], ['delivery', 'Delivery not guaranteed by Saturday']),
-      a: 'This knit looks lovely with your black trousers and boots. If it arrives late, your white oxford works beautifully too.',
-      name: 'merino turtleneck', price: '€99.95 · Benetton', cta: 'buy on Benetton',
+    event: {
+      q: 'dinner on saturday. what do i wear?',
+      checks: checks(['weather', 'Saturday evening: 16°, dry'], ['wardrobe', 'You own black trousers and boots'], ['outfits', '4 outfits for a dinner']),
+      a: 'Your taupe turtleneck, black trousers and Chelsea boots. It’s right for a dinner, and you won’t need a coat.',
+      cta: 'try it on', friends: 'ask your friends',
     },
     ask: 'ask your stylist',
   },
@@ -127,11 +131,13 @@ const en = {
     // the pages. The contact address follows as its own column.
     columns: [
       { label: 'product', links: [['try-on', '/#how'], ['wardrobe and feed', '/#more'], ['AI stylist', '/#stylist']] },
+      { label: 'company', links: [['manifesto', '/manifesto'], ['team', '/team'], ['support', '/support']] },
       { label: 'legal', links: [['legal notice', '/legal'], ['privacy', '/privacy'], ['terms of use', '/legal/terms'], ['app privacy', '/legal/privacy']] },
     ],
     contact: 'contact',
     rights: 'all rights reserved.',
     footer: 'footer',
+    language: 'language',
   },
   dialog: {
     close: 'close',
@@ -159,16 +165,17 @@ export type Copy = typeof en;
 const fr: Copy = {
   meta: {
     title: 'DressYou : l’app mode sociale avec essayage virtuel et styliste IA',
-    description: 'DressYou est l’app mode sociale. Essaie les vêtements de toute boutique sur ton jumeau, crée tes tenues, demande à ton styliste IA et partage tes looks.',
+    description: 'DressYou est l’app mode sociale. Essaie les vêtements de toute boutique sur ton jumeau numérique, crée tes tenues, demande à ton styliste IA et partage tes looks.',
     ogAlt: 'Des personnes en tenues variées sur un mur incurvé, avec le logo DressYou.',
     locale: 'fr_FR',
     tagline: "Essaie-le avant qu’il soit à toi.",
+    who: 'L’entreprise parisienne qui crée l’app mode sociale DressYou. Son seul site est dressyouapp.com.',
   },
-  get: { app: "télécharger l’app", waitlist: 'rejoindre la liste d’attente', extension: "installer l’extension", qr: "QR code pour télécharger l’app" },
+  get: { app: "télécharger l’app", waitlist: 'rejoindre la liste d’attente', waitlistShort: 'liste d’attente', extension: "installer l’extension", qr: "QR code pour télécharger l’app" },
   menu: { label: 'menu' },
   hero: { lines: ['essaie-le', "avant qu’il soit à toi."], sub: 'ton jumeau numérique. ton style. ton styliste IA.' },
   how: {
-    heads: ['essaie depuis tes boutiques préférées.', 'stylise ton dressing.', 'découvre des looks qui te ressemblent.'],
+    heads: ['essaie depuis tes boutiques préférées.', 'stylise ton dressing.', 'découvre des looks vraiment portés.'],
     next: 'source suivante',
     pause: 'mettre les démos en pause',
     steps: [
@@ -206,59 +213,62 @@ const fr: Copy = {
     sizeCard: { label: 'taille recommandée', fit: 'ta taille', style: 'comme tu l’aimes' },
     scenes: [
       { kind: 'size', sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'ça va avec quoi ?', a: 'Beau choix ! Ton pantalon noir et ton col roulé vont très bien avec. Voici 3 tenues.' },
-      { kind: 'facts', label: 'ton vendredi', rows: [['18°', 'météo', 'dégagé à 20 h'], ['20 h', 'agenda', 'dîner']], q: 'pour le dîner de vendredi ?', a: 'Oui, parfait pour ce dîner. Il fera 18° et sec, pas besoin de veste.' },
+      { kind: 'facts', label: 'ton vendredi', rows: [['18°', 'météo', 'sec toute la soirée'], ['3', 'tenues', 'avec ce polo']], q: 'pour le dîner de vendredi ?', a: 'Oui, parfait pour ce dîner. Il fera 18° et sec, pas besoin de veste.' },
       { kind: 'size', sizes: ['XS', 'S', 'M', 'L'], fit: 'S', style: 'M', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
     ],
   },
   more: {
     title: 'plus qu’un essayage virtuel.',
     wardrobe: { lines: ['ton dressing.', 'plus de looks.'], text: 'ajoute tes vêtements une fois. associe-les sur ton jumeau numérique.' },
-    feed: { title: 'des looks qui te ressemblent.', text: 'découvre des vêtements portés par des personnes qui partagent tes goûts.', tryOutfit: 'essayer la tenue', tryOn: 'essayer' },
+    feed: { title: 'des looks vraiment portés.', text: 'd’abord les personnes que tu suis, puis tout le monde, du plus récent au plus ancien.', tryOutfit: 'essayer la tenue', tryOn: 'essayer' },
     friend: { ask: 'demande à tes amis', voting: 'vote en cours…', title: 'demande un second avis.', text: 'partage un look. vois ce qu’en pensent tes amis.' },
   },
   stylist: {
     title: 'un styliste qui te connaît.',
     tabsLabel: 'ce que fait le styliste',
-    tabs: ['demander un avis', 's’habiller aujourd’hui', 'préparer une valise', 'trouver un article', 'acheter pour un événement'],
+    tabs: ['demander un avis', 's’habiller aujourd’hui', 'associer un vêtement', 'améliorer un look', 'préparer un événement'],
     checked: 'vérifié pour toi',
     opinion: {
-      q: 'j’achète ce manteau ?', item: 'manteau en laine mélangée · 89,95 €',
-      checks: checks(['size', 'Taille M, comme le manteau gardé'], ['wardrobe', 'Tu as un manteau camel proche'], ['outfits', 'Va avec 2 de tes tenues']),
-      a: 'Joli choix ! Ton manteau camel remplit déjà ce rôle, je te conseille de passer ton tour.',
+      q: 'ce manteau va avec ce que j’ai ?', item: 'manteau en laine mélangée',
+      checks: checks(['wardrobe', '52 articles dans ton dressing'], ['outfits', 'Va avec 3 de tes tenues'], ['wardrobe', 'Tu as un manteau camel proche']),
+      a: 'Oui, avec ton pantalon écru et tes baskets blanches. Il est très proche de ton manteau camel, tu n’as peut-être pas besoin des deux.',
     },
     day: {
       q: 'je porte quoi aujourd’hui ?',
-      checks: checks(['weather', '14°, pluie à 18 h'], ['calendar', 'Dîner à 20 h'], ['wardrobe', '52 articles dans ton dressing']),
+      checks: checks(['weather', '14°, pluie à 18 h'], ['rule', 'Ta règle : pas de rouge au travail'], ['wardrobe', '52 articles dans ton dressing']),
       a: 'Ta chemise oxford blanche, le pantalon noir, la surchemise et les bottines chelsea iront très bien. La pluie arrive, garde le daim pour un autre jour.',
       cta: 'l’essayer',
     },
-    trip: {
-      q: 'valise pour lisbonne, 4 jours en mai.',
-      checks: checks(['calendar', 'Du 14 au 17 mai'], ['weather', '23° en moyenne'], ['calendar', '1 dîner prévu'], ['wardrobe', '52 articles dans ton dressing']),
-      head: 'Lisbonne · 4 jours', count: '6 articles · 5 tenues',
-      a: 'Tout vient de ton dressing, rien à acheter. Bon voyage !',
+    item: {
+      q: 'ça va avec quoi ?', item: 'pantalon large écru', yours: 'à toi',
+      checks: checks(['weather', '21° et temps sec'], ['wardrobe', '6 de tes hauts vont avec'], ['outfits', 'Déjà dans 3 de tes tenues']),
+      a: 'Ton polo en maille noir et tes mocassins marron vont très bien avec. Prends la surchemise marine si la soirée est fraîche.',
+      cta: 'l’essayer',
     },
-    find: {
-      q: 'un polo en maille noir, moins de 150 €, pour vendredi.',
-      checks: checks(['budget', '150 € max'], ['size', 'Taille M en stock'], ['style', 'Tu aimes les mailles noires'], ['outfits', 'Va avec 3 de tes tenues'], ['delivery', 'Livraison non garantie avant vendredi']),
-      name: 'polo en maille', price: '149 € · Les Deux', fit: 'Va avec ton pantalon écru', cta: 'l’essayer',
+    look: {
+      q: 'tu changerais quoi ?', item: 'ton look', worn: 'jean et baskets',
+      checks: checks(['outfits', 'Le look que tu viens d’essayer'], ['weather', '9° ce soir'], ['wardrobe', 'Tu as des bottines chelsea']),
+      a: 'Juste les chaussures. Tes bottines chelsea sont plus chaudes ce soir, et elles habillent le jean.',
+      name: 'bottines chelsea', yours: 'à toi', swap: 'À la place des baskets blanches', cta: 'essayer le changement',
     },
-    buy: {
-      q: 'une tenue pour samedi, moins de 100 €.',
-      checks: checks(['calendar', 'Dîner d’anniversaire'], ['wardrobe', 'Tu as un pantalon noir et des bottines'], ['budget', '100 € max'], ['size', 'Taille M en stock'], ['delivery', 'Livraison non garantie avant samedi']),
-      a: 'Cette maille sera très jolie avec ton pantalon noir et tes bottines. Si elle arrive tard, ta chemise oxford blanche sera parfaite aussi.',
-      name: 'col roulé en mérinos', price: '99,95 € · Benetton', cta: 'acheter sur Benetton',
+    event: {
+      q: 'dîner samedi. je mets quoi ?',
+      checks: checks(['weather', 'Samedi soir : 16°, temps sec'], ['wardrobe', 'Tu as un pantalon noir et des bottines'], ['outfits', '4 tenues pour un dîner']),
+      a: 'Ton col roulé taupe, ton pantalon noir et tes bottines chelsea. C’est ce qu’il faut pour un dîner, et tu n’auras pas besoin de manteau.',
+      cta: 'l’essayer', friends: 'demande à tes amis',
     },
     ask: 'demande à ton styliste',
   },
   finale: {
     columns: [
       { label: 'produit', links: [['essayage', '/#how'], ['dressing et fil', '/#more'], ['styliste IA', '/#stylist']] },
+      { label: 'entreprise', links: [['manifeste', '/manifesto'], ['équipe', '/team'], ['assistance', '/support']] },
       { label: 'légal', links: [['mentions légales', '/legal'], ['confidentialité', '/privacy'], ['conditions d’utilisation', '/legal/terms'], ['confidentialité de l’app', '/legal/privacy']] },
     ],
     contact: 'contact',
     rights: 'tous droits réservés.',
     footer: 'pied de page',
+    language: 'langue',
   },
   dialog: {
     close: 'fermer',

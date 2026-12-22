@@ -1,10 +1,10 @@
 # DressYou
 
-> DressYou is the social fashion app. Try on clothes from any shop on your twin, style your wardrobe, ask your AI stylist and share looks with friends.
+> DressYou is the social fashion app. Try on clothes from any shop on your digital twin, style your wardrobe, ask your AI stylist and share looks with friends.
 
-En français : DressYou est l’app mode sociale. Essaie les vêtements de toute boutique sur ton jumeau, crée tes tenues, demande à ton styliste IA et partage tes looks.
+En français : DressYou est l’app mode sociale. Essaie les vêtements de toute boutique sur ton jumeau numérique, crée tes tenues, demande à ton styliste IA et partage tes looks.
 
-Your own photos make your twin, and you try on clothes from any online shop, your wardrobe or the feed before you buy. The app also builds outfits from the clothes you own, lets friends vote between looks, and includes a stylist that answers from your wardrobe. The app is not released yet. iOS, Android and a Chrome extension are announced, and the site takes an email to say when it is out.
+One photo makes your digital twin, and you try on clothes from any online shop, your wardrobe or the feed before you buy. The app also builds outfits from the clothes you own, lets friends vote between looks, and includes a stylist that answers from your wardrobe. The app is not released yet. iOS, Android and a Chrome extension are announced, and the site takes an email to say when it is out.
 
 
 ## Facts
@@ -19,8 +19,8 @@ Your own photos make your twin, and you try on clothes from any online shop, you
 
 - [Home](https://dressyouapp.com/)
 - [Accueil](https://dressyouapp.com/fr)
+- [Manifesto](https://dressyouapp.com/manifesto), [Manifeste](https://dressyouapp.com/fr/manifesto)
+- [Team](https://dressyouapp.com/team), [Équipe](https://dressyouapp.com/fr/team)
 - [Legal notice](https://dressyouapp.com/legal), [Mentions légales](https://dressyouapp.com/fr/legal)
 - [Privacy](https://dressyouapp.com/privacy), [Confidentialité](https://dressyouapp.com/fr/privacy)
 - [Support](https://dressyouapp.com/support), [Assistance](https://dressyouapp.com/fr/support)
-- [Team](https://dressyouapp.com/team), [Équipe](https://dressyouapp.com/fr/team)
-- [Manifesto](https://dressyouapp.com/manifesto), [Manifeste](https://dressyouapp.com/fr/manifesto)

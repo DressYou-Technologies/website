@@ -6,7 +6,7 @@ import { localize } from '../i18n/lang';
 // One page for every unknown path: the path gives no language, so English first and French below.
 const en = COPY.en.notFound, fr = COPY.fr.notFound;
 ---
-<!-- Its language switch goes to the French home, so it takes the home page's path. -->
+<!-- The footer's languages go to each home page, so it takes the home page's path. -->
 <Doc lang="en" title={en.title} path="/" noindex>
   <p>{en.text}</p>
   <p><a href={localize('en', '/')}>{en.home}</a></p>

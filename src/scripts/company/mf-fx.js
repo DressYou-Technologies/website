@@ -118,7 +118,7 @@ function glyphRunner(canvas) {
       const k = (r + 1) / rows, y0 = horizon + Math.pow(k, 1.9) * (h * .95 - horizon);
       const size = 5 + k * k * 30 * (w / 1400 + .4), step = size * 2.1;
       const shift = (t * (6 + k * 26)) % step;
-      ctx.font = `${size}px Plex, ui-monospace, monospace`;
+      ctx.font = `500 ${size}px Manrope, sans-serif`;
       const a = (.05 + k * .3) * fade;
       for (let x = -step + shift, i = 0; x < w + step; x += step, i++) {
         const idx = Math.floor((x - shift) / step) + r * 7;
@@ -132,7 +132,7 @@ function glyphRunner(canvas) {
       const g = ctx.createRadialGradient(lit.x, lit.y, 0, lit.x, lit.y, lit.size * 4);
       g.addColorStop(0, `rgba(255, 255, 255, ${.22 * fade})`); g.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = g; ctx.fillRect(lit.x - lit.size * 4, lit.y - lit.size * 4, lit.size * 8, lit.size * 8);
-      ctx.font = `600 ${lit.size * 1.15}px Plex, ui-monospace, monospace`; ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+      ctx.font = `700 ${lit.size * 1.15}px Manrope, sans-serif`; ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
       ctx.fillText(canvas.dataset.word || 'you', lit.x, lit.y);
       const st = ctx.createLinearGradient(lit.x - w * .3, 0, lit.x + w * .3, 0);
       st.addColorStop(0, 'rgba(220,230,255,0)'); st.addColorStop(.5, `rgba(235,240,255,${.55 * fade})`); st.addColorStop(1, 'rgba(220,230,255,0)');
@@ -189,20 +189,25 @@ export function mountBeam(canvas) {
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = (n) => gl.getUniformLocation(prog, n);
   const u = { res: U('uRes'), time: U('uTime'), scroll: U('uScroll'), sweep: U('uSweep'), in: U('uIn') };
-  let sweepAt = -9, scroll = 0, sc = 0; const t0 = performance.now();
+  let sweepAt = -9, scroll = 0, sc = 0; const t0 = performance.now(), footer = document.querySelector('.finale');
   const sweep = () => { if (!reduce) sweepAt = (performance.now() - t0) / 1000; };
   addEventListener('scroll', () => { scroll = scrollY / Math.max(1, document.body.scrollHeight - innerHeight); }, { passive: true });
   function frame(now) {
     const dpr = Math.min(devicePixelRatio, 1.25), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const t = reduce ? 6 : (now - t0) / 1000; sc += (scroll - sc) * .05;
+    const t = reduce ? 6 : (now - t0) / 1000; if (!reduce) sc += (scroll - sc) * .05;
     const sw = (t - sweepAt) / 1.1;
     gl.viewport(0, 0, w, h);
+    // The light passes behind the footer, so its links stand clear.
+    const covered = footer ? Math.min(h, Math.max(0, Math.round(h - footer.getBoundingClientRect().top * dpr))) : 0;
+    gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(0, covered, w, h - covered);
     gl.uniform2f(u.res, w, h); gl.uniform1f(u.time, t); gl.uniform1f(u.scroll, sc); gl.uniform1f(u.sweep, sw >= 0 && sw <= 1 ? sw : -1); gl.uniform1f(u.in, Math.min(1, t / 1.6));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!reduce) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  if (reduce) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
   return { sweep };
 }
 

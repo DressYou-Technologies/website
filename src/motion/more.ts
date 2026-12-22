@@ -1,11 +1,11 @@
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { landing } from '../lib/landing';
 import { visibleLoop } from '../lib/loop';
 import { all, one } from './dom';
 import { loopWhileShown } from './hold';
 import type { Section } from './index';
 
-const WHITE = '#ffffff', NIGHT = '#0a0a0b';
 const FEED_A_SECONDS = 26, FEED_B_SECONDS = 32;   // the two feed columns scroll at different speeds
 const TILE_GAP = 10;
 const FILL_SECONDS = 1.5;                          // the wardrobe fills before it builds an outfit
@@ -17,16 +17,24 @@ const shuffle = <T,>(items: T[]) => items.map((v) => [Math.random(), v] as const
 
 export const more: Section = (root, _wide, ctx) => {
   const section = one(root, '.more');
-  gsap.set(section, { backgroundColor: 'rgba(10,10,11,0)' });
-  gsap.fromTo(document.body, { backgroundColor: WHITE }, { backgroundColor: NIGHT, ease: 'none', scrollTrigger: { trigger: section, start: 'top 85%', end: 'top 30%', scrub: true } });
-  gsap.fromTo(document.body, { backgroundColor: NIGHT }, { backgroundColor: WHITE, ease: 'none', immediateRender: false, scrollTrigger: { trigger: section, start: 'bottom 70%', end: 'bottom 15%', scrub: true } });
+  const leaveGround = ground(section);
   gsap.from(all(section, '.head > *'), { y: 30, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 80%' } });
   gsap.from(all(section, '.bento .card'), { y: 60, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: one(section, '.bento'), start: 'top 85%' } });
   const stopSpin = wardrobe(one(section, '.wardrobe'), ctx);
   feed(one(section, '.feedtile'), ctx);
   friends(one(section, '.friend'), ctx);
-  return stopSpin;
+  return () => { stopSpin(); leaveGround(); };
 };
+
+// The bento stands on night and its neighbours on white, all three on the page's own ground, which turns as the bento
+// comes and goes. It turns in one go: tied to the scroll, it could stop on a grey where neither section's words read.
+// The words standing on it turn along (How.astro, More.astro, Stylist.astro), and so does the phone header (chrome.ts).
+function ground(section: HTMLElement): () => void {
+  const turn = (night: boolean) => { if (night) document.body.dataset.tone = 'dark'; else delete document.body.dataset.tone; };
+  delete section.dataset.tone;
+  ScrollTrigger.create({ trigger: section, start: 'top 60%', end: 'bottom 55%', onToggle: (self) => turn(self.isActive) });
+  return () => { turn(false); section.dataset.tone = 'dark'; };
+}
 
 // Four rows flick past at their own pace and settle on the next outfit's pieces; the pieces gather and the twin wears them.
 function wardrobe(card: HTMLElement, ctx: gsap.Context): () => void {

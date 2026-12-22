@@ -1,12 +1,9 @@
 ---
 // The manifesto, laid out like a printed essay: a page of text that dissolves into black silk, a contents rail, chapters
 // with large numerals, pull quotes (each after its chapter, after any plate), and plates made live (scripts/company/mf-fx.js) under the Team page's light.
-import Base from '../../layouts/Base.astro';
-import Header from './Header.astro';
-import Footer from './Footer.astro';
+import Company from '../../layouts/Company.astro';
 import { MANIFESTO_COPY } from '../../i18n/company';
 import { localize, type Lang } from '../../i18n/lang';
-import '../../styles/company/base.css';
 import '../../styles/company/manifesto.css';
 
 interface Props { lang: Lang }
@@ -16,17 +13,16 @@ const path = '/manifesto';
 const last = t.chapters[t.chapters.length - 1].id;
 const n = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<Base lang={lang} path={path} title={t.meta.title} description={t.meta.description}>
+<Company lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
   <canvas class="beam" aria-hidden="true"></canvas>
-  <Header lang={lang} path={path} />
-  <main id="main">
+  <main id="main" data-tone="dark">
     <section class="m-hero">
       <div class="page-of-text" aria-hidden="true"></div>
       <div class="glow"></div>
       <canvas class="silk" data-fx="silk" role="img" aria-label={t.silk}></canvas>
       <div class="inner">
         <div class="eyebrow">{t.eyebrow.map((e) => <span>{e}</span>)}</div>
-        <h1 data-decode>{t.title}</h1>
+        <h1>{t.title}</h1>
         <p class="stand">{t.stand}<b>{t.byline}</b></p>
       </div>
       <span class="cue">{t.cue}</span>
@@ -69,15 +65,14 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
     <section class="closing">
       <div class="eyebrow">{t.closing.eyebrow}</div>
       <div class="say">
-        <h2 data-decode>{t.closing.title}</h2>
+        <h2 data-rise>{t.closing.title}</h2>
         {t.closing.lines.map((l) => <p>{l}</p>)}
         <p class="sign">{t.closing.sign}</p>
-        <a class="go" href={localize(lang, '/team')} data-page>{t.closing.join}</a>
+        <a class="write" href={localize(lang, '/team')} data-page>{t.closing.join}</a>
       </div>
     </section>
   </main>
-  <Footer lang={lang} />
-</Base>
+</Company>
 
 <script>
   import '../../scripts/company/manifesto.js';

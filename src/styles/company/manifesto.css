@@ -1,4 +1,3 @@
-
 /* The manifesto, laid out like a printed essay. One idea carries the page: the web was made of text, clothes are made of
    cloth. The hero is a page of text that dissolves into black silk as you read on. Below it: a contents rail, chapters with
    large numerals, pull quotes and full-bleed plates. Every picture is made live (mf-fx.js): silk, a thread, glyphs, strings. Quiet structure behind it all: four hairline columns and film grain. */
@@ -10,6 +9,8 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-i
 body::after { content: ''; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: overlay;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 main { position: relative; z-index: 1; }
+/* the site's footer covers the hairlines */
+.finale { position: relative; z-index: 1; }
 /* the light over the page (mf-fx.js mountBeam): added on top, never blocks the pointer */
 canvas.beam { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; mix-blend-mode: screen; }
 
@@ -25,79 +26,79 @@ canvas.beam { position: fixed; inset: 0; width: 100%; height: 100%; pointer-even
 .m-hero .glow { position: absolute; right: -10%; top: -20%; width: 70vw; height: 70vw; pointer-events: none;
   background: radial-gradient(closest-side, rgba(236, 235, 241, .07), transparent); }
 .m-hero .inner { position: absolute; left: 0; right: 0; bottom: clamp(56px, 10vh, 112px); width: var(--col); margin: 0 auto; display: grid; grid-template-columns: 3fr 1fr; gap: 24px 48px; align-items: end; }
-.m-hero .eyebrow { grid-column: 1 / -1; display: flex; gap: 18px; }
-.m-hero .eyebrow span + span::before { content: '·'; margin-right: 18px; color: var(--slate); }
-.m-hero h1 { font-size: clamp(44px, 8.2vw, 128px); line-height: .94; letter-spacing: -.065em; font-weight: 600; }
-.m-hero .stand { font-size: clamp(14px, 1.15vw, 16px); line-height: 1.6; color: var(--haze); padding-bottom: .6em; }
-.m-hero .stand b { display: block; margin-top: 18px; font-weight: 400; font-size: 12px; color: var(--slate); }
-.m-hero .cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+.m-hero .eyebrow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.m-hero .eyebrow span { white-space: nowrap; }
+.m-hero .eyebrow span:not(:last-child)::after { content: '·'; margin-inline: 1ch; color: var(--slate); }
+.m-hero h1 { font-size: clamp(2.75rem, 8.6vw, 8.25rem); }
+.m-hero .stand { font-size: clamp(1rem, 1.2vw, 1.125rem); font-weight: 500; line-height: 1.55; color: var(--haze); padding-bottom: .4em; }
+.m-hero .stand b { display: block; margin-top: 16px; font-weight: 500; font-size: .875rem; color: var(--slate); }
+.m-hero .cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
 
 /* body: contents rail, text column, margin */
 .m-body { position: relative; width: var(--col); margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 0 48px; padding-top: clamp(64px, 12vh, 140px); }
 /* the rail lives in its own full-height track so the grid's rows stay free; it fades while a plate passes under it */
 .rail-wrap { position: absolute; top: clamp(64px, 12vh, 140px); bottom: 0; left: 0; width: calc((100% - 96px) / 4); }
-.rail { position: sticky; top: 96px; font-size: 12px; transition: opacity .5s var(--ease); }
+.rail { position: sticky; top: calc(var(--header-clear) + 16px); font-size: .875rem; font-weight: 500; transition: opacity .5s var(--ease); }
 .rail.hide { opacity: 0; pointer-events: none; }
 .rail .eyebrow { margin-bottom: 18px; }
 .rail ol { list-style: none; padding: 0; display: grid; gap: 2px; border-left: 1px solid var(--line); }
 .rail a { display: flex; gap: 12px; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 1px solid transparent; color: var(--slate); transition: color .4s, border-color .4s; }
-.rail a span { opacity: .7; }
+.rail a span { font-variant-numeric: tabular-nums; opacity: .7; }
 .rail a:hover { color: var(--haze); }
 .rail a.on { color: var(--mist); border-left-color: var(--mist); }
 .rail .time { margin-top: 22px; color: var(--slate); }
 
 .chapter { grid-column: 2; position: relative; padding: clamp(56px, 9vh, 96px) 0 0; scroll-margin-top: 40px; }
-.chapter .num { position: absolute; right: calc(100% + 28px); top: clamp(40px, 8vh, 80px); font-size: clamp(64px, 7vw, 108px); font-weight: 300; line-height: .8; letter-spacing: -.06em;
-  color: transparent; -webkit-text-stroke: 1px rgba(236, 235, 241, .22); pointer-events: none; }
-.chapter .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
-.chapter h2 { margin-top: 12px; font-size: clamp(30px, 3.2vw, 46px); letter-spacing: -.05em; line-height: 1.02; }
-.chapter p { margin-top: 20px; font-size: 15.5px; line-height: 1.8; color: var(--haze); max-width: 62ch; }
-.chapter p.lead { margin-top: 26px; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.6; color: var(--mist); }
+.chapter .num { position: absolute; right: calc(100% + 28px); top: clamp(48px, 8.4vh, 88px); font-size: clamp(4rem, 7vw, 6.75rem); font-weight: 200; line-height: .8; letter-spacing: -.06em; color: rgba(236, 235, 241, .2); pointer-events: none; }
+.chapter .kicker, .pull cite { font-family: var(--font-mono); font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+.chapter h2 { margin-top: 12px; }
+.chapter p { margin-top: 20px; font-size: 1.0625rem; line-height: 1.7; color: var(--haze); max-width: 62ch; }
+.chapter p.lead { margin-top: 24px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); font-weight: 500; line-height: 1.5; letter-spacing: -.01em; color: var(--mist); }
 
-.pull { grid-column: 2 / 4; margin: clamp(56px, 9vh, 96px) 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
-.pull p { font-size: clamp(26px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -.05em; font-weight: 600; color: var(--mist); max-width: 20ch; }
-.pull cite { display: block; margin-top: 16px; font-style: normal; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+.pull { grid-column: 2 / 4; margin-top: clamp(56px, 9vh, 96px); padding-top: 22px; border-top: 1px solid var(--line); }
+.pull p { font-size: clamp(1.875rem, 3.8vw, 3.5rem); line-height: 1.06; letter-spacing: -.05em; font-weight: 700; color: var(--mist); max-width: 20ch; text-wrap: balance; }
+.pull cite { display: block; margin-top: 18px; }
 
 .plate { grid-column: 1 / -1; margin: clamp(64px, 11vh, 120px) calc(50% - 50vw) 0; }
 main > .plate { margin: clamp(64px, 11vh, 120px) 0 0; }
 .plate .img { display: block; aspect-ratio: 2 / 1; max-height: 78vh; width: 100%; opacity: 0; transition: opacity 1.4s var(--ease); }
 .plate .img[data-fx="strings"] { cursor: crosshair; }
 .plate.in .img { opacity: 1; transform: none; }
-.plate figcaption { width: var(--col); margin: 14px auto 0; display: flex; justify-content: space-between; gap: 24px; font-size: 12px; color: var(--slate); }
-.plate figcaption b { font-weight: 400; color: var(--haze); }
+.plate figcaption { width: var(--col); margin: 14px auto 0; display: flex; justify-content: space-between; gap: 24px; font-size: .875rem; color: var(--slate); }
+.plate figcaption b { font-weight: 500; color: var(--haze); white-space: nowrap; }
 
-.closing { width: var(--col); margin-left: auto; margin-right: auto; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 0 48px; margin-top: clamp(96px, 16vh, 180px); padding: clamp(48px, 8vh, 80px) 0 clamp(96px, 14vh, 160px); border-top: 1px solid var(--line); }
+.closing { width: var(--col); margin: clamp(96px, 16vh, 180px) auto 0; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 0 48px; padding: clamp(48px, 8vh, 80px) 0 clamp(96px, 14vh, 160px); border-top: 1px solid var(--line); }
 .closing .eyebrow { grid-column: 1; }
 .closing .say { grid-column: 2 / 4; }
-.closing h2 { font-size: clamp(44px, 7vw, 108px); line-height: .94; letter-spacing: -.065em; }
-.closing p { margin-top: 26px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.65; color: var(--haze); max-width: 46ch; }
-.closing p.sign { font-size: 13px; color: var(--mist); }
-.closing a.go { display: inline-block; margin-top: 34px; font-size: 14px; color: var(--ink); background: var(--mist); border-radius: 999px; padding: 13px 22px; font-weight: 600; transition: background .3s; }
-.closing a.go:hover { background: #fff; }
+.closing h2 { font-size: clamp(2.75rem, 7.4vw, 7rem); letter-spacing: -.055em; line-height: .98; }
+.closing p { margin-top: 26px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 500; line-height: 1.55; color: var(--haze); max-width: 46ch; }
+.closing p.sign { font-size: .9375rem; color: var(--mist); }
+.closing .write { margin-top: 34px; }
+
+/* The numerals hang in the margin where it holds both them and the contents. On anything narrower they stand above their chapter. */
+@media (min-width: 1360px) { .rail { max-width: 190px; } }
+@media (max-width: 1359.98px) { .chapter .num { position: static; display: block; font-size: 4rem; margin-bottom: 16px; } }
 
 html { scroll-behavior: smooth; }
 @media (max-width: 900px) {
   body::before { background: repeating-linear-gradient(to right, transparent 0, transparent calc(50% - 1px), var(--line2) calc(50% - 1px), var(--line2) 50%); }
   .m-hero .inner { grid-template-columns: 1fr; }
+  /* One column: the words sit where the silk shines, so it moves above them and goes dark before the first line. */
+  .m-hero .silk { top: 0; bottom: auto; height: 56%; -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 46%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 6%, #000 46%, transparent 92%); }
   .m-body { grid-template-columns: 1fr; }
   .rail-wrap { position: static; width: auto; }
   .rail { position: static; margin-bottom: 8px; }
-  .rail ol { grid-template-columns: 1fr 1fr; border-left: 0; }
+  .rail ol { grid-template-columns: 1fr 1fr; gap: 0 20px; border-left: 0; }
   .rail a { padding-left: 0; border-left: 0; }
   .rail a.on { border: 0; }
   .chapter, .pull { grid-column: 1; }
-  .chapter .num { position: static; display: block; font-size: 64px; margin-bottom: 14px; }
   .plate .img { aspect-ratio: 4 / 3; }
   .closing { grid-template-columns: 1fr; }
   .closing .say { grid-column: 1; margin-top: 18px; }
 }
+@media (pointer: coarse) { .rail a { padding-block: 11px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .m-hero .page-of-text, .m-hero .silk { transform: none; transition: none; }
   .plate .img { opacity: 1; transform: none; transition: none; }
 }
-
-footer.site { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 28px var(--pad) 40px; font-size: 12px; color: var(--slate); border-top: 1px solid var(--line); }
-footer.site nav { display: flex; gap: 18px; }
-footer.site nav a:hover { color: var(--mist); }
-html.locked { overflow: hidden; }

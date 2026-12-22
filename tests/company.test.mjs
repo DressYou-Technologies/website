@@ -1,22 +1,51 @@
 import assert from 'node:assert/strict';
-import { access, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { MANIFESTO_COPY, TEAM_COPY, TEAM_KEYS } from '../src/i18n/company.ts';
+import { MANIFESTO_COPY, OPEN, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
-// The company pages (founder, 2026-12-20): a team page with five teams and their open roles, and a manifesto. Runs over the
-// built site: `npm run build` first.
+// The company pages (founder, 2026-12-20): a team page with five teams and their open roles, and a manifesto, under the
+// home page's header and in its lettering (founder, 2026-12-22). Runs over the built site: `npm run build` first.
 const DIST = new URL('../dist/', import.meta.url);
 const PUBLIC = new URL('../public/', import.meta.url);
 const fileOf = (lang, path) => `${localize(lang, path).slice(1)}.html`;
 const leaves = (o) => (typeof o === 'string' ? [o] : Object.values(o).flatMap(leaves));
 
-test('the team page and the manifesto are built in each language, with their own header and the other language', async () => {
-  for (const lang of LANGS) for (const path of ['/team', '/manifesto']) {
+// The language follows the browser, and only the footer's list links another one's pages (tests/language.test.mjs).
+test('the team page, the manifesto and the role pages are built in each language, and link only pages in theirs', async () => {
+  const home = Object.fromEntries(await Promise.all(LANGS.map(async (lang) => [lang, await readFile(new URL(lang === 'en' ? 'index.html' : `${lang}.html`, DIST), 'utf8')])));
+  const headerOf = (page) => page.match(/<header class="top"[\s\S]*?<\/header>/)?.[0];
+  for (const lang of LANGS) for (const path of ['/team', '/manifesto', ...ROLE_PATHS]) {
     const page = await readFile(new URL(fileOf(lang, path), DIST), 'utf8');
     assert.match(page, new RegExp(`<html lang="${lang}"`), `${lang} ${path}`);
-    const other = LANGS.find((l) => l !== lang);
-    assert.ok(page.includes(`href="${localize(other, path)}"`), `${lang} ${path}: no link to the other language`);
+    assert.equal(headerOf(page), headerOf(home[lang]), `${lang} ${path}: the header is not the home page's`);
+    assert.match(page, /<dialog[^>]*id="get-app"/, `${lang} ${path}: the header's button opens nothing`);
+    const footer = page.match(/<footer class="finale"[\s\S]*?<\/footer>/)?.[0] ?? '';
+    for (const to of ['/', '/manifesto', '/team', '/support']) assert.ok((headerOf(page) + footer).includes(`href="${localize(lang, to)}"`), `${lang} ${path}: neither the header nor the footer links ${to}`);
+    const links = [...page.replace(/<details class="langs"[\s\S]*?<\/details>/, '').matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)].map((m) => m[1]);
+    for (const href of links) assert.equal(/^\/fr(\/|$|#|\?)/.test(href), lang === 'fr', `${lang} ${path} links ${href}`);
+  }
+});
+
+// A role has a page of its own for people, job boards and Google's job search, which reads its JobPosting: the fields it
+// asks for, and only words the page shows.
+test('every open role has a page that says what its job posting says, linked from the team page', async () => {
+  for (const lang of LANGS) {
+    const team = await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8');
+    for (const { role } of rolesOf(lang)) {
+      const path = rolePath(role), page = await readFile(new URL(fileOf(lang, path), DIST), 'utf8');
+      assert.ok(team.includes(`href="${localize(lang, path)}"`), `${lang}: the team page does not link ${path}`);
+      const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      const job = graph.find((node) => node['@type'] === 'JobPosting');
+      assert.equal(job.title, role.job, `${lang} ${path}`);
+      assert.match(job.datePosted, /^\d{4}-\d{2}-\d{2}$/, `${lang} ${path}`);
+      assert.equal(job.hiringOrganization.name, 'DressYou', `${lang} ${path}`);
+      assert.equal(job.jobLocation.address.addressLocality, 'Paris', `${lang} ${path}`);
+      for (const line of [role.l, ...role.d, ...role.y, ...role.p]) {
+        assert.ok(job.description.includes(line), `${lang} ${path}: the posting leaves out "${line}"`);
+        assert.ok(page.includes(`>${line.replaceAll('&', '&amp;')}<`), `${lang} ${path}: the page leaves out "${line}"`);
+      }
+    }
   }
 });
 
@@ -30,6 +59,22 @@ test('every team has its words in each language, and a card links its view', asy
   }
 });
 
+// No role is open for now (founder, 2026-12-22): the team page says so, and nothing on the site or in its data offers one.
+// A role written but not in OPEN stays offline whole: no page, no card, no posting.
+test('only the roles listed as open are online', async () => {
+  const written = Object.values(TEAM_COPY.en.jobs).flat();
+  for (const slug of Object.keys(OPEN)) assert.ok(written.some((role) => role.slug === slug), `${slug} is open but not written`);
+  const built = (await readdir(DIST, { recursive: true })).filter((f) => /(^|\/)team\/[^/]+\.html$/.test(f)).sort();
+  assert.deepEqual(built, LANGS.flatMap((lang) => ROLE_PATHS.map((path) => fileOf(lang, path))).sort());
+  if (ROLE_PATHS.length) return;
+  for (const file of (await readdir(DIST, { recursive: true })).filter((f) => /\.(html|txt|xml)$/.test(f))) {
+    // The words the page's scripts hold are not shown.
+    const page = (await readFile(new URL(file, DIST), 'utf8')).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, '');
+    assert.doesNotMatch(page, /JobPosting|\/team\/|open roles|postes ouverts/i, `${file} offers a role`);
+  }
+  for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
+});
+
 // The pictures are loaded by the scripts, so the build cannot check them: every one the pages ask for must be served.
 test('every picture the company pages load is served', async () => {
   const scripts = await Promise.all(['team.js', 'cards.js', 'scene.js', 'light.js'].map((f) => readFile(new URL(`../src/scripts/company/${f}`, import.meta.url), 'utf8')));
@@ -38,7 +83,7 @@ test('every picture the company pages load is served', async () => {
   const files = plates.flatMap((p) => ['L0', 'L1', 'L2', 'L3', 'N'].map((k) => `${p}_${k}.webp`));
   const component = await readFile(new URL('../src/components/company/Team.astro', import.meta.url), 'utf8');
   const faces = [...component.matchAll(/(\w+): '(\w+)'/g)].filter(([, k]) => TEAM_KEYS.includes(k)).map(([, , f]) => f);
-  const roles = LANGS.flatMap((lang) => TEAM_KEYS.flatMap((k) => TEAM_COPY[lang].open[k].map((r) => r.img)));
+  const roles = LANGS.flatMap((lang) => TEAM_KEYS.flatMap((k) => TEAM_COPY[lang].jobs[k].map((r) => r.img)));
   for (const f of new Set([...faces, ...roles])) files.push(`${f}.webp`, `${f}_depth.webp`);
   files.push('fx_dirt.webp');
   for (const f of files) await access(new URL(`media/company/${f}`, PUBLIC)).catch(() => assert.fail(`${f} is not served`));

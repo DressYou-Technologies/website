@@ -20,14 +20,16 @@ function steadyViewport() {
   update();
 }
 
-// The header is a pill once scrolled, at one size either way, and shows its buttons once the hero is gone.
+// The header is a pill once scrolled, at one size either way, and shows its buttons once the page's own first one is gone:
+// the home page's with its hero, an information page's when it leaves the screen. The other pages have none to wait for.
 function header(top: HTMLElement) {
-  const hero = document.querySelector<HTMLElement>('.hero');
+  const hero = document.querySelector<HTMLElement>('.hero'), own = document.querySelector<HTMLElement>('main [data-first]');
+  const passed = () => (hero ? window.scrollY > hero.offsetHeight - HERO_PASSED_OFFSET : !own || own.getBoundingClientRect().bottom < 0);
   let last = window.scrollY;
   const update = () => {
     const y = window.scrollY;
     top.classList.toggle('folded', y > HEADER_FOLD_AT);
-    top.classList.toggle('app-shown', !hero || y > hero.offsetHeight - HERO_PASSED_OFFSET);
+    top.classList.toggle('app-shown', passed());
     // Scrolling down, past the fold: phones let the header leave (Header.astro). Scrolling up brings it back.
     if (Math.abs(y - last) < HEADER_AWAY_STEP) return;
     top.classList.toggle('away', y > last && y > HEADER_FOLD_AT);
@@ -37,17 +39,20 @@ function header(top: HTMLElement) {
   update();
 }
 
-// On phones the logo and the menu button float with no plate, so each takes the colour that reads on whatever is under
-// it: sections on a dark ground say so with data-tone="dark", everything else is light.
+// On phones the logo, the app's button and the menu button float with no plate, so each takes the colour that reads on
+// whatever is under it: sections on a dark ground say so with data-tone="dark", everything else is light.
 function tone(top: HTMLElement, marks: HTMLElement[]) {
   const phone = window.matchMedia(FULL_MENU_QUERY);
   let frame = 0;
   const update = () => {
     frame = 0;
+    // An open dialog is all that can be read under them: the answer waits until it closes.
+    if (document.querySelector('dialog[open]')) return;
     for (const mark of marks) {
       if (!phone.matches) { mark.classList.remove('on-light'); continue; }
-      const r = mark.getBoundingClientRect();
-      const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !top.contains(el));
+      // Its place when the header is in, not where it is now: on the way back it would read what is above the screen.
+      const x = top.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2, y = top.offsetTop + mark.offsetTop + mark.offsetHeight / 2;
+      const under = document.elementsFromPoint(x, y).find((el) => !top.contains(el));
       mark.classList.toggle('on-light', !under?.closest('[data-tone="dark"]'));
     }
   };
@@ -55,6 +60,9 @@ function tone(top: HTMLElement, marks: HTMLElement[]) {
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   phone.addEventListener('change', queue);
+  document.addEventListener('close', queue, true);
+  // The home page's ground turns by itself (motion/more.ts), maybe after the last scroll.
+  new MutationObserver(queue).observe(document.body, { attributeFilter: ['data-tone'] });
   update();
 }
 
@@ -140,12 +148,24 @@ function dialogs() {
   }));
 }
 
+// The footer's list of languages opens and closes by itself. Escape and a click outside close it too.
+function languages(list: HTMLDetailsElement) {
+  document.addEventListener('click', (e) => { if (e.target instanceof Node && !list.contains(e.target)) list.open = false; });
+  list.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !list.open) return;
+    list.open = false;
+    one(list, 'summary').focus();
+  });
+}
+
 export function startChrome() {
   document.documentElement.classList.add('js');
   steadyViewport();
   const top = document.querySelector<HTMLElement>('.top'), menu = document.querySelector<HTMLElement>('#menu');
   if (top && menu) { header(top); menuPop(menu); }
-  if (top) tone(top, all(top, '.brand, .hdr-burger'));
+  if (top) tone(top, all(top, '.brand, .hdr-app, .hdr-burger'));
   anchors();
   dialogs();
+  const langs = document.querySelector<HTMLDetailsElement>('.langs');
+  if (langs) languages(langs);
 }

@@ -1,12 +1,14 @@
 ---
 import { Image, Picture } from 'astro:assets';
+import AppButton from './AppButton.astro';
 import { FEED_TRACKS, FRIENDS, FRIEND_ROUNDS, LOOK_PIECES, OUTFITS, WARDROBE_ROWS } from '../data/site';
 import { image } from '../lib/image';
 import { COPY } from '../i18n/copy';
 import type { Lang } from '../i18n/lang';
 
 interface Props { lang: Lang }
-const t = COPY[Astro.props.lang].more;
+const { lang } = Astro.props;
+const t = COPY[lang].more;
 
 // Each row repeats its garments so the spin always has pieces on both sides of where it lands.
 const ROW_REPEATS = 10;
@@ -22,7 +24,7 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
 <section class="more" id="more" data-tone="dark">
   <div class="head"><h2>{t.title}</h2></div>
   <div class="bento">
-    <article class="card wardrobe">
+    <article class="card wardrobe" data-tone="dark">
       <div class="fade" aria-hidden="true"></div>
       <div class="wbuild" aria-hidden="true" data-outfits={JSON.stringify(picks)}>
         <div class="wrows">{rows.map((tiles, r) => (
@@ -46,8 +48,8 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
       </div>
     </article>
     <div class="side">
-      <article class="card feedtile">
-        <div class="feeds" aria-hidden="true">
+      <article class="card feedtile" data-tone="dark">
+        <div class="feeds" aria-hidden="true" data-nosnippet>
           {FEED_TRACKS.map((posts, t) => (
             <div class:list={['col', { lower: t === 1 }]}><div class={t === 0 ? 'ftk-a' : 'ftk-b'}>{[...posts, ...posts].map((post) => (
               <div class="post">
@@ -62,19 +64,17 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
             ))}</div></div>
           ))}
         </div>
-        <div class="fade"></div>
         <div class="tlook" aria-hidden="true">
           <div class="tl-grid">{LOOK_PIECES.map((id) => <span class="tl-g"><Picture class="cutout" src={image(id)} formats={['avif', 'webp']} widths={[80, 140]} sizes="48px" alt="" loading="lazy" /></span>)}</div>
           <span class="tl-cta">{t.feed.tryOutfit}</span>
         </div>
         <span class="scanchip"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg>{t.feed.tryOn}</span>
-        <h3>{t.feed.title}</h3>
-        <p>{t.feed.text}</p>
+        <div class="fwords"><h3>{t.feed.title}</h3><p>{t.feed.text}</p></div>
       </article>
-      <article class="card friend">
+      <article class="card friend" data-tone="dark">
         <div class="fade" aria-hidden="true"></div>
         <div class="ftitle"><h3>{t.friend.title}</h3><p>{t.friend.text}</p></div>
-        <div class="fslot" aria-hidden="true">
+        <div class="fslot" aria-hidden="true" data-nosnippet>
           <ul class="fpicker">{FRIENDS.map((friend, k) => (
             <li class="fp" data-friend={k} data-asked={FRIEND_ROUNDS[0].asked.includes(k) ? '' : undefined}><span class="fpface"><Image src={image(friend.photo)} width={40} height={40} densities={[1, 2]} alt="" loading="lazy" /><span class="fpcheck"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fpwait"><i></i><i></i><i></i></span><span class="ftap"></span></span><span class="fpname">{friend.name}</span></li>
           ))}</ul>
@@ -103,6 +103,7 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
       </article>
     </div>
   </div>
+  <div class="mget"><AppButton lang={lang} /></div>
 </section>
 
 <style>
@@ -113,6 +114,18 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
   svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   :global(picture) { display: block; }
   h3 { margin: 0 0 8px; font-weight: 700; letter-spacing: -.045em; line-height: 1.02; }
+  /* Phones: the page is long and the header leaves on the way down, so the button stands halfway too. */
+  .mget { display: none; }
+  @media (max-width: 599.98px) { .mget { display: flex; justify-content: center; margin-top: 32px; } }
+  /* In motion the bento and its neighbours stand on the page's own ground, which turns to night and back (motion/more.ts). */
+  :global(html.motion) .more { background: none; }
+  :global(html.motion body) { transition: background-color .5s ease; }
+  :global(html.motion body[data-tone='dark']) { background-color: var(--night); }
+  :global(html.motion) .head { transition: color .5s ease; }
+  :global(html.motion body:not([data-tone='dark'])) .head { color: var(--ink); }
+  :global(html.motion) .mget :global(.dock-app) { transition: background-color .5s ease, color .5s ease; }
+  :global(html.motion body:not([data-tone='dark'])) .mget :global(.dock-app) { background: var(--ink); color: #fff; }
+  :global(html.motion body:not([data-tone='dark'])) .mget :global(.dock-app img) { box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
   .card p { margin: 0; line-height: 1.5; }
 
   /* One edge for every card: a hairline of light all the way round, a little brighter along the top, drawn above the
@@ -176,6 +189,8 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
   .tl-grid { display: flex; }
   .tl-g { position: relative; display: block; width: 34px; height: 34px; margin-left: -8px; border-radius: 50%; overflow: hidden; background: #f1f1ef; box-shadow: 0 0 0 2px #1b1b1e; }
   .tl-g:first-child { margin-left: 0; }
+  /* The French label leaves room for three on the narrowest phones. */
+  @media (max-width: 359.98px) { .tl-g:nth-child(n + 4) { display: none; } }
   .tl-g :global(img.cutout) { --cutout-pad: 14%; }
   .tl-cta { display: flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: #f4f4f2; color: #0a0a0a; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
   .scanchip, .fsend { background: rgba(250,250,248,.72); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 6px 18px rgba(10,10,11,.14); }
@@ -184,8 +199,11 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
   .fsend { background: rgba(250,250,248,.9); }
   .scanchip { position: absolute; top: 16px; right: 16px; z-index: 2; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; white-space: nowrap; color: #0a0a0a; font-size: .8125rem; font-weight: 600; }
   .scanchip svg { stroke-width: 1.7; }
-  .feedtile h3 { position: relative; max-width: 16ch; font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
-  .feedtile p { position: relative; max-width: 34ch; color: #e6e6e6; }
+  /* The words stand on plain black under the feed, which sinks into it above them: names and hearts never pass behind them. */
+  .fwords { position: relative; margin: 0 -26px -26px; padding: 0 26px 26px; background: #000; }
+  .fwords::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 104px; margin-bottom: -1px; background: linear-gradient(to top, #000 8%, rgba(0,0,0,0)); pointer-events: none; }
+  .feedtile h3 { max-width: 16ch; font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+  .feedtile p { max-width: 38ch; color: #a1a1a1; }
 
   /* Ask a friend: the title, the friends and the send button on the left; the round plays on the right. */
   .friend { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "title stage" "slot stage"; gap: 14px 24px; padding: 24px; border-radius: 28px; }
@@ -271,7 +289,7 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
   .fcheck { position: absolute; right: -9px; top: -9px; z-index: 3; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f4f4f2; color: #0a0a0a; box-shadow: 0 0 0 2px #151517; pointer-events: none; }
   .fcheck svg { stroke-width: 3; }
   /* Below 1100 px the cards stack full width: side by side they would be too narrow for their animations. */
-  @media (max-width: 1099.98px) { .wardrobe, .side { flex-basis: 100%; } }
+  @media (max-width: 1099.98px) { .wardrobe, .side { flex-basis: 100%; } .feedtile { min-height: 420px; } .fwords { padding: 0 28px 28px; } }
   /* Wide screens: the whole bento reads in one screen under its title, which starts below the floating header (--top);
      the cards share that height. */
   @media (min-width: 1100px) {

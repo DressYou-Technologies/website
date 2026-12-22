@@ -1,0 +1,54 @@
+---
+// One open role on a page of its own, so it can be found, shared and read without scripts. Job boards and Google's job
+// search read its JobPosting. The team page opens the same words in its sheet (scripts/company/team.js).
+import Company from '../../layouts/Company.astro';
+import { COMPANY, LINKS, SITE } from '../../data/site';
+import { OPEN, TEAM_COPY, rolePath, type Role, type TeamKey } from '../../i18n/company';
+import { localize, type Lang } from '../../i18n/lang';
+import { absolute } from '../../lib/schema';
+import '../../styles/company/role.css';
+
+interface Props { lang: Lang; team: TeamKey; role: Role }
+const { lang, team, role } = Astro.props;
+const t = TEAM_COPY[lang], s = t.sheet, path = rolePath(role);
+const description = lang === 'fr'
+  ? `${role.job} chez DressYou, l’app mode sociale conçue à Paris\u00a0: ce dont tu t’occuperas, qui tu es et comment postuler.`
+  : `${role.job} at DressYou, the social fashion app from Paris: what you’ll own, who you are and how to apply.`;
+const mail = `mailto:${LINKS.email}?subject=${encodeURIComponent(`${s.subject}: ${role.t}`)}`;
+const lists: [string, string[]][] = [[s.own, role.d], [s.who, role.y], [s.proof, role.p], [s.barAll, t.bar]];
+const seats = Number(role.lv.match(/(\d+) (?:seats|postes)/)?.[1] ?? 1);
+const posting = {
+  '@type': 'JobPosting',
+  '@id': `${absolute(lang, path)}#job`,
+  url: absolute(lang, path),
+  title: role.job,
+  description: `<p>${role.l}</p>${lists.map(([head, items]) => `<p>${head}</p><ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`).join('')}<p>${s.applyText}</p>`,
+  datePosted: OPEN[role.slug],
+  identifier: { '@type': 'PropertyValue', name: 'DressYou', value: role.slug },
+  totalJobOpenings: seats,
+  hiringOrganization: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: 'DressYou', sameAs: `${SITE.url}/`, logo: `${SITE.url}/icon-512.png` },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: COMPANY.street, postalCode: COMPANY.postalCode, addressLocality: COMPANY.city, addressCountry: COMPANY.country } },
+  applicationContact: { '@type': 'ContactPoint', contactType: 'recruiting', email: LINKS.email },
+};
+---
+<Company lang={lang} path={path} title={`${role.job}, Paris · DressYou`} description={description} heading={role.job} trail={[[t.meta.title.split(' · ')[0], '/team']]} nodes={[posting]}>
+  <main id="main" class="role" data-tone="dark">
+    <div class="who">
+      <a class="up" href={localize(lang, '/team')} data-page>{t.back}</a>
+      <h1>{role.t}</h1>
+      <p class="tagline">{role.l}</p>
+      <p class="meta">{t.teams[team].name} · {role.lv} · {s.where}</p>
+      <a class="write" href={mail}>{s.write}</a>
+    </div>
+    <img src={`/media/company/${role.img}.webp`} width="1024" height="1536" alt="" />
+    <div class="lists">
+      {lists.map(([head, items]) => <section><h2>{head}</h2><ul>{items.map((item) => <li>{item}</li>)}</ul></section>)}
+      <section><h2>{s.apply}</h2><p>{s.applyText}</p><a class="write" href={mail}>{s.write}</a></section>
+    </div>
+  </main>
+</Company>
+
+<script>
+  import { pageLinks } from '../../scripts/company/motion.js';
+  pageLinks();
+</script>

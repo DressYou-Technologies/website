@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { SITE } from '../src/data/site.ts';
+import { ROLE_PATHS } from '../src/i18n/company.ts';
 import { COPY } from '../src/i18n/copy.ts';
-import { LANGS, localize } from '../src/i18n/lang.ts';
+import { LANGS, LANG_NAMES, chosen, localize } from '../src/i18n/lang.ts';
 import { FULL_MENU_QUERY, SHORT_QUERY, WIDE_QUERY } from '../src/lib/constants.ts';
 
 // Runs over the built site: `npm run build` first.
@@ -17,7 +18,7 @@ const html = home.fr;
 const metaIn = (page, attr, key) => page.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]*)"`))?.[1];
 // &amp; last, so an escaped entity such as &amp;quot; is decoded once, not twice.
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-const INDEXED = ['/', '/legal', '/privacy', '/support', '/team', '/manifesto'];
+const INDEXED = ['/', '/legal', '/privacy', '/support', '/team', '/manifesto', ...ROLE_PATHS];
 // The pages that had no content yet are gone until they have some (founder, 2026-11-16).
 const REMOVED = ['/journal', '/terms'];
 
@@ -53,12 +54,13 @@ test('every page and llms.txt give info@dressyouapp.com, never an old address', 
 const words = (s) => decode(s.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
 
 // The content brief's wording (founder, 2026-11-01), in lowercase with the app's word for a piece (founder, 2026-11-17).
-// French is drafted from it and pinned by its shape.
+// French is drafted from it and pinned by its shape. The feed says what the first release does: people followed first, then
+// everyone, newest first, and no ranking by taste (founder, 2026-12-22).
 test('the English home page says the wording the brief validated, and none of the longer lines it replaced', () => {
   const page = words(home.en);
   for (const line of ['try it on before it’s yours.', 'your digital twin. your style. your AI stylist.', 'more than virtual try-on.',
     'your wardrobe. more looks.', 'add items once. mix and match them on your digital twin.',
-    'looks that match your style.', 'discover items worn by people who share your taste.',
+    'looks people really wear.', 'people you follow first, then everyone, newest first.',
     'get a second opinion.', 'share a look. see what your friends think.', 'ask your friends']) assert.ok(page.includes(line), line);
   for (const old of ['Tap try on', 'More than a try-on.', 'Fill your wardrobe.', 'A feed of real people.', 'Wear it first.']) {
     assert.ok(!page.includes(old), `still says "${old}"`);
@@ -72,7 +74,7 @@ const howOf = (page) => ({
 
 test('the phone demo gives each source its own heading and four steps', () => {
   assert.deepEqual(howOf(home.en), {
-    heads: ['try on from your favorite stores.', 'style your own wardrobe.', 'discover looks that match your style.'],
+    heads: ['try on from your favorite stores.', 'style your own wardrobe.', 'discover looks people really wear.'],
     steps: [
       ['01 choose an item', '02 try it on', '03 check your size', '04 ask your stylist'],
       ['01 pick an item', '02 try it on', '03 build a look', '04 get styling tips'],
@@ -86,8 +88,8 @@ test('the phone demo gives each source its own heading and four steps', () => {
 
 // The stylist speaks cleanly: every line it says or ticks off opens with a capital (founder, 2026-10-31).
 const stylistLines = (lang) => {
-  const { stylist: s, how } = COPY[lang], tabs = [s.opinion, s.day, s.trip, s.find, s.buy];
-  return [s.opinion.a, s.day.a, s.trip.head, s.trip.a, s.find.fit, s.buy.a, ...how.scenes.map((scene) => scene.a),
+  const { stylist: s, how } = COPY[lang], tabs = [s.opinion, s.day, s.item, s.look, s.event];
+  return [...tabs.map((tab) => tab.a), s.look.swap, ...how.scenes.map((scene) => scene.a),
     ...tabs.flatMap((tab) => tab.checks.map(([, line]) => line))];
 };
 test("the stylist's lines open with a capital letter, in each language", () => {
@@ -101,7 +103,7 @@ const THEIR_WORDS = /^how\.(shops|safari)\b/;
 // Everything but the stylist's lines is lowercase like the app, names apart (founder, 2026-11-17). Search titles, size
 // letters and the document pages keep their capitals.
 const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit|style)\b|^how\.tryOn\.rooms\.\d+\.\d+\.size\b/;
-const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Arket|QR|English)\b/g;
+const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Arket|QR|English|French|Paris|Safari|iPhone)\b/g;
 test('the site writes in lowercase like the app, apart from what the stylist says', () => {
   for (const lang of LANGS) {
     const said = new Set(stylistLines(lang));
@@ -236,6 +238,21 @@ test('without store links the app button offers the waitlist and the extension w
   }
 });
 
+// On phones the header has no room for the French label, so its button carries a short one too (founder, 2026-12-22); the
+// home page repeats the button halfway, as the header leaves on the way down.
+test("the waitlist button is on the page's first screen, in the header and halfway down, in each language", () => {
+  for (const lang of LANGS) {
+    const { get } = COPY[lang], header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
+    const button = header.match(/<span class="hdr-app"[\s\S]*?<\/button>/)?.[0] ?? '';
+    assert.deepEqual([...button.matchAll(/<span class="(long|short)"[^>]*>([^<]*)</g)].map(([, kind, label]) => [kind, decode(label)]), [['long', get.waitlist], ['short', get.waitlistShort]], lang);
+    assert.ok(get.waitlistShort.length <= 17, `${lang}: "${get.waitlistShort}" is too long for a phone's header`);
+    const at = [...home[lang].matchAll(/<button[^>]*class="dock-app[^"]*"[^>]*>/g)];
+    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false], `${lang}: the first one only is marked as the page's first`);
+    const [hero, bento] = ['hero', 'more'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
+    for (const section of [hero, bento]) assert.match(section, /class="dock-app/, lang);
+  }
+});
+
 const dialogOf = (lang, kind) => home[lang].match(new RegExp(`<dialog[^>]*id="get-${kind}"[^>]*>([\\s\\S]*?)</dialog>`))[1];
 
 test('without a store link the app dialog asks for an email to notify', () => {
@@ -356,7 +373,9 @@ test('the sign-up answer shows below the email field and its button, never insid
   }
 });
 
-test('the footer lists only working links, the contact address and the rights line, and asks for nothing', () => {
+// The languages stand in the footer and nowhere else, each under its own name and leading to its own home page (founder,
+// 2026-12-22).
+test('the footer lists only working links, the contact address, the languages and the rights line, and asks for nothing', () => {
   for (const lang of LANGS) {
     const footer = home[lang].match(/<footer[\s\S]*?<\/footer>/)[0], t = COPY[lang];
     const links = [...footer.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, href, label]) => [decode(text(label)), href]);
@@ -364,6 +383,7 @@ test('the footer lists only working links, the contact address and the rights li
     assert.deepEqual(links, [
       ...t.finale.columns.flatMap((column) => column.links.map(([label, link]) => [label, local(link)])),
       ['info@dressyouapp.com', 'mailto:info@dressyouapp.com'],
+      ...LANGS.map((l) => [LANG_NAMES[l], l === lang ? localize(l, '/') : chosen(l, '/')]),
     ]);
     assert.ok(decode(text(footer)).includes(`© ${new Date().getFullYear()} DressYou Technologies. ${t.finale.rights}`), `${lang}: the rights line`);
     // The name across the footer, without the symbol (founder, 2026-11-16, evening; scripts/brand.mjs).
@@ -383,16 +403,19 @@ test('the footer fills the width of the screen, with no margin, corner or gap un
 });
 
 // The footer links only what exists (founder, 2026-11-16): every page is built, every section is on the home page, and
-// the removed pages are not built. The home page's sections come first, under "product" (founder, 2026-11-17).
-test('the footer links the home page sections, then the legal notice and privacy, each to something built', async () => {
+// the removed pages are not built. The home page's sections come first, under "product" (founder, 2026-11-17), and the
+// legal pages last.
+test('the footer links the home page sections first and the legal pages last, each to something built', async () => {
   const want = {
-    en: [['try-on', '/#how'], ['wardrobe and feed', '/#more'], ['AI stylist', '/#stylist'], ['legal notice', '/legal'], ['privacy', '/privacy']],
-    fr: [['essayage', '/fr#how'], ['dressing et fil', '/fr#more'], ['styliste IA', '/fr#stylist'], ['mentions légales', '/fr/legal'], ['confidentialité', '/fr/privacy']],
+    en: [[['try-on', '/#how'], ['wardrobe and feed', '/#more'], ['AI stylist', '/#stylist']], [['legal notice', '/legal'], ['privacy', '/privacy'], ['terms of use', '/legal/terms'], ['app privacy', '/legal/privacy']]],
+    fr: [[['essayage', '/fr#how'], ['dressing et fil', '/fr#more'], ['styliste IA', '/fr#stylist']], [['mentions légales', '/fr/legal'], ['confidentialité', '/fr/privacy'], ['conditions d’utilisation', '/fr/legal/terms'], ['confidentialité de l’app', '/fr/legal/privacy']]],
   };
   for (const lang of LANGS) {
     const nav = home[lang].match(/<nav class="cols"[\s\S]*?<\/nav>/)[0];
     const links = [...nav.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, href, label]) => [words(label), href]);
-    assert.deepEqual(links.slice(0, want[lang].length), want[lang], lang);
+    const [first, last] = want[lang];
+    assert.deepEqual(links.slice(0, first.length), first, `${lang}: the home page's sections`);
+    assert.deepEqual(links.slice(-last.length), last, `${lang}: the legal pages`);
     assert.equal(words(nav.match(/<p[^>]*>([\s\S]*?)<\/p>/)[1]), COPY[lang].finale.columns[0].label, `${lang}: the first column`);
     for (const [, href] of links) {
       const [page, section] = href.split('#'), file = page === '/' ? 'index.html' : `${page.slice(1)}.html`;
@@ -403,8 +426,8 @@ test('the footer links the home page sections, then the legal notice and privacy
   }
 });
 
-// Only finished pages are linked (founder, 2026-10-31): the company pages wait. The language follows the browser, so
-// neither the header nor the menu links another page (hub ruling, 2026-12-20).
+// Only finished pages are linked (founder, 2026-10-31): careers, press and help wait. The language follows the browser and
+// can be changed in the footer, so neither the header nor the menu links another page (founder, 2026-12-22).
 test('the header logo goes home, and the header and the menu link no other page', async () => {
   for (const lang of LANGS) {
     const header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
@@ -417,7 +440,7 @@ test('the header logo goes home, and the header and the menu link no other page'
     const bar = header.match(/<div class="bar"[\s\S]*?(?=<div id="menu")/)[0], menu = header.slice(header.indexOf('id="menu"'));
     assert.deepEqual(linksOf(bar, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [], `${lang}: the header`);
     assert.deepEqual(linksOf(menu, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [], `${lang}: the menu`);
-    for (const path of ['/about', '/careers', '/press', '/help']) {
+    for (const path of ['/careers', '/press', '/help']) {
       await assert.rejects(access(new URL(fileOf(lang, path), DIST)), `${lang} ${path} is still built`);
     }
   }
@@ -460,7 +483,7 @@ test('the legal notice names the publisher, its director and the host', async ()
 test('each stylist answer first shows what it checked, in each language', () => {
   for (const lang of LANGS) {
     const t = COPY[lang].stylist, groups = home[lang].split('<div class="sg"').slice(1);
-    const tabs = [t.opinion, t.day, t.trip, t.find, t.buy];
+    const tabs = [t.opinion, t.day, t.item, t.look, t.event];
     assert.equal(groups.length, tabs.length, lang);
     groups.forEach((group, k) => {
       const card = group.match(/<div class="sck[\s\S]*?<\/div>/)?.[0] ?? '';
@@ -475,16 +498,25 @@ test('each stylist answer first shows what it checked, in each language', () => 
       assert.deepEqual(rows.map((row) => decode(row.match(/class="ck-text"[^>]*>([^<]*)</)?.[1] ?? '')), tabs[k].checks.map(([, line]) => line), `${lang} tab ${k}`);
     });
   }
-  const find = { en: ['€150 max', 'Size M in stock', 'You like black knits', 'Goes with 3 of your outfits', 'Delivery not guaranteed by Friday'],
-    fr: ['150\u00a0€ max', 'Taille M en stock', 'Tu aimes les mailles noires', 'Va avec 3 de tes tenues', 'Livraison non garantie avant vendredi'] };
-  for (const lang of LANGS) assert.deepEqual(COPY[lang].stylist.find.checks.map(([, line]) => line), find[lang], lang);
 });
 
-test('every dark section says so, for the menu button to take a colour that reads on it', async () => {
+// The first release's stylist reads the wardrobe, the outfits, the weather and the rules set in the app. Prices, budgets,
+// sizes, calendars, deliveries and buying come later, if at all, so its demo never shows them (founder, 2026-12-22).
+test('the stylist demo shows only what the first release does', () => {
+  const LATER = {
+    en: /[€$£]|\b(price|budget|cheap\w*|cost\w*|size[sd]?|fits?|calendar|meetings?|flight|pack(ing)?|deliver\w*|stock|buy|bought|order|shop\w*|shipping)\b/i,
+    fr: /[€$£]|\b(prix|budget|moins cher|coût\w*|tailles?|calendrier|agenda|réunions?|vol|valise|livr\w+|stock|achète\w*|acheter|commande\w*|boutiques?)\b/i,
+  };
+  for (const lang of LANGS) for (const [path, line] of leaves(COPY[lang].stylist)) assert.doesNotMatch(line, LATER[lang], `${lang} stylist.${path}: "${line}"`);
+});
+
+test('every dark section says so, for the phone header to take colours that read on it', async () => {
   for (const lang of LANGS) {
     for (const marker of ['class="band"', 'class="more"', 'class="finale"']) {
       assert.match(home[lang], new RegExp(`<[a-z]+ ${marker}[^>]*data-tone="dark"`), `${lang}: ${marker}`);
     }
+    // The bento's cards stay dark while the ground around them turns white (motion/more.ts).
+    assert.equal((home[lang].match(/<article class="card [^>]*data-tone="dark"/g) ?? []).length, 3, `${lang}: the bento's cards`);
     assert.match(await read(fileOf(lang, '/legal')), /<section class="band"[^>]*data-tone="dark"/, `${lang}: the legal page's band`);
   }
 });
@@ -617,10 +649,16 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   for (const directive of ["default-src 'self'", "script-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"]) assert.ok(csp.includes(directive), directive);
   assert.equal(all['x-content-type-options'], 'nosniff');
   assert.equal(all['referrer-policy'], 'strict-origin-when-cross-origin');
-  // Every file stays same-site except the email images, which mail apps load from elsewhere.
-  assert.equal(all['cross-origin-resource-policy'], undefined, 'not set on every path, so the email images can differ');
-  assert.equal(headersFor('/((?!email/).*)')['cross-origin-resource-policy'], 'same-site');
-  assert.equal(headersFor('/email/(.*)')['cross-origin-resource-policy'], 'cross-origin');
+  // Every file stays same-site except the pictures: mail apps, image search, feed readers and link previews show them from
+  // elsewhere. Each path gets one of the two, never both.
+  const policy = (path) => config.headers.filter((rule) => new RegExp(`^${rule.source}$`).test(path))
+    .flatMap((rule) => rule.headers).filter((h) => h.key === 'Cross-Origin-Resource-Policy').map((h) => h.value);
+  for (const path of ['/', '/fr', '/legal/privacy', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
+    assert.deepEqual(policy(path), ['same-site'], path);
+  }
+  for (const path of ['/og-image.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-red.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
+    assert.deepEqual(policy(path), ['cross-origin'], path);
+  }
   assert.match(all['permissions-policy'] ?? '', /camera=\(\)/);
   assert.match(headersFor('/_astro/(.*)')['cache-control'] ?? '', /max-age=31536000, immutable/);
 });
@@ -683,7 +721,7 @@ test('the script and the styles agree on a phone held sideways and on where wide
   const css = await builtCss(), short = SHORT_QUERY.match(/max-height: ([\d.]+px)/)[1];
   const sideways = `(orientation:landscape) and (height<=${short})`;
   assert.ok(css.replaceAll(' ', '').includes(sideways.replaceAll(' ', '')), `no rule for ${SHORT_QUERY}`);
-  assert.match(css, /\.away:not\(:focus-within,:has\(\.menu-pop:popover-open\)\)\{[^}]*opacity:0/, 'the header never leaves (Header.astro)');
+  assert.match(css, /\.away:not\(:has\(:focus-visible,\.menu-pop:popover-open\)\)\{[^}]*opacity:0/, 'the header never leaves (Header.astro)');
   // The menu button shows only where the phone layout ends. The rule that hides it comes after the one that lays it out,
   // or it hides nothing.
   const phone = FULL_MENU_QUERY.match(/max-width: ([\d.]+)px/)[1], past = Math.ceil(Number(phone));

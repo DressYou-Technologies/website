@@ -1,6 +1,6 @@
 // The manifesto: the pictures are made live (mf-fx.js), the Team page's light runs over the whole page, the contents rail
 // follows the chapter being read, and a band of light sweeps across when a new chapter arrives.
-import { decode, decodeOnView, pageLinks, menu } from './motion.js';
+import { pageLinks, riseOnView } from './motion.js';
 import { mountFx, mountBeam } from './mf-fx.js';
 
 mountFx();
@@ -12,10 +12,8 @@ const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelect
 const words = $$('.chapter p').map((p) => p.textContent).join(' ');
 $('.page-of-text').textContent = (words + ' ').repeat(4);
 
-decode($('h1'));
-decodeOnView();
+riseOnView();
 pageLinks();
-menu();
 
 // the text dissolves upward and the silk rises as you start reading
 const hero = $('.m-hero');
