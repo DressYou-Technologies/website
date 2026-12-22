@@ -14,21 +14,21 @@ DressYou est réservé aux personnes de 18 ans ou plus, dans les pays où il est
 
 ## 3. Votre compte
 
-Vous pouvez créer votre jumeau et ajouter des pièces avant de créer un compte. Ce que vous créez est supprimé 7 jours après votre début, sauf si vous créez votre compte. Vous vous connectez avec votre adresse e-mail et un mot de passe, ou avec « Se connecter avec Apple », et vous pouvez ajouter des clés d'accès et la vérification en deux étapes. N'utilisez que votre propre compte et protégez ses moyens de connexion. Dans l'application, vous pouvez voir où votre compte est connecté, déconnecter un appareil ou un navigateur associé, et vous déconnecter partout ailleurs. Si vous pensez que quelqu'un d'autre a utilisé votre compte, prévenez DressYou en écrivant à support@dressyouapp.com.
+Vous pouvez créer votre jumeau numérique et ajouter des pièces avant de créer un compte. Ce que vous créez est supprimé 7 jours après votre début, sauf si vous créez votre compte. Vous vous connectez avec votre adresse e-mail et un mot de passe, ou avec « Se connecter avec Apple », et vous pouvez ajouter des clés d'accès et la vérification en deux étapes. N'utilisez que votre propre compte et protégez ses moyens de connexion. Dans l'application, vous pouvez voir où votre compte est connecté, déconnecter un appareil ou un navigateur associé, et vous déconnecter partout ailleurs. Si vous pensez que quelqu'un d'autre a utilisé votre compte, prévenez DressYou en écrivant à support@dressyouapp.com.
 
-## 4. Capture du corps et votre jumeau
+## 4. Capture du corps et votre jumeau numérique
 
-La capture du corps repose sur une photo de vous, de face, prise avec l'appareil photo de l'application ou choisie dans votre photothèque. Elle est envoyée au prestataire d'images pour créer votre jumeau. Avant de l'envoyer, vous confirmez que vous avez 18 ans ou plus et que la photo ne montre que vous. Ne capturez ni n'importez jamais de photos d'une autre personne.
+La capture du corps repose sur une photo de vous, de face, prise avec l'appareil photo de l'application ou choisie dans votre photothèque. Elle est envoyée au prestataire d'images pour créer votre jumeau numérique. Avant de l'envoyer, vous confirmez que vous avez 18 ans ou plus et que la photo ne montre que vous. Ne capturez ni n'importez jamais de photos d'une autre personne.
 
 La capture refuse une photo qui montre plusieurs personnes, ne montre pas le corps entier, n'atteint pas la qualité requise, ou montre de la nudité, des sous-vêtements ou un maillot de bain, et vous guide pour recommencer.
 
-DressYou crée votre jumeau à partir de cette photo : une image générée de vous, de face. Vous validez votre jumeau avant qu'il soit utilisé ; avant de le valider, vous disposez d'une seconde chance, soit un nouveau scan, soit un ajustement décrit avec vos propres mots. L'offre gratuite permet deux générations du jumeau par compte, la première et cette seconde chance ; l'offre payante en permet deux par mois. Générer à nouveau votre jumeau, par exemple après une nouvelle coupe de cheveux, compte comme une génération.
+DressYou crée votre jumeau numérique à partir de cette photo : une image générée de vous, de face. Vous validez votre jumeau numérique avant qu'il soit utilisé ; avant de le valider, vous disposez d'une seconde chance, soit un nouveau scan, soit un ajustement décrit avec vos propres mots. L'offre gratuite permet deux générations du jumeau numérique par compte, la première et cette seconde chance ; l'offre payante en permet deux par mois. Générer à nouveau votre jumeau numérique, par exemple après une nouvelle coupe de cheveux, compte comme une génération.
 
-Votre photo sert à créer votre jumeau et vos images de tenues, et à rien d'autre : DressYou n'en tire aucune mesure.
+Votre photo sert à créer votre jumeau numérique et vos images de tenues, et à rien d'autre : DressYou n'en tire aucune mesure.
 
 ## 5. Images générées, recommandations de taille et styliste
 
-Votre jumeau, vos images d'essayage et les images de vêtements sont générés par un modèle d'images d'intelligence artificielle, sans mention visible. Une image générée montre l'allure possible d'un vêtement sur vous ; elle ne répond jamais à la question de savoir s'il vous va. Les recommandations de taille sont un élément distinct : chacune indique sur quoi elle se fonde et son degré de certitude, et, à la limite entre deux tailles, elle donne les deux. Les mesures sont facultatives : vous les ajoutez dans l'application quand vous le souhaitez. Lorsque les éléments manquent, la recommandation de taille le dit et propose deux moyens d'en obtenir une, ajouter un vêtement que vous possédez avec sa taille ou ajouter vos mesures, et l'essayage fonctionne dans tous les cas. La recommandation de taille est une indication, non une garantie.
+Votre jumeau numérique, vos images d'essayage et les images de vêtements sont générés par un modèle d'images d'intelligence artificielle, sans mention visible. Une image générée montre l'allure possible d'un vêtement sur vous ; elle ne répond jamais à la question de savoir s'il vous va. Les recommandations de taille sont un élément distinct : chacune indique sur quoi elle se fonde et son degré de certitude, et, à la limite entre deux tailles, elle donne les deux. Les mesures sont facultatives : vous les ajoutez dans l'application quand vous le souhaitez. Lorsque les éléments manquent, la recommandation de taille le dit et propose deux moyens d'en obtenir une, ajouter un vêtement que vous possédez avec sa taille ou ajouter vos mesures, et l'essayage fonctionne dans tous les cas. La recommandation de taille est une indication, non une garantie.
 
 Le styliste vous suggère des tenues tirées de votre garde-robe et répond à vos questions. Il ne suggère des articles à acheter que si vous le demandez, et n'achète jamais rien pour vous. Les conversations avec le styliste ont leur propre limite mensuelle, qui n'est pas affichée ; lorsque vous l'atteignez, la conversation est suspendue jusqu'à la date de renouvellement, et les suggestions affichées sur vos écrans continuent de fonctionner. L'offre payante supprime cette suspension.
 
@@ -36,7 +36,7 @@ Le commerçant, et non DressYou, vend le vêtement et répond de sa livraison, d
 
 ## 6. Les rendus
 
-Un rendu est une image générée de votre jumeau portant des vêtements. Ajouter des vêtements à votre garde-robe, composer des tenues et parcourir le service est gratuit et ne consomme aucun rendu.
+Un rendu est une image générée de votre jumeau numérique portant des vêtements. Ajouter des vêtements à votre garde-robe, composer des tenues et parcourir le service est gratuit et ne consomme aucun rendu.
 
 Au lancement, chaque rendu est gratuit et illimité, dans les limites d'usage raisonnable qui s'appliquent à chaque compte : aucune allocation n'est décomptée, et les rendus ne se gagnent ni ne s'achètent. Une fois ces options ouvertes, les rendus proviennent de trois sources, utilisées dans cet ordre : une allocation mensuelle gratuite, puis les rendus que vous avez gagnés, puis ceux que vous avez achetés. Le renouvellement mensuel ne consomme jamais les rendus achetés, et ceux-ci n'expirent jamais.
 
@@ -52,7 +52,7 @@ Les rendus n'ont aucune valeur monétaire. Ils ne peuvent être ni échangés co
 
 Au lancement, rien n'est vendu : l'offre payante et les rendus achetés sont construits et restent désactivés jusqu'à leur ouverture par DressYou. Une fois ouverts, l'offre payante et les rendus sont vendus par l'App Store sur iOS et par Google Play sur Android, selon les conditions de vente et de paiement de la boutique ; DressYou vérifie chaque achat auprès de celle-ci. L'achat sur le site n'est pas proposé.
 
-Une fois ouverte, l'offre payante est un abonnement mensuel. Elle comprend des rendus dans la limite d'un plafond d'usage raisonnable élevé, la génération prioritaire des rendus, deux générations du jumeau par mois et des conversations avec le styliste sans suspension mensuelle. Elle se renouvelle chaque mois par la boutique jusqu'à sa résiliation dans les réglages d'abonnement de la boutique.
+Une fois ouverte, l'offre payante est un abonnement mensuel. Elle comprend des rendus dans la limite d'un plafond d'usage raisonnable élevé, la génération prioritaire des rendus, deux générations du jumeau numérique par mois et des conversations avec le styliste sans suspension mensuelle. Elle se renouvelle chaque mois par la boutique jusqu'à sa résiliation dans les réglages d'abonnement de la boutique.
 
 Les rendus sont proposés sur l'écran qui s'affiche lorsque votre allocation est épuisée, à un prix indiqué en euros ; vous choisissez la quantité. Un reçu de chaque achat est conservé dans « rendus achetés », avec un moyen de le contester auprès de l'assistance.
 
@@ -64,7 +64,7 @@ La suppression de votre compte supprime ses soldes de rendus, y compris les rend
 
 ### 8.1 Ce qu'une publication peut montrer
 
-Une publication peut montrer tout contenu licite qui respecte les présentes conditions. Toute autre personne visible sur la photo doit avoir accepté d'apparaître. Une publication ne peut pas être une image générée, y compris votre jumeau ou un essayage, ni la photo d'une autre personne présentée comme vous.
+Une publication peut montrer tout contenu licite qui respecte les présentes conditions. Toute autre personne visible sur la photo doit avoir accepté d'apparaître. Une publication ne peut pas être une image générée, y compris votre jumeau numérique ou un essayage, ni la photo d'une autre personne présentée comme vous.
 
 Toute autre personne visible sur la photo doit avoir accepté d'apparaître ; vous le déclarez avant de commencer.
 
@@ -128,7 +128,7 @@ Seuls les essayages authentiques comptent. DressYou peut refuser ou retirer des 
 
 ## 11. Demander un avis et partager
 
-Un lien de demande d'avis permet aux personnes à qui vous l'envoyez de voter sur une tenue, ou de choisir entre deux et quatre options, sans compte. Toute personne disposant du lien peut l'ouvrir et le transférer. Il dure 24 heures, sauf si vous le fermez plus tôt. Par défaut, il ne montre que les vêtements ; une image de votre jumeau n'apparaît que si vous l'ajoutez. DressYou ne peut pas rappeler les copies que d'autres ont conservées.
+Un lien de demande d'avis permet aux personnes à qui vous l'envoyez de voter sur une tenue, ou de choisir entre deux et quatre options, sans compte. Toute personne disposant du lien peut l'ouvrir et le transférer. Il dure 24 heures, sauf si vous le fermez plus tôt. Par défaut, il ne montre que les vêtements ; une image de votre jumeau numérique n'apparaît que si vous l'ajoutez. DressYou ne peut pas rappeler les copies que d'autres ont conservées.
 
 Les cartes que vous créez restent privées jusqu'à ce que vous les partagiez. Vous pouvez partager des tenues et des publications hors de DressYou. Partager la publication d'une autre personne ne partage qu'un lien, qui ouvre la publication dans DressYou : son retrait ou sa suppression s'applique donc toujours, et aucune copie de la photo ne quitte DressYou ; vous pouvez partager l'image de vos propres publications. Les copies conservées ailleurs ne peuvent pas être rappelées.
 

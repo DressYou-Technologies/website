@@ -1,5 +1,5 @@
-import { CHOSEN, opensInFrench, readVerifiedLink } from '../lib/auth';
-import { DEFAULT_LANG, localize } from '../i18n/lang';
+import { opensInFrench, readVerifiedLink } from '../lib/auth';
+import { localize } from '../i18n/lang';
 import { all } from '../motion/dom';
 
 export function startVerified() {
@@ -11,11 +11,4 @@ export function startVerified() {
   // Every word is in the page, one hidden section per result: this only chooses which shows.
   const result = readVerifiedLink(location.search);
   for (const section of all(document, 'section[data-state]')) section.hidden = section.dataset.state !== result;
-  // The language switch keeps the result, and its link to the root page says the language was picked.
-  for (const a of all<HTMLAnchorElement>(document, 'a[hreflang]')) {
-    const query = new URLSearchParams(location.search);
-    query.delete(CHOSEN);
-    if (a.hreflang === DEFAULT_LANG) query.set(CHOSEN, DEFAULT_LANG);
-    a.search = query.toString();
-  }
 }
