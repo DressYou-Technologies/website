@@ -1,4 +1,5 @@
 import { COMPANY, LINKS } from '../data/site.ts';
+import { TEAM_ONLINE } from '../i18n/company.ts';
 import type { InfoPage } from './types.ts';
 
 // The page that says who DressYou is, for people, journalists and answer engines. One description, reused word for word
@@ -41,7 +42,7 @@ export const about: InfoPage = {
           'The feed is made of real photos. Try-on pictures are never posted there.',
         ] },
         { h: 'The company', body: [
-          `${COMPANY.legalName} is registered in Paris (RCS ${COMPANY.siren}). The [manifesto](/manifesto) says why DressYou exists, and the [team page](/team) presents its five teams.`,
+          `${COMPANY.legalName} is registered in Paris (RCS ${COMPANY.siren}). The [manifesto](/manifesto) says why DressYou exists${TEAM_ONLINE ? ', and the [team page](/team) presents its five teams' : ''}.`,
         ] },
         { h: 'For the press', body: [
           'These descriptions can be reused as they are.',
@@ -90,7 +91,7 @@ export const about: InfoPage = {
           'Le fil est fait de vraies photos. Les images d’essayage n’y sont jamais publiées.',
         ] },
         { h: 'L’entreprise', body: [
-          `${COMPANY.legalName} est immatriculée à Paris (RCS ${COMPANY.siren}). Le [manifeste](/manifesto) dit pourquoi DressYou existe, et la [page équipe](/team) présente ses cinq équipes.`,
+          `${COMPANY.legalName} est immatriculée à Paris (RCS ${COMPANY.siren}). Le [manifeste](/manifesto) dit pourquoi DressYou existe${TEAM_ONLINE ? ', et la [page équipe](/team) présente ses cinq équipes' : ''}.`,
         ] },
         { h: 'Pour la presse', body: [
           'Ces descriptions peuvent être reprises telles quelles.',

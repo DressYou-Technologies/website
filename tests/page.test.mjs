@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { SITE } from '../src/data/site.ts';
-import { ROLE_PATHS } from '../src/i18n/company.ts';
+import { TEAM_ONLINE, TEAM_PATHS } from '../src/i18n/company.ts';
 import { COPY } from '../src/i18n/copy.ts';
 import { LANGS, LANG_NAMES, chosen, localize } from '../src/i18n/lang.ts';
 import { PAGES } from '../src/info/index.ts';
@@ -19,9 +19,9 @@ const html = home.fr;
 const metaIn = (page, attr, key) => page.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]*)"`))?.[1];
 // &amp; last, so an escaped entity such as &amp;quot; is decoded once, not twice.
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-const INDEXED = ['/', '/legal', '/privacy', '/support', '/team', '/manifesto', '/guides', ...PAGES.map((page) => page.path), ...ROLE_PATHS];
+const INDEXED = ['/', '/legal', '/privacy', '/support', '/manifesto', '/guides', ...PAGES.map((page) => page.path), ...TEAM_PATHS];
 // The pages that had no content yet are gone until they have some (founder, 2026-11-16).
-const REMOVED = ['/journal', '/terms'];
+const REMOVED = ['/journal', '/terms', ...(TEAM_ONLINE ? [] : ['/team'])];
 
 test('each home page carries its language, title, description, canonical and alternates', () => {
   for (const lang of LANGS) {

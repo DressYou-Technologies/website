@@ -1,5 +1,5 @@
 import { COMPANY, LINKS, PROFILES } from '../data/site';
-import { ROLE_PATHS } from '../i18n/company';
+import { ROLE_PATHS, TEAM_ONLINE } from '../i18n/company';
 import { COPY } from '../i18n/copy';
 import type { Lang } from '../i18n/lang';
 import { FEATURES, GUIDES } from '../info';
@@ -13,6 +13,7 @@ const links = (lang: Lang, pages: InfoPage[]) => pages.map((page) => `- [${plain
 const facts = (lang: Lang) => about.copy[lang].sections[0].body.flatMap((block) => (typeof block === 'object' && 'facts' in block ? block.facts : [])).map(([label, value]) => `- ${plain(label, lang)}: ${plain(value, lang)}`);
 
 const hiring = ROLE_PATHS.length > 0;
+const team = (lang: Lang, name: string) => (TEAM_ONLINE ? `- [${name}](${absolute(lang, '/team')})\n` : '');
 
 const text = `# DressYou
 
@@ -38,8 +39,7 @@ ${links('en', GUIDES).join('\n')}
 ## Company
 
 - [Manifesto](${absolute('en', '/manifesto')})
-- [${hiring ? 'Team and open roles' : 'Team'}](${absolute('en', '/team')})
-- [Support](${absolute('en', '/support')})
+${team('en', hiring ? 'Team and open roles' : 'Team')}- [Support](${absolute('en', '/support')})
 - [Privacy](${absolute('en', '/privacy')})
 - [Legal notice](${absolute('en', '/legal')})
 
@@ -50,8 +50,7 @@ ${COPY.fr.meta.description}
 - [Accueil](${absolute('fr', '/')})
 ${links('fr', [about, ...FEATURES, ...GUIDES]).join('\n')}
 - [Manifeste](${absolute('fr', '/manifesto')})
-- [${hiring ? 'Équipe et postes ouverts' : 'Équipe'}](${absolute('fr', '/team')})
-- [Assistance](${absolute('fr', '/support')})
+${team('fr', hiring ? 'Équipe et postes ouverts' : 'Équipe')}- [Assistance](${absolute('fr', '/support')})
 - [Confidentialité](${absolute('fr', '/privacy')})
 - [Mentions légales](${absolute('fr', '/legal')})
 `;

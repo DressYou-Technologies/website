@@ -1,3 +1,4 @@
+import { TEAM_ONLINE } from './company.ts';
 import type { Lang } from './lang';
 
 // Every string the page shows, per language. French is authored, not translated word for word (voice guide §6).
@@ -146,7 +147,7 @@ const en = {
     columns: [
       { label: 'product', links: [['try-on', '/#how'], ['wardrobe and feed', '/#more'], ['AI stylist', '/#stylist']] },
       { label: 'guides', links: [['how virtual try-on works', '/virtual-try-on'], ['find your size online', '/size-recommendation'], ['build a digital wardrobe', '/digital-wardrobe'], ['what to ask an AI stylist', '/ai-stylist'], ['what to wear and when', '/guides']] },
-      { label: 'company', links: [['about', '/about'], ['manifesto', '/manifesto'], ['team', '/team'], ['support', '/support']] },
+      { label: 'company', links: [['about', '/about'], ['manifesto', '/manifesto'], ...(TEAM_ONLINE ? [['team', '/team']] : []), ['support', '/support']] },
       { label: 'legal', links: [['legal notice', '/legal'], ['privacy', '/privacy'], ['terms of use', '/legal/terms'], ['app privacy', '/legal/privacy']] },
     ],
     contact: 'contact',
@@ -290,7 +291,7 @@ const fr: Copy = {
     columns: [
       { label: 'produit', links: [['essayage', '/#how'], ['dressing et fil', '/#more'], ['styliste IA', '/#stylist']] },
       { label: 'guides', links: [['comment marche l’essayage virtuel', '/virtual-try-on'], ['trouver ta taille en ligne', '/size-recommendation'], ['créer un dressing virtuel', '/digital-wardrobe'], ['quoi demander à un styliste IA', '/ai-stylist'], ['quoi porter et quand', '/guides']] },
-      { label: 'entreprise', links: [['à propos', '/about'], ['manifeste', '/manifesto'], ['équipe', '/team'], ['assistance', '/support']] },
+      { label: 'entreprise', links: [['à propos', '/about'], ['manifeste', '/manifesto'], ...(TEAM_ONLINE ? [['équipe', '/team']] : []), ['assistance', '/support']] },
       { label: 'légal', links: [['mentions légales', '/legal'], ['confidentialité', '/privacy'], ['conditions d’utilisation', '/legal/terms'], ['confidentialité de l’app', '/legal/privacy']] },
     ],
     contact: 'contact',
