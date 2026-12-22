@@ -37,8 +37,8 @@ test('the root page opens in French for a French browser, in English for any oth
 
 test('an address in a language keeps it, whatever the browser says', () => {
   for (const header of [...FRENCH, ...OTHER, undefined]) {
-    for (const path of ['/legal', '/privacy', '/support', '/legal/privacy']) assert.deepEqual(route(path, { acceptLanguage: header }), { status: 200 }, `${path} ${header}`);
-    for (const path of ['/fr', '/fr/legal', '/fr/privacy', '/fr/support']) assert.deepEqual(route(path, { acceptLanguage: header }), { status: 200 }, `${path} ${header}`);
+    for (const path of ['/bot', '/legal', '/privacy', '/support', '/legal/privacy']) assert.deepEqual(route(path, { acceptLanguage: header }), { status: 200 }, `${path} ${header}`);
+    for (const path of ['/fr', '/fr/bot', '/fr/legal', '/fr/privacy', '/fr/support']) assert.deepEqual(route(path, { acceptLanguage: header }), { status: 200 }, `${path} ${header}`);
     // /en is English: it lands on the root page marked as asked for in English, which then stays.
     assert.deepEqual(route('/en', { acceptLanguage: header }), { status: 308, location: '/?lang=en' }, `/en ${header}`);
     assert.deepEqual(route('/', { acceptLanguage: header, query: 'lang=en' }), { status: 200 }, `/?lang=en ${header}`);
@@ -65,7 +65,7 @@ const read = (path) => readFile(new URL(path, DIST), 'utf8');
 const fileOf = (lang, path) => { const url = localize(lang, path); return url === '/' ? 'index.html' : `${url.slice(1)}.html`; };
 
 test('every indexed page names its address in each language, and the root page as the default', async () => {
-  for (const path of ['/', '/legal', '/privacy', '/support']) for (const lang of LANGS) {
+  for (const path of ['/', '/bot', '/legal', '/privacy', '/support']) for (const lang of LANGS) {
     const page = await read(fileOf(lang, path));
     for (const alt of LANGS) assert.ok(page.includes(`<link rel="alternate" hreflang="${alt}" href="${SITE.url}${localize(alt, path)}"`), `${lang} ${path} → ${alt}`);
     assert.ok(page.includes(`<link rel="alternate" hreflang="x-default" href="${SITE.url}${path}"`), `${lang} ${path} x-default`);
