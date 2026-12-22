@@ -25,9 +25,8 @@ export interface InfoCopy {
   faq: [question: string, answer: string][];
 }
 
-// What the page shows under its title: people wearing the looks, items beside the look they make, items alone, or
-// several outfits as items.
-export type Figure = { looks: ImageId[] } | { items: ImageId[]; look: ImageId } | { items: ImageId[] } | { outfits: ImageId[][] };
+// What the page shows with its title: people wearing the looks, items beside the look they make, or items alone.
+export type Figure = { looks: ImageId[] } | { items: ImageId[]; look: ImageId } | { items: ImageId[] };
 
 export interface InfoPage {
   path: string;
@@ -36,5 +35,6 @@ export interface InfoPage {
   picture: ImageId;      // the page's card
   share: ImageId[];      // the pictures of its share image (scripts/og-image.mjs)
   figure: Figure;
+  steps?: ImageId[][];   // what each of its steps shows: a person, an item, or an outfit laid out
   copy: Record<Lang, InfoCopy>;
 }

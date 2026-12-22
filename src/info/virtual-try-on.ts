@@ -4,9 +4,10 @@ export const virtualTryOn: InfoPage = {
   path: '/virtual-try-on',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'render-w-trench',
-  share: ['render-w-trench', 'render-m-overshirt', 'render-w-shirt', 'render-m-coat'],
-  figure: { items: ['g-trench', 'g-white-tank', 'g-ecru-trousers', 'g-brown-loafers'], look: 'render-w-trench' },
+  picture: 'look-w-suede',
+  share: ['twin-w-basics', 'look-w-suede', 'look-m-lime', 'look-w-cordtrench'],
+  figure: { items: ['g-suede-jacket', 'g-mariner-top', 'g-washed-jeans', 'g-penny-loafers'], look: 'look-w-suede' },
+  steps: [['twin-w-basics'], ['g-suede-jacket'], ['g-suede-jacket', 'g-mariner-top', 'g-washed-jeans', 'g-penny-loafers'], ['look-w-suede']],
   copy: {
     en: {
       title: 'Virtual try-on for clothes from any shop · DressYou',

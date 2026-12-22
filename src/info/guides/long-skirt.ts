@@ -4,30 +4,24 @@ export const longSkirt: InfoPage = {
   path: '/guides/what-to-wear-with-a-long-skirt',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'feed-w-shirt',
-  share: ['feed-w-shirt', 'feed-w-terrace', 'render-w-shirt'],
-  figure: { outfits: [
-    ['g-white-oxford-shirt', 'g-black-satin-skirt', 'g-brown-loafers'],
-    ['g-grey-crewneck', 'g-black-satin-skirt', 'g-white-sneakers'],
-    ['g-taupe-sweater', 'g-black-satin-skirt', 'g-brown-boots'],
-    ['g-black-tee', 'g-black-satin-skirt', 'g-navy-overshirt'],
-    ['g-white-tank', 'g-black-satin-skirt', 'g-trench'],
-  ] },
+  picture: 'look-w-skirtweekend',
+  share: ['look-w-skirtwork', 'look-w-skirtweekend', 'look-w-skirtcold', 'look-w-skirtevening', 'look-w-skirtcool'],
+  figure: { looks: ['look-w-skirtwork', 'look-w-skirtweekend', 'look-w-skirtcold', 'look-w-skirtevening', 'look-w-skirtcool'] },
   copy: {
     en: {
       title: 'What to wear with a long skirt: 5 outfits · DressYou',
-      description: 'What to wear with a long skirt: which tops, shoes and coats work, by fabric and by season, with five outfits made from the same black satin skirt.',
+      description: 'What to wear with a long skirt: which tops, shoes and coats work, by fabric and by season, with five outfits made from the same long black skirt.',
       h1: 'What to wear with a long skirt',
       answer: 'Keep the top short, or tuck it in, so the skirt keeps its line. A shirt, a short jumper or a plain T-shirt all work. Then let the shoes set the tone: trainers for the day, loafers for work, boots when it is cold. Over it, wear a jacket that stops at the hips or a long coat.',
-      captions: ['For work', 'For the weekend', 'When it is cold', 'For an evening walk', 'For a day that starts cool'],
+      captions: ['For work', 'For the weekend', 'When it is cold', 'For an evening out', 'For a day that starts cool'],
       sections: [
         { h: 'Five outfits, one skirt', body: [
           { facts: [
-            ['For work', 'White oxford shirt, tucked in, with brown loafers'],
-            ['For the weekend', 'Grey jumper, front tucked in, with white trainers'],
-            ['When it is cold', 'Taupe roll neck jumper with tall brown boots, which close the gap under the skirt'],
-            ['For an evening walk', 'Black T-shirt, with a navy overshirt left open'],
-            ['For a day that starts cool', 'White tank top, with a long trench coat'],
+            ['For work', 'Blue striped shirt, tucked in, with black loafers'],
+            ['For the weekend', 'Rugby shirt, front tucked in, with canvas trainers'],
+            ['When it is cold', 'Green wool jumper with tall black boots, which close the gap under the skirt'],
+            ['For an evening out', 'White T-shirt under a short leather jacket, with heeled sandals'],
+            ['For a day that starts cool', 'Striped top, with a long trench coat left open'],
           ] },
         ] },
         { h: 'Which top, by fabric', body: [
@@ -72,11 +66,11 @@ export const longSkirt: InfoPage = {
       sections: [
         { h: 'Cinq tenues, une jupe', body: [
           { facts: [
-            ['Au travail', 'Chemise oxford blanche rentrée, avec des mocassins marron'],
-            ['Le week-end', 'Pull gris rentré devant, avec des baskets blanches'],
-            ['Quand il fait froid', 'Pull taupe à col roulé, avec des bottes hautes marron qui couvrent la jambe sous la jupe'],
-            ['Pour sortir le soir', 'T-shirt noir, avec une surchemise bleu marine ouverte'],
-            ['Quand la matinée est fraîche', 'Débardeur blanc, avec un long trench'],
+            ['Au travail', 'Chemise à rayures bleues rentrée, avec des mocassins noirs'],
+            ['Le week-end', 'Polo de rugby rentré devant, avec des baskets en toile'],
+            ['Quand il fait froid', 'Pull en laine vert, avec des bottes hautes noires qui couvrent la jambe sous la jupe'],
+            ['Pour sortir le soir', 'T-shirt blanc sous un blouson court en cuir, avec des sandales à talons'],
+            ['Quand la matinée est fraîche', 'Marinière, avec un long trench ouvert'],
           ] },
         ] },
         { h: 'Quel haut, selon la matière', body: [

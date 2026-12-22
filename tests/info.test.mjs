@@ -106,8 +106,8 @@ test('the information pages keep the copy rules and the words of the app', () =>
 
 test('every picture of an information page is described in each language, and its share image is ready', async () => {
   for (const page of PAGES) {
-    const figure = Object.values(page.figure).flat(2);
-    for (const id of new Set([...figure, ...page.share, page.picture])) for (const lang of LANGS) assert.ok(ALT[id]?.[lang], `${page.path}: ${id} has no ${lang} description`);
+    const steps = page.steps?.flat() ?? [], figure = Object.values(page.figure).flat();
+    for (const id of new Set([...figure, ...page.share, page.picture, ...steps])) for (const lang of LANGS) assert.ok(ALT[id]?.[lang], `${page.path}: ${id} has no ${lang} description`);
     const { width, height } = await sharp(new URL(`og/${slug(page.path)}.jpg`, DIST).pathname).metadata().catch(() => assert.fail(`${page.path}: no share image, run scripts/og-image.mjs`));
     assert.deepEqual([width, height], [1200, 630], page.path);
   }

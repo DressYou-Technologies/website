@@ -39,8 +39,9 @@ function header(top: HTMLElement) {
   update();
 }
 
-// On phones the logo, the app's button and the menu button float with no plate, so each takes the colour that reads on
-// whatever is under it: sections on a dark ground say so with data-tone="dark", everything else is light.
+// With no plate behind them, the logo and the buttons each take the colour that reads on whatever is under them: sections
+// on a dark ground say so with data-tone="dark", everything else is light. Phones never have a plate. Elsewhere the header
+// gets its dark one as soon as the page scrolls.
 function tone(top: HTMLElement, marks: HTMLElement[]) {
   const phone = window.matchMedia(FULL_MENU_QUERY);
   let frame = 0;
@@ -49,7 +50,7 @@ function tone(top: HTMLElement, marks: HTMLElement[]) {
     // An open dialog is all that can be read under them: the answer waits until it closes.
     if (document.querySelector('dialog[open]')) return;
     for (const mark of marks) {
-      if (!phone.matches) { mark.classList.remove('on-light'); continue; }
+      if (!phone.matches && top.classList.contains('folded')) { mark.classList.remove('on-light'); continue; }
       // Its place when the header is in, not where it is now: on the way back it would read what is above the screen.
       const x = top.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2, y = top.offsetTop + mark.offsetTop + mark.offsetHeight / 2;
       const under = document.elementsFromPoint(x, y).find((el) => !top.contains(el));
@@ -163,7 +164,7 @@ export function startChrome() {
   steadyViewport();
   const top = document.querySelector<HTMLElement>('.top'), menu = document.querySelector<HTMLElement>('#menu');
   if (top && menu) { header(top); menuPop(menu); }
-  if (top) tone(top, all(top, '.brand, .hdr-app, .hdr-burger'));
+  if (top) tone(top, all(top, '.brand, .hdr-ext, .hdr-app, .hdr-burger'));
   anchors();
   dialogs();
   const langs = document.querySelector<HTMLDetailsElement>('.langs');

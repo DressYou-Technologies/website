@@ -1,10 +1,12 @@
 ---
+import '../styles/info.css';
 import Base from './Base.astro';
 import Finale from '../components/Finale.astro';
 import GetDialog from '../components/GetDialog.astro';
 import Header from '../components/Header.astro';
 import Cards from '../components/info/Cards.astro';
 import Closing from '../components/info/Closing.astro';
+import Opening from '../components/info/Opening.astro';
 import type { Lang } from '../i18n/lang';
 import { ALT } from '../info/alt';
 import { GUIDES } from '../info';
@@ -19,12 +21,11 @@ const list = {
   itemListElement: GUIDES.map((page, i) => ({ '@type': 'ListItem', position: i + 1, name: page.copy[lang].h1, url: absolute(lang, page.path) })),
 };
 ---
-<Base lang={lang} path="/guides" title={t.title} description={t.description} heading={t.h1} type="CollectionPage" trail={[]} feed="/guides/feed.xml" nodes={[list]}
+<Base light lang={lang} path="/guides" title={t.title} description={t.description} heading={t.h1} type="CollectionPage" trail={[]} feed="/guides/feed.xml" nodes={[list]}
   share={{ file: '/og/guides.jpg', alt: GUIDES.map((page) => ALT[page.picture][lang]).join(', ') }}>
-  <Header lang={lang} />
-  <main id="main">
-    <section class="band" data-tone="dark"><h1>{t.h1}</h1><p>{t.lede}</p></section>
-    <section class="list"><Cards pages={GUIDES} lang={lang} heading="h2" /></section>
+  <Header lang={lang} light />
+  <main id="main" class="info">
+    <Opening title={t.h1} lang={lang} picture="list"><p>{t.lede}</p><Cards slot="picture" pages={GUIDES} lang={lang} heading="h2" wide /></Opening>
     <Closing lang={lang} />
   </main>
   <Finale lang={lang} path="/guides" />
@@ -37,11 +38,5 @@ const list = {
 </script>
 
 <style>
-  main { --edge: calc(12px + clamp(20px, 4vw, 56px)); }
-  @media (max-width: 599.98px) { main { --edge: 20px; } }
-  .band { margin: 12px; padding: clamp(120px, 14vw, 172px) clamp(20px, 4vw, 56px) clamp(36px, 5vw, 64px); border-radius: 28px; background: radial-gradient(120% 90% at 50% 0%, #2a2a2a 0%, #0b0b0b 55%, #000 100%); color: #fff; }
-  .band > * { max-width: var(--page-max); margin-inline: auto; }
-  h1 { margin-block: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1; }
-  p { margin-block: 20px 0; color: rgba(255,255,255,.86); font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); font-weight: 500; line-height: 1.55; }
-  .list { max-width: calc(var(--page-max) + 2 * var(--edge)); margin: 0 auto; padding: clamp(20px, 5vw, 64px) var(--edge) 0; }
+  main :global(.closing) { margin-top: clamp(56px, 7vw, 112px); }
 </style>

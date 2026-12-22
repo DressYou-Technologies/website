@@ -13,9 +13,9 @@ export const temperature: InfoPage = {
   path: '/guides/what-to-wear-by-temperature',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'feed-w-trench',
-  share: ['feed-w-bakery', 'feed-m-canal', 'feed-w-trench', 'feed-w-market', 'feed-m-park'],
-  figure: { looks: ['feed-w-bakery', 'feed-m-canal', 'feed-w-trench', 'feed-w-market', 'feed-m-park'] },
+  picture: 'look-w-cordtrench',
+  share: ['look-m-palm', 'look-w-yellow', 'look-m-rugby', 'look-w-cordtrench', 'look-m-camel'],
+  figure: { looks: ['look-m-palm', 'look-w-yellow', 'look-m-rugby', 'look-w-cordtrench', 'look-m-camel'] },
   copy: {
     en: {
       title: 'What to wear by temperature, from 0 to 30 °C · DressYou',

@@ -43,12 +43,15 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - No `href="#"`: a link without a destination is not rendered.
 - `/` opens in the browser's language (`vercel.json`). The footer, never the header, lists every language (`LANGS`, `LANG_NAMES` in
   `src/i18n/lang.ts`).
-- A section on a dark ground says so with `data-tone="dark"`: the phone header reads it to choose its colours (`src/scripts/chrome.ts`).
+- A section on a dark ground says so with `data-tone="dark"`: the header reads it to choose its colours (`src/scripts/chrome.ts`).
+- The information pages are white and stand on two vertical lines, the page's edge and its middle (`src/styles/info.css`).
 
 ## Assets
 
 - The logo mark is white on transparency. Anything that may sit on a light background (favicons,
   touch icons) needs the black plate baked in, or it disappears.
+- The information pages' people (`look-*`) stand on one flat ground, the `--studio` token, so no frame shows around them.
+  How they and the shops' garments are made: `tools/imagery/README.md`.
 - Fonts are latin and latin-ext subsets. Keep each OFL licence beside its font.
 
 ## Metadata
@@ -65,6 +68,7 @@ search engines use them to tell this DressYou from others of the same name.
 1. Copy a page of `src/info/` (a guide: `src/info/guides/`). One question a page, answered in its first 65 words, with
    only facts of the app’s first release. Sentence case, DressYou by its name, never "we".
 2. List it in `src/info/index.ts`, its French address in `src/i18n/lang.ts`, any new picture's description in `src/info/alt.ts`.
+   Its looks and its items are each of a clearly different style, from real shops.
 3. `node scripts/og-image.mjs`, then build and test. The sitemap, llms.txt, the guides page and its feed follow by themselves.
 
 Move `updated` when the words change, and only then: it is shown, and search engines read it.

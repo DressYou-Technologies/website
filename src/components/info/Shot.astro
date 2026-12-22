@@ -1,0 +1,34 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageId } from '../../data/site';
+import type { Lang } from '../../i18n/lang';
+import { ALT } from '../../info/alt';
+import { image, shareOf } from '../../lib/image';
+
+// A small picture on the studio ground: people standing side by side, or items laid out in columns of two. `named` is false
+// where the words beside it already say what it shows.
+interface Props { ids: ImageId[]; lang: Lang; sizes: string; named?: boolean }
+const { ids, lang, sizes, named = true } = Astro.props;
+const PAIR = 2, people = !ids[0].startsWith('g-');
+const columns = Array.from({ length: Math.ceil(ids.length / PAIR) }, (_, i) => ids.slice(i * PAIR, (i + 1) * PAIR));
+const picture = (id: ImageId) => ({ src: image(id), formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [160, 320, 480, 720], sizes, alt: named ? ALT[id][lang] : '', loading: 'lazy' as const });
+---
+{people ? (
+  <div class="shot people">{ids.map((id) => <Picture {...picture(id)} />)}</div>
+) : (
+  <div class:list={['shot', 'laid', { many: columns.length > PAIR }]}>
+    {columns.map((column) => <div class="column">{column.map((id) => <Picture {...picture(id)} style={`width:${shareOf(id) * 100}%`} />)}</div>)}
+  </div>
+)}
+
+<style>
+  .shot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); aspect-ratio: var(--shot, 4 / 5); overflow: hidden; border-radius: 20px; background: var(--studio); }
+  .people :global(picture) { position: relative; min-height: 0; }
+  .people :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .people :global(picture:only-child img) { object-fit: contain; }
+  /* The columns start and end together: the tallest one sets the height, the others spread out in it. */
+  .laid { align-content: center; column-gap: 8%; padding-inline: 10%; }
+  .many { padding-inline: 14%; }
+  .column { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(6px, 1vw, 14px); }
+  .column :global(img) { display: block; height: auto; margin-inline: auto; }
+</style>

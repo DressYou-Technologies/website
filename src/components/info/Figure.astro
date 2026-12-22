@@ -1,86 +1,85 @@
 ---
 import { Picture } from 'astro:assets';
+import type { ImageId } from '../../data/site';
 import type { Lang } from '../../i18n/lang';
-import { image } from '../../lib/image';
+import { image, shareOf } from '../../lib/image';
 import { ALT } from '../../info/alt';
 import { LABELS } from '../../info/labels';
 import { typeset } from '../../info/text';
 import type { Figure } from '../../info/types';
 
+// The page's picture. Its people are all the same height on one flat ground, the panel's own (tools/imagery/frame.py), so
+// they stand in it freely, with no frame around each.
 interface Props { figure: Figure; captions?: string[]; lang: Lang }
 const { figure, captions = [], lang } = Astro.props;
 const caption = (i: number) => captions[i] && typeset(captions[i], lang);
+const person = (id: ImageId, sizes: string) => ({ src: image(id), formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [320, 480, 720, 1024], sizes, alt: ALT[id][lang] });
 // The first pictures are on screen when the page opens.
-const EAGER = 2;
+const EAGER = 2, MANY = 6;
 const loading = (i: number) => (i < EAGER ? 'eager' as const : 'lazy' as const);
+const item = (id: ImageId, sizes: string) => ({ src: image(id), formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [120, 240, 360, 540], sizes, alt: ALT[id][lang] });
+const row = (id: ImageId) => `minmax(0,${(shareOf(id) * image(id).height / image(id).width).toFixed(2)}fr)`;
 ---
-{'looks' in figure && (
-  <div class="row" role="region" tabindex="0" aria-label={LABELS[lang].looks}>
-    {figure.looks.map((id, i) => (
-      <figure><Picture src={image(id)} formats={['avif', 'webp']} widths={[240, 360, 480, 720]} sizes="(min-width: 900px) 24vw, 62vw" alt={ALT[id][lang]} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>
-    ))}
+{'looks' in figure ? (
+  <div class="stage people" style={`--n:${figure.looks.length}`} role="region" tabindex="0" aria-label={LABELS[lang].looks}>
+    {figure.looks.map((id, i) => <figure><Picture {...person(id, '(min-width: 900px) 440px, 260px')} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
   </div>
-)}
-{'outfits' in figure && (
-  <div class="row flat" role="region" tabindex="0" aria-label={LABELS[lang].looks}>
-    {figure.outfits.map((ids, i) => (
-      <figure><div class="lay">{ids.map((id) => <Picture class={/-(sneakers|loafers|boots)$/.test(id) ? 'feet' : undefined} src={image(id)} formats={['avif', 'webp']} widths={[160, 320]} sizes="140px" alt={ALT[id][lang]} loading={loading(i)} />)}</div>{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>
-    ))}
+) : 'look' in figure ? (
+  <div class="stage room"><div class="set">
+    <div class="stack" style={`grid-template-rows:${figure.items.map(row).join(' ')}`}>{figure.items.map((id) => <Picture {...item(id, '(min-width: 900px) 220px, 110px')} loading="eager" />)}</div>
+    <Picture {...person(figure.look, '(min-width: 900px) 600px, 280px')} loading="eager" fetchpriority="high" />
+  </div></div>
+) : (
+  <div class:list={['stage', 'items', { many: figure.items.length > MANY }]}>
+    {figure.items.map((id, i) => <figure><Picture {...item(id, '(min-width: 900px) 220px, 28vw')} class:list={{ small: shareOf(id) < .7 }} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
   </div>
-)}
-{'items' in figure && (
-  'look' in figure ? (
-    <div class="room">
-      <div class="tiles">{figure.items.map((id) => <span class="tile"><Picture class="cutout" src={image(id)} formats={['avif', 'webp']} widths={[96, 192]} sizes="96px" alt={ALT[id][lang]} loading="eager" /></span>)}</div>
-      <div class="look"><Picture src={image(figure.look)} formats={['avif', 'webp']} widths={[360, 480, 720, 960]} sizes="(min-width: 900px) 400px, 76vw" alt={ALT[figure.look][lang]} loading="eager" fetchpriority="high" /></div>
-    </div>
-  ) : (
-    <div class:list={['grid', { many: figure.items.length > 6 }]}>
-      {figure.items.map((id, i) => <span class="tile"><Picture class="cutout" src={image(id)} formats={['avif', 'webp']} widths={[120, 240, 360]} sizes="(min-width: 900px) 190px, 28vw" alt={ALT[id][lang]} loading={loading(i)} />{caption(i) && <b class="size">{caption(i)}</b>}</span>)}
-    </div>
-  )
 )}
 
 <style>
-  :global(picture) { display: block; }
-  figure { margin: 0; }
-  figcaption { margin-top: 12px; color: #fff; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+  .stage { overflow: hidden; border-radius: 28px; background: var(--studio); }
+  figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; min-width: 0; min-height: 0; }
+  :is(figure, .set) :global(picture) { position: relative; min-height: 0; }
+  :is(figure, .set) :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; margin-inline: auto; }
+  figcaption { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; text-align: center; text-wrap: balance; }
 
-  /* People and outfits stand side by side. Where they would get too narrow, the row scrolls sideways, to the card's edges. */
-  .row { --bleed: clamp(20px, 4vw, 56px); display: flex; gap: 12px; margin-inline: calc(-1 * var(--bleed)); padding: 4px var(--bleed); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--bleed); scrollbar-width: none; }
-  .row::-webkit-scrollbar { display: none; }
-  .row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 22px; }
-  .row figure { flex: 1 0 clamp(184px, 18vw, 220px); min-width: 0; scroll-snap-align: start; }
-  .row :global(img) { width: 100%; height: auto; }
-  .row:not(.flat) :global(img) { aspect-ratio: 10 / 17; object-fit: cover; border-radius: 18px; background: #ececea; }
+  /* People side by side, all as tall as each other: the longest caption sets the room of every one. A picture goes by its
+     height, so its sides may be cut but never a head or a foot, and the row is no taller than lets people stand apart.
+     Phones show two and a half people and scroll sideways: the half says there are more. */
+  .people { --tall: clamp(300px, (100vw - 2 * var(--edge)) / (var(--n) * .42), 860px); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: var(--tall) auto; padding: 0 clamp(0px, 2vw, 40px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .people::-webkit-scrollbar { display: none; }
+  .people:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .people figure { grid-row: span 2; grid-template-rows: subgrid; scroll-snap-align: center; }
+  .people :global(picture) { overflow: hidden; }
+  .people :global(img) { inset: 0 auto 0 50%; width: auto; max-width: none; transform: translateX(-50%); }
+  .people figcaption { padding: 0 10px 24px; }
 
-  /* An outfit laid flat: the top over the skirt, what goes with them beside. */
-  .lay { display: grid; grid-template: 42fr 58fr / 54fr 46fr; gap: 4% 5%; aspect-ratio: 10 / 13; padding: 8%; border-radius: 18px; background: var(--cutout-bg); }
-  .lay :global(picture) { position: relative; min-width: 0; min-height: 0; }
-  .lay :global(img) { position: absolute; inset: 0; height: 100%; object-fit: contain; }
-  .lay :global(picture:nth-child(1)) { grid-area: 1 / 1; }
-  .lay :global(picture:nth-child(2)) { grid-area: 2 / 1; }
-  .lay :global(picture:nth-child(3)) { grid-area: 1 / 2 / 3 / 3; }
-  .lay :global(img.feet) { object-position: 50% 100%; }
+  /* The items beside the look they make, from the height of its head to its feet. */
+  .room { container-type: size; }
+  .set { display: grid; grid-template-columns: 25cqh 28cqh; justify-content: space-evenly; align-items: center; height: 100%; }
+  .room, .items:not(.many) { aspect-ratio: 5 / 6; max-height: calc(100 * var(--svh) - var(--header-clear) - 32px); min-height: 400px; width: 100%; }
+  .stack { display: grid; gap: 3cqh; height: 80cqh; }
+  .stack :global(img) { object-fit: contain; }
+  .stack :global(picture:first-child img) { object-position: top; }
+  .stack :global(picture:last-child img) { object-position: bottom; }
+  /* Wider than its column, so the shadow at the feet fades out before the picture ends. */
+  .set > :global(picture) { height: 100cqh; margin-inline: -5cqh; }
+  .set > :global(picture img) { object-fit: cover; }
 
-  .tile { position: relative; display: block; min-height: 0; border-radius: 16px; overflow: hidden; background: var(--cutout-bg); }
-  .tile :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .size { position: absolute; left: 10px; bottom: 10px; min-width: 32px; padding: 6px 9px; border-radius: 10px; background: #fff; color: #0a0a0a; font-size: .875rem; line-height: 1.2; text-align: center; }
-
-  /* The app's try-on room: the items in a column, the look they make beside them at the same height. */
-  .room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4.4fr); gap: 10px; width: 100%; max-width: 500px; margin-inline: auto; }
-  .tiles { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 10px; }
-  .look { border-radius: 22px; overflow: hidden; }
-  .look :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-
-  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .grid .tile { aspect-ratio: 3 / 4; }
-  @media (max-width: 899.98px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .grid.many { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(16px, 2.4vw, 36px); padding: clamp(24px, 3.4vw, 56px); }
+  .items figure { gap: 10px; }
+  .items :global(img) { object-fit: contain; }
+  .items :global(img.small) { width: 62%; }
+  .many { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 15vw; }
+  @media (max-width: 899.98px) { .many { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 20vw; } }
+  /* The first screen has a height to fill: Opening.astro gives the row what the words leave. */
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    .people { grid-template-rows: minmax(0, 1fr) auto; height: 100%; max-height: calc(var(--tall) + 52px); }
+    .many { grid-auto-rows: minmax(0, 1fr); height: 100%; }
   }
   @media (max-width: 599.98px) {
-    .row figure { flex-basis: min(62vw, 260px); }
-    .grid.many .tile { border-radius: 12px; }
+    .stage { border-radius: 24px; }
+    .people { --tall: calc(.95 * (100vw - 2 * var(--edge))); grid-auto-columns: 40%; padding: 0; }
+    .items:not(.many) { aspect-ratio: 4 / 5; }
+    .many { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 27vw; }
   }
 </style>

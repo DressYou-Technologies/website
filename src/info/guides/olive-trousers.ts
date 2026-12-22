@@ -4,9 +4,9 @@ export const oliveTrousers: InfoPage = {
   path: '/guides/what-to-wear-with-olive-trousers',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'wall-m-denim',
-  share: ['feed-m-bridge', 'wall-m-denim', 'wall-m-locs', 'wall-w-street'],
-  figure: { looks: ['feed-m-bridge', 'wall-m-denim', 'wall-m-locs', 'wall-w-street'] },
+  picture: 'look-m-olivedenim',
+  share: ['look-w-olivenavy', 'look-m-olivedenim', 'look-w-oliveblack', 'look-m-olivegrey'],
+  figure: { looks: ['look-w-olivenavy', 'look-m-olivedenim', 'look-w-oliveblack', 'look-m-olivegrey'] },
   copy: {
     en: {
       title: 'What to wear with olive green trousers · DressYou',

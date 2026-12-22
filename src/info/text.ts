@@ -2,9 +2,9 @@ import { localize, type Lang } from '../i18n/lang.ts';
 
 const NBSP = '\u00a0';
 
-// A number stays with its unit, and French keeps its double punctuation and quotes with their word.
+// A number stays with its unit or with what it counts, and French keeps its double punctuation and quotes with their word.
 export const typeset = (text: string, lang: Lang): string => {
-  const numbers = text.replace(/(\d) (°C|°F|km\/h|€|%)/g, `$1${NBSP}$2`).replace(/\([^)]*°F\)/g, (range) => range.replaceAll(' ', NBSP));
+  const numbers = text.replace(/(\d) (°C|°F|km\/h|€|%|items|outfits|vêtements|tenues)/g, `$1${NBSP}$2`).replace(/\([^)]*°F\)/g, (range) => range.replaceAll(' ', NBSP));
   return lang === 'fr' ? numbers.replace(/ ([:?!»])/g, `${NBSP}$1`).replace(/« /g, `«${NBSP}`) : numbers;
 };
 

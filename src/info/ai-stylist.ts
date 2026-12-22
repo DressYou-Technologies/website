@@ -6,9 +6,9 @@ export const aiStylist: InfoPage = {
   path: '/ai-stylist',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'render-m-coat',
-  share: ['render-m-coat', 'wall-w-hijab', 'render-m-oxford', 'wall-w-silver'],
-  figure: { items: ['g-brown-coat', 'g-black-knit-polo', 'g-ecru-trousers', 'g-white-sneakers'], look: 'render-m-coat' },
+  picture: 'look-w-cable',
+  share: ['look-w-cable', 'look-m-herringbone', 'look-w-cordblazer', 'look-m-camel'],
+  figure: { items: ['g-cable-cardigan', 'g-floral-skirt', 'g-knee-boots', 'g-black-bag'], look: 'look-w-cable' },
   copy: {
     en: {
       title: 'AI stylist that starts from your own wardrobe · DressYou',
@@ -17,7 +17,7 @@ export const aiStylist: InfoPage = {
       answer: 'An AI stylist answers questions about what to wear. DressYou’s starts from the clothes you own: ask it for today’s outfit, what goes with an item, or what to change in a look you just tried on. It checks your wardrobe and the weather, then answers with items you have.',
       sections: [
         { h: 'What you can ask', body: [
-          { list: ['What should I wear today?', 'What goes with my ecru trousers?', 'I have dinner out on Friday. What do I put on?', 'Does this look need a jacket?'] },
+          { list: ['What should I wear today?', 'What goes with my floral skirt?', 'I have dinner out on Friday. What do I put on?', 'Does this look need a jacket?'] },
           'You write the way you would to a friend. The answer comes with the outfit, which you can see on your digital twin.',
         ] },
         { h: 'What it looks at', body: [
@@ -51,7 +51,7 @@ export const aiStylist: InfoPage = {
       answer: 'Un styliste IA répond à tes questions sur quoi porter. Celui de DressYou part des vêtements que tu as : demande-lui la tenue du jour, ce qui va avec un vêtement, ou quoi changer dans un look que tu viens d’essayer. Il regarde ton dressing et la météo, puis répond avec tes affaires.',
       sections: [
         { h: 'Ce que tu peux demander', body: [
-          { list: ['Je porte quoi aujourd’hui ?', 'Qu’est-ce qui va avec mon pantalon écru ?', 'J’ai un dîner vendredi. Je mets quoi ?', 'Il manque une veste à ce look ?'] },
+          { list: ['Je porte quoi aujourd’hui ?', 'Qu’est-ce qui va avec ma jupe à fleurs ?', 'J’ai un dîner vendredi. Je mets quoi ?', 'Il manque une veste à ce look ?'] },
           'Tu écris comme à un ami. La réponse vient avec la tenue, que tu peux voir sur ton jumeau numérique.',
         ] },
         { h: 'Ce qu’il regarde', body: [

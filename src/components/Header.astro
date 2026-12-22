@@ -9,21 +9,24 @@ import { localize, type Lang } from '../i18n/lang';
 import wordWhite from '../assets/brand/wordmark-white.png';
 import wordBlack from '../assets/brand/wordmark-black.png';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+// `light`: the page opens on white, so what floats over it starts in ink (chrome.ts keeps it right from there) and its two
+// ends stand on the page's own edges.
+interface Props { lang: Lang; light?: boolean }
+const { lang, light = false } = Astro.props;
+const ground = { 'on-light': light };
 const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shortLabel = LINKS.appUrl ? t.get.app : t.get.waitlistShort;
 ---
-<header class="top">
-  <a class="brand" href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" loading="eager" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" loading="eager" /></a>
+<header class:list={['top', { light }]}>
+  <a class:list={['brand', ground]} href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" loading="eager" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" loading="eager" /></a>
   <div class="bar">
-    <GetLink kind="extension" class="hdr-ext"><DownloadIcon size={16} />{t.get.extension}</GetLink>
-    <span class="hdr-app">
+    <GetLink kind="extension" class={light ? 'hdr-ext on-light' : 'hdr-ext'}><DownloadIcon size={16} />{t.get.extension}</GetLink>
+    <span class:list={['hdr-app', ground]}>
       <GetLink kind="app"><span class="long">{appLabel}</span><span class="short">{shortLabel}</span></GetLink>
       {LINKS.appUrl && (
         <span class="qr-pop"><span><span class="qr-box" role="img" aria-label={t.get.qr} set:html={qrSvg(LINKS.appUrl)} /></span></span>
       )}
     </span>
-    <button type="button" class="hdr-burger" popovertarget="menu" aria-label={t.menu.label}><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+    <button type="button" class:list={['hdr-burger', ground]} popovertarget="menu" aria-label={t.menu.label}><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
   </div>
   <!-- A popover: the browser opens and closes it, Escape and a click outside included, with or without the page's script. -->
   <div id="menu" class="menu-pop" popover>
@@ -45,16 +48,17 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shor
       padding .42s cubic-bezier(.32,.94,.3,1), top .42s cubic-bezier(.32,.94,.3,1), border-radius .42s cubic-bezier(.32,.94,.3,1),
       transform .42s cubic-bezier(.32,.94,.3,1), opacity .3s;
   }
+  @media (min-width: 600px) { :global(html.js) .top.light:not(.folded) { padding-inline: calc(clamp(20px, 4vw, 56px) - clamp(16px, 3vw, 32px) + 8px); } }
   .top.folded, :global(html:not(.js)) .top { width: min(560px, calc(100% - 24px)); background-color: rgba(14,14,14,.78); backdrop-filter: blur(14px); box-shadow: 0 12px 32px rgba(0,0,0,.18); }
 
   /* While the page's own first button is in sight the header keeps to its logo and menu; its buttons come in after it. */
   :global(html.js) .top:not(.app-shown) .bar :global(.hdr-ext) { opacity: 0; visibility: hidden; }
   /* The wordmark alone, without the symbol (founder, 2026-11-16). The white one and the black one share a place: the black
-     one shows where the menu button turns ink (chrome.ts). */
+     one shows over a light ground (chrome.ts). Without the script the header keeps its dark plate, and the white one. */
   .brand { display: grid; align-items: center; min-height: 44px; text-decoration: none; }
   .brand :global(.logo) { grid-area: 1 / 1; width: auto; height: 22px; transition: opacity .45s ease; }
-  .brand :global(.logo.black), .brand.on-light :global(.logo.white) { opacity: 0; }
-  .brand.on-light :global(.logo.black) { opacity: 1; }
+  .brand :global(.logo.black), :global(html.js) .brand.on-light :global(.logo.white) { opacity: 0; }
+  :global(html.js) .brand.on-light :global(.logo.black) { opacity: 1; }
 
   .bar { display: flex; align-items: center; gap: 4px; }
   .bar :global(.hdr-ext) {
@@ -64,6 +68,8 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shor
     transition: height .42s cubic-bezier(.32,.94,.3,1), font-size .42s cubic-bezier(.32,.94,.3,1), border-radius .42s cubic-bezier(.32,.94,.3,1), background-color .35s;
   }
   .folded .bar :global(.hdr-ext) { background-color: rgba(255,255,255,0); }
+  :global(html.js) .bar :global(.hdr-ext.on-light) { background-color: rgba(10,10,10,.07); color: #0a0a0a; }
+  :global(html.js) .hdr-app.on-light > :global(button) { background: #0a0a0a; color: #fff; }
 
   .hdr-app { position: relative; display: inline-flex; max-width: 0; margin-left: -4px; opacity: 0; visibility: hidden; overflow: hidden; pointer-events: none; transition: max-width .6s cubic-bezier(.65,0,.35,1), margin-left .6s cubic-bezier(.65,0,.35,1), opacity .6s cubic-bezier(.65,0,.35,1), visibility .6s; }
   .hdr-app > :global(button) {
@@ -108,9 +114,10 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shor
        of any fixed box lying across the top of the screen, and grey when that box is clear (founder, 2026-11-16). With no
        box there the page runs under the status bar. */
     .top, .top.folded { top: 20px; left: 18px; right: 18px; width: auto; height: 0; align-items: flex-start; margin: 0; padding: 0; border-radius: 16px; background-color: transparent; backdrop-filter: none; box-shadow: none; pointer-events: none; }
+    .top.light { left: 6px; right: 6px; }
     .top > * { pointer-events: auto; }
     :global(html:not(.js)) .top { height: auto; background-color: rgba(14,14,14,.6); }
-    .hdr-burger.on-light { color: #0a0a0a; }
+    :global(html.js) .hdr-burger.on-light { color: #0a0a0a; }
     /* 44 px tall to tap, and inset like the menu button's bars. */
     .brand { height: 44px; padding: 0 14px; }
     /* Between the two, the app's button turns the other way: white on a dark ground, ink on a light one. It keeps its place
@@ -118,7 +125,6 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shor
     .hdr-app, .app-shown .hdr-app { max-width: none; margin: 0; transition: opacity .3s, visibility .3s; }
     .hdr-app > :global(button), .app-shown .hdr-app > :global(button) { position: relative; height: 40px; padding: 0 16px; font-size: .875rem; transform: none; transition: background-color .45s ease, color .45s ease; }
     .hdr-app > :global(button)::after { content: ''; position: absolute; inset: -2px 0; }
-    .hdr-app.on-light > :global(button) { background: #0a0a0a; color: #fff; }
     .long { display: none; }
     .short { display: inline; }
     .menu-pop { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; padding: calc(env(safe-area-inset-top) + 96px) 28px calc(env(safe-area-inset-bottom) + 28px); border-radius: 0; color: #fff; background: #0a0a0b; box-shadow: none; }

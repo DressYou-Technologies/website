@@ -4,9 +4,9 @@ export const interview: InfoPage = {
   path: '/guides/what-to-wear-to-a-job-interview',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'render-m-oxford',
-  share: ['wall-w-red', 'render-m-oxford', 'wall-m-suit', 'feed-w-gallery'],
-  figure: { looks: ['wall-w-red', 'render-m-oxford', 'wall-m-suit', 'feed-w-gallery'] },
+  picture: 'look-m-herringbone',
+  share: ['look-w-blazer', 'look-m-herringbone', 'look-w-cordblazer', 'look-m-lime'],
+  figure: { looks: ['look-w-blazer', 'look-m-herringbone', 'look-w-cordblazer', 'look-m-lime'] },
   copy: {
     en: {
       title: 'What to wear to a job interview · DressYou',

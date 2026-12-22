@@ -1,6 +1,6 @@
 import type { Lang } from '../i18n/lang.ts';
 
-// The words around the information pages' own texts. Navigation is lowercase like the rest of the site.
+// The words around the information pages' own texts. Links are lowercase like the rest of the site's, headings are not.
 export const LABELS: Record<Lang, {
   guides: string; updated: string; questions: string; moreGuides: string; moreFeatures: string; all: string; looks: string; closing: string;
   index: { title: string; description: string; h1: string; lede: string };
@@ -9,8 +9,8 @@ export const LABELS: Record<Lang, {
     guides: 'guides',
     updated: 'Updated',
     questions: 'Questions',
-    moreGuides: 'more guides.',
-    moreFeatures: 'more about the app.',
+    moreGuides: 'More guides',
+    moreFeatures: 'More about the app',
     all: 'all guides',
     looks: 'The looks',
     closing: 'try it on before it’s yours.',
@@ -25,8 +25,8 @@ export const LABELS: Record<Lang, {
     guides: 'guides',
     updated: 'Mis à jour le',
     questions: 'Questions',
-    moreGuides: 'd’autres guides.',
-    moreFeatures: 'plus sur l’app.',
+    moreGuides: 'D’autres guides',
+    moreFeatures: 'Plus sur l’app',
     all: 'tous les guides',
     looks: 'Les looks',
     closing: 'essaie-le avant qu’il soit à toi.',

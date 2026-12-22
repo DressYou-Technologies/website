@@ -4,9 +4,9 @@ export const wedding: InfoPage = {
   path: '/guides/what-to-wear-to-a-wedding',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'wall-w-wrap',
-  share: ['wall-w-wrap', 'wall-m-suit', 'render-w-slipdress', 'wall-w-curls'],
-  figure: { looks: ['wall-w-wrap', 'wall-m-suit', 'render-w-slipdress', 'wall-w-curls'] },
+  picture: 'look-w-magenta',
+  share: ['look-w-magenta', 'look-m-pinstripe', 'look-w-navyslip', 'look-w-crochet'],
+  figure: { looks: ['look-w-magenta', 'look-m-pinstripe', 'look-w-navyslip', 'look-w-crochet'] },
   copy: {
     en: {
       title: 'What to wear to a wedding as a guest · DressYou',

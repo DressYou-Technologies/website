@@ -1,0 +1,6 @@
+/* The information pages are white and stand on two lines, from the header to the footer: the page's edge, where the
+   header's logo and the footer's links start too, and its middle. */
+.info { --edge: calc(12px + clamp(20px, 4vw, 56px)); --gap: clamp(20px, 2.4vw, 40px); --line: 1px solid rgba(10,10,11,.12); padding-inline: var(--edge); }
+@media (max-width: 599.98px) { .info { --edge: 20px; } }
+@media (min-width: 900px) { .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } }
+.info h2 { margin: 0; font-size: clamp(1.5rem, 2.1vw, 2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }

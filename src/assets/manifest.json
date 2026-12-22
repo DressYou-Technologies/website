@@ -1456,5 +1456,1437 @@
   },
   "prompt": "Product packshot for an online shop: a long black satin slip skirt, bias cut, falling to mid-calf, with a narrow elastic waistband, shown flat-front as on an invisible mannequin, perfectly centred and upright, the whole skirt visible with generous empty margin all around. Soft studio light, gentle sheen on the satin. Transparent background, no hanger, no model, no mannequin visible, no text, no logo, no label.",
   "made": "generated as a packshot on a transparent background, trimmed, alpha WebP"
+ },
+ "look-m-camel": {
+  "id": "look-m-camel",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 4402,
+   "input_tokens_details": {
+    "image_tokens": 3936,
+    "text_tokens": 466
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 5774
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his late twenties, Nigerian with deep dark skin, short twists, tall and slim with a long-legged fashion-model build. They wear the long camel overcoat worn open over the green wool jumper, the navy and green plaid scarf hanging loose around the neck, the navy pleated trousers and the tan leather lace-up boots. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-camel-overcoat",
+   "g-green-jumper",
+   "g-plaid-scarf",
+   "g-navy-pleated",
+   "g-tan-boots"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-herringbone": {
+  "id": "look-m-herringbone",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3333,
+   "input_tokens_details": {
+    "image_tokens": 2880,
+    "text_tokens": 453
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4705
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his late twenties, Indian, short black hair, clean-shaven, tall and slim with a long-legged fashion-model build. They wear the navy suit, jacket open, over the white shirt buttoned to one below the collar with no tie, tucked in, and the dark brown suede lace-up shoes. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-herringbone-jacket",
+   "g-navy-pleated",
+   "g-white-poplin",
+   "g-lug-shoes"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-lime": {
+  "id": "look-m-lime",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3405,
+   "input_tokens_details": {
+    "image_tokens": 2944,
+    "text_tokens": 461
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4777
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his mid-twenties, Brazilian with brown skin, a short afro, tall and slim with a long-legged fashion-model build. They wear the green and yellow plaid blazer worn open over the black T-shirt, tucked into the black pleated trousers, and the black leather lace-up shoes. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-lime-blazer",
+   "g-black-tee",
+   "g-black-pleated",
+   "g-black-shoes"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-olivedenim": {
+  "id": "look-m-olivedenim",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3547,
+   "input_tokens_details": {
+    "image_tokens": 3104,
+    "text_tokens": 443
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4919
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his mid-twenties, Jamaican, long locs tied back, tall and slim with a long-legged fashion-model build. They wear the washed denim jacket worn open over the white T-shirt, the olive cargo trousers and the tan suede moccasins. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-denim-trucker",
+   "g-white-tee",
+   "g-olive-cargo",
+   "g-camp-mocs"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-olivegrey": {
+  "id": "look-m-olivegrey",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 2482,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 434
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3854
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his late twenties, Dutch, tousled dark blond hair, tall and slim with a long-legged fashion-model build. They wear the grey crewneck jumper, the olive fatigue trousers and the white leather trainers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-grey-crewneck",
+   "g-olive-fatigue",
+   "g-white-sneakers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-palm": {
+  "id": "look-m-palm",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 2796,
+   "input_tokens_details": {
+    "image_tokens": 2368,
+    "text_tokens": 428
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4168
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his mid-twenties, Hawaiian, dark curly hair, tall and slim with a long-legged fashion-model build. They wear the short-sleeved palm-print shirt worn loose, the blue denim shorts and the brown leather sandals. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-palm-shirt",
+   "g-denim-shorts",
+   "g-brown-sandals"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-pinstripe": {
+  "id": "look-m-pinstripe",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3379,
+   "input_tokens_details": {
+    "image_tokens": 2912,
+    "text_tokens": 467
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4751
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his early thirties, Lebanese, dark wavy hair and a short neat beard, tall and slim with a long-legged fashion-model build. They wear the dark brown pinstripe double-breasted suit, jacket buttoned, over the white shirt open at the collar with no tie, and the black penny loafers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-pinstripe-jacket",
+   "g-pinstripe-trousers",
+   "g-white-poplin",
+   "g-penny-loafers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-plaid": {
+  "id": "look-m-plaid",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3847,
+   "input_tokens_details": {
+    "image_tokens": 3392,
+    "text_tokens": 455
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 5219
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his mid-twenties, Korean, black hair parted in the middle and falling to his ears, tall and slim with a long-legged fashion-model build. They wear the plaid wool overshirt worn open over the light blue T-shirt, the tan double-knee work trousers and the brown suede lace-up boots. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-plaid-overshirt",
+   "g-pocket-tee",
+   "g-double-knee",
+   "g-suede-boots"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-m-rugby": {
+  "id": "look-m-rugby",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 2526,
+   "input_tokens_details": {
+    "image_tokens": 2080,
+    "text_tokens": 446
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3898
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a man in his early twenties, Irish, short copper-red hair and freckles, tall and slim with a long-legged fashion-model build. They wear the green and blue striped long-sleeved rugby shirt worn loose, the dark brown corduroy trousers and the navy canvas trainers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-rugby",
+   "g-brown-cords",
+   "g-canvas-trainers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-blazer": {
+  "id": "look-w-blazer",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3326,
+   "input_tokens_details": {
+    "image_tokens": 2880,
+    "text_tokens": 446
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4698
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Ethiopian, long thin braids tied back, tall and slim with a long-legged fashion-model build. They wear the dark brown wool blazer worn open over the blue striped shirt, tucked into the black pleated trousers, and the black penny loafers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-wool-blazer",
+   "g-tuxedo-stripe",
+   "g-black-pleated",
+   "g-penny-loafers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-cable": {
+  "id": "look-w-cable",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3748,
+   "input_tokens_details": {
+    "image_tokens": 3296,
+    "text_tokens": 452
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 5120
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Colombian, long dark wavy hair, tall and slim with a long-legged fashion-model build. They wear the green cable cardigan buttoned up as a top, the floral skirt, the black knee-high boots and the small black bag on one shoulder. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight settled on one leg and the other knee softly bent, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-cable-cardigan",
+   "g-floral-skirt",
+   "g-knee-boots",
+   "g-black-bag"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-cordblazer": {
+  "id": "look-w-cordblazer",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3237,
+   "input_tokens_details": {
+    "image_tokens": 2784,
+    "text_tokens": 453
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4609
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her mid-twenties, Turkish, wearing a plain sand-coloured hijab, tall and slim with a long-legged fashion-model build. They wear the brown corduroy blazer worn open over the navy knit polo, the dark jeans and the black and cream loafers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight settled on one leg and the other knee softly bent, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-cord-blazer",
+   "g-navy-polo",
+   "g-dark-straight-jeans",
+   "g-two-tone-loafers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-cordtrench": {
+  "id": "look-w-cordtrench",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3520,
+   "input_tokens_details": {
+    "image_tokens": 3072,
+    "text_tokens": 448
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4892
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Japanese, a black chin-length bob with a fringe, tall and slim with a long-legged fashion-model build. They wear the ochre corduroy trench coat worn open over the striped long-sleeved top, the dark jeans and the black ankle boots. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-cord-trench",
+   "g-breton",
+   "g-dark-straight-jeans",
+   "g-chelsea-blundstone"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-crochet": {
+  "id": "look-w-crochet",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 1803,
+   "input_tokens_details": {
+    "image_tokens": 1376,
+    "text_tokens": 427
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3175
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her early thirties, Greek, long dark brown hair, tall and slim with a long-legged fashion-model build. They wear the long burgundy crochet-knit dress with long sleeves and the black knee-high boots, whose feet show under the hem. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight settled on one leg and the other knee softly bent, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-crochet-dress",
+   "g-knee-boots"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-magenta": {
+  "id": "look-w-magenta",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 1612,
+   "input_tokens_details": {
+    "image_tokens": 1184,
+    "text_tokens": 428
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 2984
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Ghanaian with deep dark skin, her hair in a sleek high bun, small gold earrings, tall and slim with a long-legged fashion-model build. They wear the magenta satin midi dress and the pale pink slingback heels. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight settled on one leg and the other knee softly bent, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-magenta-dress",
+   "g-pink-heels"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-navyslip": {
+  "id": "look-w-navyslip",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 1794,
+   "input_tokens_details": {
+    "image_tokens": 1376,
+    "text_tokens": 418
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3166
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her mid-twenties, Danish, platinum blonde hair in a low bun, tall and slim with a long-legged fashion-model build. They wear the long navy slip dress with thin beaded straps and the cream heeled sandals. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-navy-slip",
+   "g-cream-heels"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-oliveblack": {
+  "id": "look-w-oliveblack",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 3611,
+   "input_tokens_details": {
+    "image_tokens": 3168,
+    "text_tokens": 443
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 4983
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her early twenties, Vietnamese, long straight black hair, tall and slim with a long-legged fashion-model build. They wear the short black nylon jacket worn half open over the black T-shirt, the light olive loose trousers and the black leather lace-up shoes. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-black-jacket",
+   "g-black-tee",
+   "g-olive-swell",
+   "g-black-shoes"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-olivenavy": {
+  "id": "look-w-olivenavy",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 2491,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 443
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3863
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her mid-twenties, Scottish, long wavy auburn hair, tall and slim with a long-legged fashion-model build. They wear the faded navy jumper with its front tucked in, the dark olive wide trousers and the brown leather boat shoes. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-navy-sweater",
+   "g-olive-wide",
+   "g-boat-shoes"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-skirtcold": {
+  "id": "look-w-skirtcold",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 4402,
+   "input_tokens_details": {
+    "image_tokens": 3968,
+    "text_tokens": 434
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 5774
+  },
+  "prompt": "Keep the person from the first image exactly: same face, hair, skin tone, body and proportions. Dress them in the green wool jumper worn over the long black satin skirt, and the black knee-high boots, whose feet show under the hem. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Remove the clothes they wear in the first image completely. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "look-w-skirtwork",
+   "g-green-jumper",
+   "g-satin-skirt",
+   "g-knee-boots"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-skirtcool": {
+  "id": "look-w-skirtcool",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 4992,
+   "input_tokens_details": {
+    "image_tokens": 4544,
+    "text_tokens": 448
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6364
+  },
+  "prompt": "Keep the person from the first image exactly: same face, hair, skin tone, body and proportions. Dress them in the long ochre corduroy trench coat worn open over the striped top, tucked into the long black satin skirt, and the white leather trainers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Remove the clothes they wear in the first image completely. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "look-w-skirtwork",
+   "g-cord-trench",
+   "g-breton",
+   "g-satin-skirt",
+   "g-white-sneakers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-skirtevening": {
+  "id": "look-w-skirtevening",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 5540,
+   "input_tokens_details": {
+    "image_tokens": 5088,
+    "text_tokens": 452
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6912
+  },
+  "prompt": "Keep the person from the first image exactly: same face, hair, skin tone, body and proportions. Dress them in the short black leather jacket worn open over the white T-shirt, tucked into the long black satin skirt, and the cream heeled sandals. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Remove the clothes they wear in the first image completely. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight settled on one leg and the other knee softly bent, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "look-w-skirtwork",
+   "g-leather-bomber",
+   "g-white-tee",
+   "g-satin-skirt",
+   "g-cream-heels"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-skirtweekend": {
+  "id": "look-w-skirtweekend",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 4083,
+   "input_tokens_details": {
+    "image_tokens": 3648,
+    "text_tokens": 435
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 5455
+  },
+  "prompt": "Keep the person from the first image exactly: same face, hair, skin tone, body and proportions. Dress them in the striped rugby shirt with its front tucked into the long black satin skirt, and the navy canvas trainers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Remove the clothes they wear in the first image completely. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight settled on one leg and the other knee softly bent, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "look-w-skirtwork",
+   "g-blue-rugby",
+   "g-satin-skirt",
+   "g-canvas-trainers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-skirtwork": {
+  "id": "look-w-skirtwork",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 2572,
+   "input_tokens_details": {
+    "image_tokens": 2144,
+    "text_tokens": 428
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3944
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her late twenties, Portuguese, dark brown hair in a low bun, tall and slim with a long-legged fashion-model build. They wear the blue striped shirt tucked into the long black satin skirt, and the black penny loafers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-tuxedo-stripe",
+   "g-satin-skirt",
+   "g-penny-loafers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-suede": {
+  "id": "look-w-suede",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 5158,
+   "input_tokens_details": {
+    "image_tokens": 4704,
+    "text_tokens": 454
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6530
+  },
+  "prompt": "Keep the person from the first image exactly: same face, hair, skin tone, body and proportions. Dress them in the rust suede jacket worn open over the navy and white striped top, the washed blue jeans and the black penny loafers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Remove the clothes they wear in the first image completely. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "twin-w-basics",
+   "g-suede-jacket",
+   "g-mariner-top",
+   "g-washed-jeans",
+   "g-penny-loafers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "look-w-yellow": {
+  "id": "look-w-yellow",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 2490,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 442
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3862
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her mid-twenties, Indian, long straight black hair, tall and slim with a long-legged fashion-model build. They wear the pale yellow shirt with its front tucked in, the light blue wide trousers and the black and cream loafers. Each garment is exactly the one in the images: its colour, fabric, pattern, cut, length and details. Take nothing else from the images. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on, one hand resting loosely in a pocket and the other arm relaxed at the side, weight settled on one leg, looking softly just past the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "refs": [
+   "g-yellow-shirt",
+   "g-blue-wide",
+   "g-two-tone-loafers"
+  ],
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "twin-w-basics": {
+  "id": "twin-w-basics",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 378,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 378
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 1750
+  },
+  "prompt": "Photo of an original, fictional adult (not resembling any real person or celebrity): a woman in her mid-twenties, Black with warm brown skin, very short natural hair, small plain gold hoops, tall and slim with a long-legged fashion-model build. She wears plain fitted basics: a black short-sleeved T-shirt, slim black trousers and flat black shoes. Posed like a calm e-commerce catalogue model, relaxed and natural, never dramatic: shoulders relaxed and level, head level, a calm neutral expression with lips gently closed, arms hanging loosely with a small gap from the body, soft loose hands with fingers gently curved, hands kept clear of the garment's details, feet about hip-width apart, the camera straight on at waist height. Standing front-on with the weight evenly on both feet, arms relaxed at the sides, looking into the camera. Full-length studio fashion photo. A seamless, evenly lit, very light warm grey backdrop (#f0efed), one flat tone from edge to edge: no gradient, no vignette, no horizon line and no visible corner between wall and floor, only a small soft shadow right under the shoes. Soft diffused light. Taken from several metres away with a long lens at hip height, so the proportions are a fashion model's: long legs, and a head about an eighth of the body's height. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. The whole person is in the frame, centred, from the top of the hair to the soles of the shoes, and takes about three quarters of the frame's height, with the same generous empty space above the head as below the feet. No text, no logos, no brand labels, no watermark.",
+  "size": "1024x1536",
+  "quality": "high",
+  "made": "the backdrop evened to #f0f0ee and the person put at 80% of the height, as much room above as below (tools/imagery/frame.py)"
+ },
+ "g-suede-jacket": {
+  "id": "g-suede-jacket",
+  "source": {
+   "brand": "Noah",
+   "colour": "Rust",
+   "productUrl": "https://www.noahny.com/products/suede-jacket",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/OW112SS26_Suede-Jacket-1617.jpg?v=1772545727",
+   "product": "Suede Jacket",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-mariner-top": {
+  "id": "g-mariner-top",
+  "source": {
+   "brand": "Noah",
+   "colour": "Navy and white",
+   "productUrl": "https://www.noahny.com/products/oversized-striped-rugby-top-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/NOAH_KN240SS26_OVERSIZED_STRIPED_RUGBY-319.jpg?v=1770411493",
+   "product": "Striped Mariner Top",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-washed-jeans": {
+  "id": "g-washed-jeans",
+  "source": {
+   "brand": "Noah",
+   "colour": "Washed blue",
+   "productUrl": "https://www.noahny.com/products/washed-bootcut-jean",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/P164FW26WIN_Bootcut-Jeans-_Washed-Indigo__4853.jpg?v=1792597218",
+   "product": "Washed Bootcut Jean",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-penny-loafers": {
+  "id": "g-penny-loafers",
+  "source": {
+   "brand": "Noah",
+   "colour": "Black",
+   "productUrl": "https://www.noahny.com/products/pebble-leather-loafers",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/FW075SS26_Penny-Loafer_4798.jpg?v=1792603481",
+   "product": "The Langston Penny Loafer",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-plaid-overshirt": {
+  "id": "g-plaid-overshirt",
+  "source": {
+   "brand": "Noah",
+   "colour": "Multicolour plaid",
+   "productUrl": "https://www.noahny.com/products/wool-cpo-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/S114FW24_WOOL_CPO_0095.jpg?v=1723582170",
+   "product": "Wool CPO",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-pocket-tee": {
+  "id": "g-pocket-tee",
+  "source": {
+   "brand": "Noah",
+   "colour": "Light blue",
+   "productUrl": "https://www.noahny.com/products/core-logo-pocket-tee-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/SS22-FLATS0524_03b3d418-cbd0-46c3-ad88-5aa48cfc40f4.jpg?v=1784233534",
+   "product": "Core Logo Pocket Tee",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-double-knee": {
+  "id": "g-double-knee",
+  "source": {
+   "brand": "Stan Ray",
+   "colour": "Brown",
+   "productUrl": "https://www.stanray.com/products/straight-double-knee-pant-brown-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/2425/1015/files/STRAIGHTDOUBLEKNEEPANT_BROWN-1_1_f19c9dac-25c9-4ecd-921c-9678325ff3bc.jpg?v=1781095659",
+   "product": "Straight Double Knee Pant (Brown)",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-suede-boots": {
+  "id": "g-suede-boots",
+  "source": {
+   "brand": "Noah",
+   "colour": "Brown",
+   "productUrl": "https://www.noahny.com/products/suede-ankle-boot",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/FW080FW26_Suede_Ankle_Boot_4808.jpg?v=1796935181",
+   "product": "Suede Ankle Boot",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-cable-cardigan": {
+  "id": "g-cable-cardigan",
+  "source": {
+   "brand": "Noah",
+   "colour": "Kelly green",
+   "productUrl": "https://www.noahny.com/products/shetland-cable-cardigan-kelly",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/SW117FW26_Shetland-Cable-Cardigan_4612.jpg?v=1786618879",
+   "product": "Shetland Cable Cardigan",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-floral-skirt": {
+  "id": "g-floral-skirt",
+  "source": {
+   "brand": "Lisa Says Gah",
+   "colour": "Arden floral",
+   "productUrl": "https://lisasaysgah.com/products/dover-skirt",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/3044/4744/files/lisa_says_gah_dover_skirt_arden_floral_1.jpg?v=1795651057",
+   "product": "Dover Skirt - Arden Floral",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-knee-boots": {
+  "id": "g-knee-boots",
+  "source": {
+   "brand": "Frye",
+   "colour": "Black",
+   "productUrl": "https://lisasaysgah.com/products/campus-knee-high-boot-3",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/3044/4744/files/frye_campus_boot_black-01.jpg?v=1738617240",
+   "product": "Campus Knee High Boot - Black",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-black-bag": {
+  "id": "g-black-bag",
+  "source": {
+   "brand": "House of Sunny",
+   "colour": "Black",
+   "productUrl": "https://houseofsunny.co.uk/products/accessories-shirley-bag-black-vegan-leather",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0737/8616/3481/files/Black_Shirley_Bag.png?v=1792422350",
+   "product": "THE SHIRLEY BAG",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-blue-rugby": {
+  "id": "g-blue-rugby",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "Light blue and evergreen",
+   "productUrl": "https://www.alexmill.com/products/j-press-x-alex-mill-rugby-stripe-rugby-in-light-blue-evergreen",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/JKK8002FJ-LT-BLUE-EVERGREEN-17625_2de65556-ebc0-4815-8df6-b06deb6be6f4.jpg?v=1794006263",
+   "product": "J.Press x Alex Mill Rugby Stripe Rugby",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-green-coverall": {
+  "id": "g-green-coverall",
+  "source": {
+   "brand": "Stan Ray",
+   "colour": "Racing green",
+   "productUrl": "https://www.stanray.com/products/stan-ray-coverall-jacket-racing-green-bedford-cord-24-2",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/2425/1015/files/COVERALLJACKET_RACINGGREENBEDFORDCORD-1_1.jpg?v=1733744514",
+   "product": "Coverall Jacket (Racing Green Bedford Cord)",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-navy-polo": {
+  "id": "g-navy-polo",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Navy",
+   "productUrl": "https://corridornyc.com/products/superfine-merino-polo-navy",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/CORRIDOR_PF279366_b4311e28-c3fd-4226-8321-b119a843f1f2.jpg?v=1796412048",
+   "product": "Superfine Merino Polo - Navy",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-denim-trucker": {
+  "id": "g-denim-trucker",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Indigo",
+   "productUrl": "https://corridornyc.com/products/washed-denim-trucker",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/Capture_631.jpg?v=1777577002",
+   "product": "Washed Denim Trucker - Indigo",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-tan-cords": {
+  "id": "g-tan-cords",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Tan",
+   "productUrl": "https://corridornyc.com/products/cord-trouser-tan",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/CORRIDOR_PF279466.jpg?v=1796413671",
+   "product": "Cord Trouser - Tan",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-yellow-skirt": {
+  "id": "g-yellow-skirt",
+  "source": {
+   "brand": "With J\u00e9an",
+   "colour": "Golden yellow",
+   "productUrl": "https://withjean.com/products/pali-skirt-golden-yellow",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0512/3103/1472/files/pali-skirt-golden-yellow-with-jean-12-flat-back.jpg?v=1791238102",
+   "product": "Pali Skirt | Golden Yellow",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-breton": {
+  "id": "g-breton",
+  "source": {
+   "brand": "Percival",
+   "colour": "Navy stripe",
+   "productUrl": "https://percivalclo.com/products/arlo-raw-hem-long-sleeve-breton-t-shirt-organic-cotton-navy-stripe",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/ArloRawHemLongSleeveBretonTShirt_OrganicCotton_NavyStripe.jpg?v=1785768444",
+   "product": "Arlo Long Sleeve Breton T Shirt | Organic Cotton | Navy Stripe",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-tuxedo-stripe": {
+  "id": "g-tuxedo-stripe",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "Blue stripe",
+   "productUrl": "https://www.alexmill.com/products/tuxedo-shirt-in-thomas-mason-stripe",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/WS185-3967-BLUE-WHITE-17621.jpg?v=1790972752",
+   "product": "Thomas Mason x Alex Mill Tuxedo Striped Shirt",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-black-pleated": {
+  "id": "g-black-pleated",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "Black",
+   "productUrl": "https://www.alexmill.com/products/soho-pleated-pant-in-wool-in-black",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/WP165-4038-BLACK-17606.jpg?v=1792436129",
+   "product": "Soho Pleated Pant in Wool",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-green-jumper": {
+  "id": "g-green-jumper",
+  "source": {
+   "brand": "Percival",
+   "colour": "Forest",
+   "productUrl": "https://percivalclo.com/products/lambswool-jumper-made-in-england-forest",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/LambswoolKnitJumper_MadeInEngland_Forest.jpg?v=1792678449",
+   "product": "Lambswool Knit Jumper | Made In England | Forest",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-navy-mac": {
+  "id": "g-navy-mac",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Navy",
+   "productUrl": "https://corridornyc.com/products/mac-coat-navy",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/CORRIDOR_MAC_RUSH_FW2615342.jpg?v=1790630483",
+   "product": "Mac Coat - Navy",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-canvas-trainers": {
+  "id": "g-canvas-trainers",
+  "source": {
+   "brand": "Noah",
+   "colour": "Navy",
+   "productUrl": "https://www.noahny.com/products/catchball-d-02-sneaker-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/FW088SS26-Catchball-D-02-Sneakers-1791_78.jpg?v=1777469775",
+   "product": "Catch Ball D-02 Sneaker",
+   "retrieved": "2026-12-22"
+  },
+  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
+ },
+ "g-black-jacket": {
+  "id": "g-black-jacket",
+  "source": {
+   "brand": "Noah",
+   "colour": "Black",
+   "productUrl": "https://www.noahny.com/products/nylon-mechanics-jacket-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/OW139FW26_Black-Mechanics-Jacket_4685.jpg?v=1789054080",
+   "product": "Nylon Mechanics Jacket",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-black-shoes": {
+  "id": "g-black-shoes",
+  "source": {
+   "brand": "Kleman",
+   "colour": "Black",
+   "productUrl": "https://waxlondon.com/products/kleman-black-grained-leather-padror-shoes",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0575/9575/6709/files/kleman-black-grained-leather-padror-shoes.jpg?v=1793046809",
+   "product": "Kleman - Black Grained Leather Padror Shoes",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-blue-wide": {
+  "id": "g-blue-wide",
+  "source": {
+   "brand": "Sister Jane",
+   "colour": "Light blue",
+   "productUrl": "https://www.sisterjane.com/products/helen-trousers",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0225/3151/files/GHOSPELL_HelenTrousers__72_LowRes.jpg?v=1717172053",
+   "product": "Ghospell Helen Trousers",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-boat-shoes": {
+  "id": "g-boat-shoes",
+  "source": {
+   "brand": "Sebago",
+   "colour": "Brown",
+   "productUrl": "https://percivalclo.com/products/sebago-ranger-waxy-brown-gum",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/PERCIVAL_MENSWEAR_38d193a4-a412-4aa3-bb87-5a0104062452.jpg?v=1747307323",
+   "product": "Sebago | Boat Shoe | Brown Gum",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-brown-cords": {
+  "id": "g-brown-cords",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Brown",
+   "productUrl": "https://corridornyc.com/products/cord-jeans-brown",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/JE0016_Cord_Jeans_Brown_Front.jpg?v=1797621618",
+   "product": "Cord Jeans - Brown",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-brown-sandals": {
+  "id": "g-brown-sandals",
+  "source": {
+   "brand": "Kleman",
+   "colour": "Marron",
+   "productUrl": "https://percivalclo.com/products/kleman-ballast-vgt-sandal-marron",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/PERCIVAL_MENSWEAR18_358afd43-1ef9-4555-97be-05b8625551fc.jpg?v=1774278449",
+   "product": "Kleman | Ballast VGT Sandal | Marron",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-camel-overcoat": {
+  "id": "g-camel-overcoat",
+  "source": {
+   "brand": "Percival",
+   "colour": "Camel",
+   "productUrl": "https://percivalclo.com/products/mccallister-double-breasted-coat-home-alone-percival-camel",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/HomeAlone_Overcoat_Percival_43.jpg?v=1796058853",
+   "product": "McCallister Double Breasted Overcoat | Home Alone | Camel",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-camp-mocs": {
+  "id": "g-camp-mocs",
+  "source": {
+   "brand": "G.H. Bass x Corridor",
+   "colour": "Tan",
+   "productUrl": "https://corridornyc.com/products/corridor-g-h-bass-kiltie-ranger-moc",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/GHBBA00425_19_BAZ5M597_TAN_v1_45f5b64c-1f7a-4bb9-aba0-5177263825f4.jpg?v=1762471602",
+   "product": "G.H. BASS x CORRIDOR RANGER CAMP MOC",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-chelsea-blundstone": {
+  "id": "g-chelsea-blundstone",
+  "source": {
+   "brand": "Blundstone",
+   "colour": "Rustic black",
+   "productUrl": "https://waxlondon.com/products/blundstone-587-rustic-black-boots",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0575/9575/6709/files/BlundstoneBlack-1.jpg?v=1794224549",
+   "product": "Blundstone - #587 Rustic Black Boots",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-cord-blazer": {
+  "id": "g-cord-blazer",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "Saddle",
+   "productUrl": "https://www.alexmill.com/products/mill-blazer-in-corduroy-in-saddle",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/MJ009-3145-SADDLE-25507.jpg?v=1691092235",
+   "product": "Mill Blazer In Corduroy",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-cord-trench": {
+  "id": "g-cord-trench",
+  "source": {
+   "brand": "Noah",
+   "colour": "Ochre",
+   "productUrl": "https://www.noahny.com/products/corduroy-trench-coat",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/OW049FW23_CORDUROY_TRENCH_COAT_0405.jpg?v=1731096866",
+   "product": "Corduroy Trench Coat",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-cream-heels": {
+  "id": "g-cream-heels",
+  "source": {
+   "brand": "FARM Rio",
+   "colour": "Ivory",
+   "productUrl": "https://farmrio.com/products/ivory-canvas-kitten-heel-sandal",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0077/6673/6963/files/farm-rio-ivory-canvas-kitten-heel-sandal_377411.webp?v=1796164043",
+   "product": "Canvas Kitten Heel Sandal",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-crochet-dress": {
+  "id": "g-crochet-dress",
+  "source": {
+   "brand": "Sister Jane",
+   "colour": "Burgundy",
+   "productUrl": "https://www.sisterjane.com/products/vicky-crochet-maxi-dress",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0225/3151/files/GhospellDRG1008BRG_VickyCrochetMaxiDress__95.0_1000px.jpg?v=1748613608",
+   "product": "Ghospell Vicky Crochet Maxi Dress",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-denim-shorts": {
+  "id": "g-denim-shorts",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Indigo",
+   "productUrl": "https://corridornyc.com/products/denim-painter-short",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/DenimPainterShort-Indigo_05c4f6a2-a55c-4ed2-8f22-28cb65cc5b69.jpg?v=1773782742",
+   "product": "Denim Painter Short - Indigo",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-herringbone-jacket": {
+  "id": "g-herringbone-jacket",
+  "source": {
+   "brand": "Percival",
+   "colour": "Navy",
+   "productUrl": "https://percivalclo.com/products/tailored-blazer-herringbone-wool-navy",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/TailoredBlazer_HerringboneWool_Navy.jpg?v=1785759606",
+   "product": "Tailored Blazer | Herringbone Wool | Navy",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-leather-bomber": {
+  "id": "g-leather-bomber",
+  "source": {
+   "brand": "St\u00fcssy",
+   "colour": "Black",
+   "productUrl": "https://www.stussy.com/products/115875-leather-built-bomber-black",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0087/6193/3920/files/115875_BLAC_1.jpg?v=1760438656",
+   "product": "LEATHER BUILT BOMBER",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-lime-blazer": {
+  "id": "g-lime-blazer",
+  "source": {
+   "brand": "Rowing Blazers",
+   "colour": "Yellow plaid",
+   "productUrl": "https://rowingblazers.com/products/mens-plain-weave-blazer-yellow-plaid",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1770/6343/files/RB-6JUN25_BLAZER_CHECK_YELLOW-FRONT.jpg?v=1777665053",
+   "product": "Men's Plain Weave Blazer Yellow Plaid",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-lug-shoes": {
+  "id": "g-lug-shoes",
+  "source": {
+   "brand": "Noah",
+   "colour": "Brown",
+   "productUrl": "https://www.noahny.com/products/noah-x-paraboot-chambord",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1007/8070/files/FW079FW26_Paraboot_Chambord_869.jpg?v=1796138236",
+   "product": "Noah x Paraboot Lug Sole Chambord",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-magenta-dress": {
+  "id": "g-magenta-dress",
+  "source": {
+   "brand": "Sister Jane",
+   "colour": "Magenta",
+   "productUrl": "https://www.sisterjane.com/products/amelie-open-back-midi-dress",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0225/3151/files/DREAM_DRD761PNK_AmelieOpenBackMidiDress__185.0_LowRes.jpg?v=1782299058",
+   "product": "DREAM Amelie Open Back Midi Dress",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-navy-pleated": {
+  "id": "g-navy-pleated",
+  "source": {
+   "brand": "Percival",
+   "colour": "Navy",
+   "productUrl": "https://percivalclo.com/products/stanley-pleated-trousers-herringbone-wool-navy",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/StanleyPleatedTailoredTrousers_HerringboneWool_Navy.jpg?v=1785759287",
+   "product": "Stanley Pleated Tailored Trousers | Herringbone Wool | Navy",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-navy-slip": {
+  "id": "g-navy-slip",
+  "source": {
+   "brand": "Sister Jane",
+   "colour": "Navy",
+   "productUrl": "https://www.sisterjane.com/products/ula-bead-midi-dress",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0225/3151/files/GHOSPELL_UlaBeadMidiDress__89_LowRes.jpg?v=1721383944",
+   "product": "Ghospell Ula Bead Midi Dress",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-navy-sweater": {
+  "id": "g-navy-sweater",
+  "source": {
+   "brand": "Stan Ray",
+   "colour": "Overdyed navy",
+   "productUrl": "https://www.stanray.com/products/knitted-sweater-overdyed-navy-aw26",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/2425/1015/files/AW26043650_KINTTEDSWEATER_OVERDYEDNAVY-1.jpg?v=1790772185",
+   "product": "Knitted Sweater (Overdyed Navy)",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-olive-cargo": {
+  "id": "g-olive-cargo",
+  "source": {
+   "brand": "Stan Ray",
+   "colour": "Olive",
+   "productUrl": "https://www.stanray.com/products/straight-utility-cargo-pant-olive",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/2425/1015/files/STRAIGHTUTILITY_CARGO_PANT_OLIVE-1_1.jpg?v=1781095829",
+   "product": "Straight Utility Cargo Pant (Olive)",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-olive-fatigue": {
+  "id": "g-olive-fatigue",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Army",
+   "productUrl": "https://corridornyc.com/products/fatigue-pant-army",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/TR0109_Fatigue_Pant_Army_Front.jpg?v=1797456470",
+   "product": "Fatigue Pant - Army",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-olive-swell": {
+  "id": "g-olive-swell",
+  "source": {
+   "brand": "Gramicci",
+   "colour": "Olive",
+   "productUrl": "https://www.gramicci.com/products/swell-pant-2",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0060/2030/0890/files/Gramicci-G6FM-P054_SEAWEEDPIGMENT_unisex-pants_1.jpg?v=1790028543",
+   "product": "Swell Pant",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-olive-wide": {
+  "id": "g-olive-wide",
+  "source": {
+   "brand": "Corridor",
+   "colour": "Army",
+   "productUrl": "https://corridornyc.com/products/wide-twill-pant-tan-1",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/TR0112_Wide_Twill_Pant_Army_Front.jpg?v=1797456378",
+   "product": "Wide Twill Pant - Army",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-palm-shirt": {
+  "id": "g-palm-shirt",
+  "source": {
+   "brand": "Percival",
+   "colour": "White and blue",
+   "productUrl": "https://percivalclo.com/products/tobago-shirt-white-blue",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/Tobago_Shirt_White_Blue.jpg?v=1780061182",
+   "product": "Tobago Shirt | White and Blue",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-pink-heels": {
+  "id": "g-pink-heels",
+  "source": {
+   "brand": "Lisa Says Gah",
+   "colour": "Ballet satin",
+   "productUrl": "https://lisasaysgah.com/products/mackie-heel-ballet-satin",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/3044/4744/files/lisa_says_gah_mackie_heel_pink.jpg?v=1707871342",
+   "product": "Mackie Heel - Ballet Satin",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-pinstripe-jacket": {
+  "id": "g-pinstripe-jacket",
+  "source": {
+   "brand": "Percival",
+   "colour": "Espresso",
+   "productUrl": "https://percivalclo.com/products/clifton-pinstripe-double-breasted-blazer-wool-espresso",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/CliftonPinstripeDoubleBreastedBlazer_Wool_Espresso.jpg?v=1785761138",
+   "product": "Clifton Pinstripe Double Breasted Blazer | Wool | Espresso",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-plaid-scarf": {
+  "id": "g-plaid-scarf",
+  "source": {
+   "brand": "Wax London",
+   "colour": "Navy and green",
+   "productUrl": "https://waxlondon.com/products/eden-navy-and-green-plaid-merino-scarf",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0575/9575/6709/files/2_a9eea078-f5b3-4917-b260-82a1f1c7acbb.jpg?v=1796392862",
+   "product": "Eden - Navy and Green Plaid Merino Scarf",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-rugby": {
+  "id": "g-rugby",
+  "source": {
+   "brand": "Wax London",
+   "colour": "Green and blue",
+   "productUrl": "https://waxlondon.com/products/hartley-green-and-blue-block-stripe-long-sleeve-polo",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0575/9575/6709/files/hartley-green-and-blue-block-stripe-long-sleeve-polo.jpg?v=1793041372",
+   "product": "Hartley - Green And Blue Block Stripe Long-Sleeve Polo",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-satin-skirt": {
+  "id": "g-satin-skirt",
+  "source": {
+   "brand": "With J\u00e9an",
+   "colour": "Black",
+   "productUrl": "https://withjean.com/products/kate-skirt-black",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0512/3103/1472/files/kate-skirt-black-with-jean-12-flat-back.jpg?v=1796297145",
+   "product": "Kate Skirt | Black",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-tan-boots": {
+  "id": "g-tan-boots",
+  "source": {
+   "brand": "Fracap",
+   "colour": "Arancio",
+   "productUrl": "https://waxlondon.com/products/fracap-arancio-calf-leather-r200-boots",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0575/9575/6709/files/FRACAPAW262_1.jpg?v=1789735431",
+   "product": "Fracap - Arancio Calf Leather R200 Boots",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-two-tone-loafers": {
+  "id": "g-two-tone-loafers",
+  "source": {
+   "brand": "Clarks Originals",
+   "colour": "Brown",
+   "productUrl": "https://percivalclo.com/products/clarks-originals-yukoner-penny-leather-loafer-brown",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/1479/8488/files/PERCIVAL_MENSWEAR10_9585e268-3ed0-492c-b13c-20f47f18c7c0.jpg?v=1773321355",
+   "product": "Clarks Originals | Yukoner Penny Loafer | Brown",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-white-poplin": {
+  "id": "g-white-poplin",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "White",
+   "productUrl": "https://www.alexmill.com/products/thomas-mason-x-alex-mill-mill-shirt-in-white",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/MS106-4157-WHITE-18454.jpg?v=1796315863",
+   "product": "Thomas Mason x Alex Mill Mill Shirt",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-white-tee": {
+  "id": "g-white-tee",
+  "source": {
+   "brand": "Corridor",
+   "colour": "White",
+   "productUrl": "https://corridornyc.com/products/washed-terry-t-shirt-2",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0732/9117/files/CORRIDOR_PF279480_ce402109-ac98-4912-8586-0489353df41c.jpg?v=1793395458",
+   "product": "Washed Terry T-Shirt - White",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-wool-blazer": {
+  "id": "g-wool-blazer",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "Brown multi",
+   "productUrl": "https://www.alexmill.com/products/j-press-x-alex-mill-primrose-blazer-in-italian-wool-in-brown-multi",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/WJ135-3908-BROWN-MULTI-15029.jpg?v=1793918331",
+   "product": "J.Press X Alex Mill Primrose Blazer in Italian Wool",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
+ },
+ "g-yellow-shirt": {
+  "id": "g-yellow-shirt",
+  "source": {
+   "brand": "Alex Mill",
+   "colour": "Double cream",
+   "productUrl": "https://www.alexmill.com/products/jo-shirt-in-cotton-poplin-in-double-cream",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0295/5521/files/WS086-2156-DOUBLE-CREAM-12269.jpg?v=1768601966",
+   "product": "Jo Shirt in Cotton Poplin",
+   "retrieved": "2026-12-22"
+  },
+  "made": "a reference for the looks that wear it, never shown on its own"
  }
 }

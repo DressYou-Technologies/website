@@ -4,12 +4,11 @@ export const packing: InfoPage = {
   path: '/guides/what-to-pack-for-a-week',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'feed-m-canal',
-  share: ['feed-m-canal', 'render-w-trench', 'render-m-overshirt', 'feed-w-trench'],
+  picture: 'look-w-suede',
+  share: ['g-navy-mac', 'g-green-jumper', 'g-tuxedo-stripe', 'g-tan-cords', 'g-black-pleated', 'g-canvas-trainers'],
   figure: { items: [
-    'g-white-tank', 'g-black-tee', 'g-white-oxford-shirt', 'g-black-knit-polo',
-    'g-dark-straight-jeans', 'g-ecru-trousers', 'g-black-wide-trousers', 'g-grey-crewneck',
-    'g-navy-overshirt', 'g-trench', 'g-white-sneakers', 'g-brown-loafers',
+    'g-breton', 'g-pocket-tee', 'g-tuxedo-stripe', 'g-navy-polo', 'g-washed-jeans', 'g-tan-cords',
+    'g-black-pleated', 'g-green-jumper', 'g-suede-jacket', 'g-navy-mac', 'g-canvas-trainers', 'g-penny-loafers',
   ] },
   copy: {
     en: {
@@ -20,32 +19,32 @@ export const packing: InfoPage = {
       sections: [
         { h: 'The list', body: [
           { facts: [
-            ['Four tops', 'White tank top, black T-shirt, white oxford shirt, black knit polo'],
-            ['Three bottoms', 'Dark jeans, ecru trousers, black trousers'],
-            ['Three layers', 'Grey jumper, navy overshirt, trench coat'],
-            ['Two pairs of shoes', 'White trainers to walk in, loafers for the evening'],
+            ['Four tops', 'Long-sleeved striped top, light blue T-shirt, blue striped shirt, navy knit polo'],
+            ['Three bottoms', 'Blue jeans, tan corduroy trousers, black trousers'],
+            ['Three layers', 'Green jumper, suede jacket, navy raincoat'],
+            ['Two pairs of shoes', 'Canvas trainers to walk in, loafers for the evening'],
             ['The rest', 'Underwear and socks for each day, something to sleep in, a swimsuit if there is water'],
           ] },
         ] },
         { h: 'Why it makes twelve outfits', body: [
           'Each of the four tops goes with each of the three bottoms: 4 times 3 is 12. The layers and the shoes come on top, so you never wear the same thing twice.',
-          'Colour does the work. White, black, grey, navy and ecru all go together, so no item waits for the only other one it matches. If you love colour, bring it in one item, such as a shirt, that still goes with all three bottoms.',
+          'Colour does the work. Navy, light blue, tan, green and black all go together, so no item waits for the only other one it matches. If you want a stronger colour, bring it in one item, such as a shirt, that still goes with all three bottoms.',
         ] },
         { h: 'Seven days, seven outfits', body: [
           { table: { caption: 'One outfit a day from the same twelve items', stack: true, head: ['Day', 'Outfit'], rows: [
-            ['Day 1, on the way', 'Black T-shirt, grey jumper, dark jeans, trench coat, white trainers'],
-            ['Day 2', 'White oxford shirt, ecru trousers, loafers'],
-            ['Day 3', 'White tank top, black trousers, navy overshirt, white trainers'],
-            ['Day 4', 'Black knit polo, dark jeans, loafers'],
-            ['Day 5', 'Black T-shirt, ecru trousers, navy overshirt, white trainers'],
-            ['Day 6, dinner out', 'White oxford shirt, black trousers, loafers'],
-            ['Day 7, on the way back', 'White tank top, grey jumper, dark jeans, trench coat, white trainers'],
+            ['Day 1, on the way', 'Striped top, green jumper, blue jeans, navy raincoat, canvas trainers'],
+            ['Day 2', 'Blue striped shirt, tan trousers, loafers'],
+            ['Day 3', 'Light blue T-shirt, black trousers, suede jacket, canvas trainers'],
+            ['Day 4', 'Navy knit polo, blue jeans, loafers'],
+            ['Day 5', 'Striped top, tan trousers, suede jacket, canvas trainers'],
+            ['Day 6, dinner out', 'Blue striped shirt, black trousers, loafers'],
+            ['Day 7, on the way back', 'Light blue T-shirt, green jumper, blue jeans, navy raincoat, canvas trainers'],
           ] } },
         ] },
         { h: 'Change it for the weather', body: [
           { facts: [
             ['Somewhere hot', 'Swap the jumper and the jeans for shorts or a skirt and a linen shirt, and the loafers for sandals'],
-            ['Somewhere cold', 'Swap the trench coat for a wool or padded coat, the tank top for a thermal one, and the loafers for boots'],
+            ['Somewhere cold', 'Swap the raincoat for a wool or padded coat, the T-shirt for a thermal one, and the loafers for boots'],
             ['A city in spring or autumn', 'Keep the list as it is'],
           ] },
           'Not sure what the forecast calls for? See [what to wear by temperature](/guides/what-to-wear-by-temperature).',
@@ -55,7 +54,7 @@ export const packing: InfoPage = {
             'Shoes first, at the wheel end of the case, with socks inside them.',
             'Roll T-shirts, jeans and jumpers.',
             'Fold shirts and lay them flat on top.',
-            'Wear the jeans, the trainers, the jumper and the coat to travel.',
+            'Wear the jeans, the trainers, the jumper and the raincoat to travel.',
           ] },
         ] },
         { h: 'Try the outfits before you close the case', body: [
@@ -65,7 +64,7 @@ export const packing: InfoPage = {
       faq: [
         ['How many tops do I need for a week?', 'Four, if you can wash one or two on the way. If you cannot, take six or seven light ones and keep the three bottoms.'],
         ['How many pairs of shoes should I take?', 'Two: one to walk in and one for the evening. Wear the bulkier pair to travel.'],
-        ['What should I wear on the plane?', 'The heaviest items: jeans, trainers, jumper and coat. You stay warm on board and the case closes.'],
+        ['What should I wear on the plane?', 'The heaviest items: jeans, trainers, jumper and raincoat. You stay warm on board and the case closes.'],
         ['Does the list work for ten days?', 'Yes, with one wash. Twelve outfits are still more than ten days.'],
       ],
     },
@@ -77,32 +76,32 @@ export const packing: InfoPage = {
       sections: [
         { h: 'La liste', body: [
           { facts: [
-            ['Quatre hauts', 'Débardeur blanc, t-shirt noir, chemise oxford blanche, polo en maille noir'],
-            ['Trois bas', 'Jean brut, pantalon écru, pantalon noir'],
-            ['Trois couches', 'Pull gris, surchemise bleu marine, trench'],
-            ['Deux paires de chaussures', 'Des baskets blanches pour marcher, des mocassins pour le soir'],
+            ['Quatre hauts', 'Marinière à manches longues, t-shirt bleu clair, chemise à rayures bleues, polo en maille bleu marine'],
+            ['Trois bas', 'Jean bleu, pantalon en velours camel, pantalon noir'],
+            ['Trois couches', 'Pull vert, blouson en daim, imperméable bleu marine'],
+            ['Deux paires de chaussures', 'Des baskets en toile pour marcher, des mocassins pour le soir'],
             ['Le reste', 'Des sous-vêtements et des chaussettes pour chaque jour, de quoi dormir, un maillot s’il y a de l’eau'],
           ] },
         ] },
         { h: 'Pourquoi ça fait douze tenues', body: [
           'Chacun des quatre hauts va avec chacun des trois bas : 4 fois 3 font 12. Les couches et les chaussures s’ajoutent, alors tu ne portes jamais deux fois la même chose.',
-          'C’est la couleur qui fait le travail. Blanc, noir, gris, bleu marine et écru vont tous ensemble, donc aucun vêtement n’attend le seul autre qui lui va. Si tu aimes la couleur, mets-la dans un seul vêtement, comme une chemise, qui va quand même avec les trois bas.',
+          'C’est la couleur qui fait le travail. Bleu marine, bleu clair, camel, vert et noir vont tous ensemble, donc aucun vêtement n’attend le seul autre qui lui va. Si tu veux une couleur plus vive, mets-la dans un seul vêtement, comme une chemise, qui va quand même avec les trois bas.',
         ] },
         { h: 'Sept jours, sept tenues', body: [
           { table: { caption: 'Une tenue par jour avec les douze mêmes vêtements', stack: true, head: ['Jour', 'Tenue'], rows: [
-            ['Jour 1, en route', 'T-shirt noir, pull gris, jean brut, trench, baskets blanches'],
-            ['Jour 2', 'Chemise oxford blanche, pantalon écru, mocassins'],
-            ['Jour 3', 'Débardeur blanc, pantalon noir, surchemise bleu marine, baskets blanches'],
-            ['Jour 4', 'Polo en maille noir, jean brut, mocassins'],
-            ['Jour 5', 'T-shirt noir, pantalon écru, surchemise bleu marine, baskets blanches'],
-            ['Jour 6, dîner dehors', 'Chemise oxford blanche, pantalon noir, mocassins'],
-            ['Jour 7, retour', 'Débardeur blanc, pull gris, jean brut, trench, baskets blanches'],
+            ['Jour 1, en route', 'Marinière, pull vert, jean bleu, imperméable bleu marine, baskets en toile'],
+            ['Jour 2', 'Chemise à rayures bleues, pantalon camel, mocassins'],
+            ['Jour 3', 'T-shirt bleu clair, pantalon noir, blouson en daim, baskets en toile'],
+            ['Jour 4', 'Polo en maille bleu marine, jean bleu, mocassins'],
+            ['Jour 5', 'Marinière, pantalon camel, blouson en daim, baskets en toile'],
+            ['Jour 6, dîner dehors', 'Chemise à rayures bleues, pantalon noir, mocassins'],
+            ['Jour 7, retour', 'T-shirt bleu clair, pull vert, jean bleu, imperméable bleu marine, baskets en toile'],
           ] } },
         ] },
         { h: 'Adapte-la à la météo', body: [
           { facts: [
             ['Au chaud', 'Remplace le pull et le jean par un short ou une jupe et une chemise en lin, et les mocassins par des sandales'],
-            ['Au froid', 'Remplace le trench par un manteau en laine ou rembourré, le débardeur par un haut thermique, et les mocassins par des bottes'],
+            ['Au froid', 'Remplace l’imperméable par un manteau en laine ou rembourré, le t-shirt par un haut thermique, et les mocassins par des bottes'],
             ['En ville, au printemps ou en automne', 'Garde la liste telle quelle'],
           ] },
           'Tu hésites sur ce que demande la météo ? Regarde [comment s’habiller selon la température](/guides/what-to-wear-by-temperature).',
@@ -112,7 +111,7 @@ export const packing: InfoPage = {
             'Les chaussures d’abord, du côté des roues, avec les chaussettes dedans.',
             'Roule les t-shirts, les jeans et les pulls.',
             'Plie les chemises et pose-les à plat sur le dessus.',
-            'Porte le jean, les baskets, le pull et le manteau pour voyager.',
+            'Porte le jean, les baskets, le pull et l’imperméable pour voyager.',
           ] },
         ] },
         { h: 'Essaie les tenues avant de fermer la valise', body: [
@@ -122,7 +121,7 @@ export const packing: InfoPage = {
       faq: [
         ['Combien de hauts pour une semaine ?', 'Quatre, si tu peux en laver un ou deux sur place. Sinon, prends-en six ou sept légers et garde les trois bas.'],
         ['Combien de paires de chaussures emporter ?', 'Deux : une pour marcher et une pour le soir. Porte la plus grosse pour voyager.'],
-        ['Quoi porter dans l’avion ?', 'Le plus lourd : jean, baskets, pull et manteau. Tu as chaud à bord et la valise ferme.'],
+        ['Quoi porter dans l’avion ?', 'Le plus lourd : jean, baskets, pull et imperméable. Tu as chaud à bord et la valise ferme.'],
         ['Est-ce que la liste marche pour dix jours ?', 'Oui, avec une lessive. Douze tenues, c’est encore plus que dix jours.'],
       ],
     },

@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
+import sharp from 'sharp';
 import * as site from '../src/data/site.ts';
 import { PAGES } from '../src/info/index.ts';
 
 const ASSETS = new URL('../src/assets/', import.meta.url);
 const GROUPS = ['people', 'feed', 'garments', 'shops'];
-// The product's image model: 2.5 made the first masters, 2.6 the Explore posts and the skirt added on 2026-12-04.
+// The product's image model: 2.5 made the first masters, 2.6 the Explore posts, the skirt added on 2026-12-04 and the
+// information pages' looks.
 const MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.6-sunburst'];
 const WALL_COLUMNS = 9;
 const WALL_ROWS = 3;
@@ -59,8 +61,25 @@ test('the wall is 9 columns of 3 different people, none repeated', () => {
 });
 
 test('every master is used somewhere on the site', () => {
-  const used = new Set([...ids(site), ...PAGES.flatMap(({ figure, share, picture }) => [...Object.values(figure).flat(2), ...share, picture])]);
+  const used = new Set([...ids(site), ...PAGES.flatMap(({ figure, share, picture, steps = [] }) => [...Object.values(figure).flat(), ...share, picture, ...steps.flat()])]);
   for (const id of masters.keys()) assert.ok(used.has(id), `${id} is not used`);
+});
+
+// Founder, 2026-12-22: "make sure the padding is good inside the image". The information pages draw no frame around their
+// people, so each picture is the panel's own colour out to its edges, with as much room above the head as below the feet.
+test('every look stands on the panel\'s flat ground, with the same room above as below', async () => {
+  const ground = (await readFile(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')).match(/--studio: #(\w{6})/)[1].match(/../g).map((hex) => parseInt(hex, 16));
+  const WIDTH = 256, FLAT = 4, BODY = 24, ROOM = [.08, .12];
+  const looks = [...masters.keys()].filter((id) => /^(look-|twin-w-basics$)/.test(id));
+  assert.ok(looks.length > 20);
+  await Promise.all(looks.map(async (id) => {
+    const { data, info: { width, height } } = await sharp(new URL(`people/${id}.jpg`, ASSETS).pathname).resize(WIDTH).raw().toBuffer({ resolveWithObject: true });
+    const off = (x, y) => Math.max(...ground.map((tone, c) => Math.abs(data[(y * width + x) * 3 + c] - tone)));
+    for (let y = 0; y < height; y++) for (const x of [0, width - 1]) assert.ok(off(x, y) <= FLAT, `${id}: its side shows at ${x}, ${y}`);
+    for (let x = 0; x < width; x++) for (const y of [0, height - 1]) assert.ok(off(x, y) <= FLAT, `${id}: its edge shows at ${x}, ${y}`);
+    const rows = Array.from({ length: height }, (_, y) => y).filter((y) => { for (let x = 0; x < width; x++) if (off(x, y) > BODY) return true; return false; });
+    for (const room of [rows[0] / height, 1 - (rows.at(-1) + 1) / height]) assert.ok(room > ROOM[0] && room < ROOM[1], `${id}: ${(room * 100).toFixed(1)}% of room`);
+  }));
 });
 
 test('men and women share the feed and the try-ons', () => {
