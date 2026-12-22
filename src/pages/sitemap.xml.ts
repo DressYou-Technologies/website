@@ -11,7 +11,7 @@ export const PAGES: [path: string, lastmod?: string][] = [
   ...INFO.map((page): [string, string] => [page.path, page.updated]),
   ['/guides', updated(GUIDES)],
   ['/manifesto'], ...TEAM_PATHS.map((path): [string] => [path]),
-  ['/support'], ['/legal'], ['/privacy'],
+  ['/support'], ['/bot'], ['/legal'], ['/privacy'],
 ];
 
 export function GET(): Response {
