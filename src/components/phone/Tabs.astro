@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageId } from '../../data/site';
+import { QUALITY, image } from '../../lib/image';
+import Dewai from './Dewai.astro';
+
+// The app's tab bar: the four tabs in one glass capsule, the last the person's own picture, and Dewaï apart. `me` is their
+// try-on, all of them one size on their paper, so one crop finds every face.
+interface Props { on: 'wardrobe' | 'explore'; me: ImageId; dark?: boolean }
+const { on, me, dark = false } = Astro.props;
+---
+<div class:list={['tabbar', { dark }]}>
+  <span class="glass tabs">
+    <span><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span>
+    <span class:list={['shirt', { on: on === 'wardrobe' }]}><svg viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /></svg></span>
+    <span class:list={[{ on: on === 'explore' }]}><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>
+    <span><span class="me"><Picture src={image(me)} formats={['avif', 'webp']} quality={QUALITY} widths={[220, 440, 640]} sizes="222px" alt="" loading="lazy" /></span></span>
+  </span>
+  <span class="glass orb"><Dewai size={38} {dark} /></span>
+</div>
+
+<style>
+  .tabbar { position: absolute; left: 20px; right: 20px; top: 791px; display: flex; gap: 7px; height: 63px; color: #0a0a0b; }
+  .tabs { flex: 1; display: grid; grid-template-columns: repeat(4, 68.7px); justify-content: center; align-items: center; border-radius: 32px; }
+  .tabs > span { position: relative; display: grid; place-items: center; height: 54px; }
+  .on::before { content: ''; position: absolute; inset: 0 -4px; border-radius: 27px; background: rgba(10,10,11,.08); }
+  .tabs .on svg { position: relative; stroke-width: 2.4; }
+  .tabs .shirt.on svg { fill: currentColor; }
+  .me { position: relative; width: 25px; height: 25px; border-radius: 50%; overflow: hidden; background: #e5e5e5; }
+  .me :global(img) { position: absolute; left: 50%; top: 50%; width: 500%; max-width: none; height: auto; transform: translate(-50%, -11.8%); }
+  .orb { display: grid; place-items: center; width: 63px; border-radius: 50%; }
+  .dark { color: #fff; }
+  .dark .glass { background: rgba(38,38,40,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .dark .on::before { background: #0a0a0b; }
+</style>

@@ -103,7 +103,7 @@ const THEIR_WORDS = /^how\.(shops|safari)\b/;
 
 // Everything but the stylist's lines is lowercase like the app, names apart (founder, 2026-11-17). Search titles, size
 // letters and the document pages keep their capitals.
-const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit|style)\b|^how\.tryOn\.rooms\.\d+\.\d+\.size\b/;
+const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit)\b/;
 const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Omnes|QR|English|French|Paris|Safari|iPhone)\b/g;
 test('the site writes in lowercase like the app, apart from what the stylist says', () => {
   for (const lang of LANGS) {
@@ -344,20 +344,17 @@ test('the shop demo browses Uniqlo, Arc\'teryx and Zara in their own words, then
   }
 });
 
-test('a size card shows the sizes, the one that fits marked with a ruler and the one to taste with a heart, as the app does', () => {
+test('a size card shows every size and marks the one recommended, as the app does', () => {
   for (const lang of LANGS) {
     const t = COPY[lang].how, cards = home[lang].match(/<div class="hsz size[\s\S]*?<\/div>/g) ?? [];
     const sized = t.scenes.filter((scene) => scene.kind === 'size');
     assert.ok(sized.length >= 2, `${lang}: the shop and feed scenes give a size`);
     assert.equal(cards.length, sized.length, `${lang}: one card per size scene`);
     cards.forEach((card, k) => {
-      const { sizes, fit, style } = sized[k];
+      const { sizes, fit } = sized[k];
       assert.deepEqual([...card.matchAll(/class="szc[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]), sizes, `${lang} card ${k}: the sizes`);
-      assert.match(card, new RegExp(`class="szc fit"[^>]*>${fit}<`), `${lang} card ${k}: ${fit} is the fit`);
-      assert.match(card, new RegExp(`class="szc style"[^>]*>${style}<`), `${lang} card ${k}: ${style} is to taste`);
-      assert.ok(text(card).includes(`${fit} ${t.sizeCard.fit}`) && text(card).includes(`${style} ${t.sizeCard.style}`), `${lang} card ${k}: the two lines`);
-      assert.match(card, /class="sztag fit[\s\S]*?<svg/, `${lang} card ${k}: the ruler`);
-      assert.match(card, /class="sztag style[\s\S]*?<svg/, `${lang} card ${k}: the heart`);
+      assert.deepEqual([...card.matchAll(/class="szc fit"[^>]*>([^<]+)<i[^>]*>([^<]+)</g)].map(([, size, word]) => [size, word]), [[fit, t.sizeCard.recommended]], `${lang} card ${k}: ${fit} alone is recommended`);
+      assert.ok(text(card).includes(t.sizeCard.label), `${lang} card ${k}: what it is`);
     });
   }
 });

@@ -51,35 +51,31 @@ const en = {
       menu: ['Translate Website…', 'Share', 'Add to Bookmarks', 'Add Bookmark to…', 'Find on Page', 'Page Zoom'],
       options: 'Options', more: 'More', actions: ['Copy', 'Add to Bookmarks', 'Add to Reading List', 'View More'],
     },
-    // The app's own words, lowercase as the app kit writes them.
-    // The wardrobe (view C), a piece's page and the outfit maker, as the app words them; `pieces` names the room's pieces
-    // in data/site.ts's HOW.wardrobe.pieces order.
+    // The app's own words, as its string catalogue has them (2026-12-21).
     wardrobe: {
-      title: 'wardrobe', search: 'search', select: 'select', tabs: ['items', 'outfits', 'wish list'],
-      complete: '3 items to complete', fillIn: 'fill in',
-      kinds: { all: 'all', outerwear: 'outerwear', tops: 'tops', bottoms: 'bottoms', shoes: 'shoes', accessories: 'accessories' },
-      piece: { name: 'black knit polo', inOutfits: 'in 3 outfits', wearWith: 'wear it with…' }, see: 'see it on me',
+      title: 'wardrobe', search: 'search', select: 'select', tabs: ['items', 'outfits', 'shop'],
+      kinds: { all: 'all', favourites: 'favourites', outerwear: 'outerwear', tops: 'tops' },
+      inOutfits: 'in 3 outfits', wearWith: 'wear it with…',
     },
+    builder: { clear: 'clear', slots: { top: 'top', bottom: 'bottom', shoes: 'shoes', accessories: 'accessories' }, try: 'try' },
     // Explore's post view (data/site.ts, HOW.feed.posts): each post's caption, and its pieces' count where it has a "try".
-    feed: { search: 'search', follow: 'follow', try: 'try', posts: [{ caption: 'sunday at the flower market', items: '4 items' }, { caption: 'last light on the seine' }, { caption: 'white shirt, black skirt, done.', items: '2 items' }] },
-    // The try-on room as the app words it. Per scene, its pieces (data/site.ts, HOW.*.pieces): its shop, size and price,
-    // or "yours" and its size for a piece already owned. A piece bought from a post names who posted it.
+    feed: { title: 'explore', search: 'search', try: 'try', posts: [{ caption: 'sunday at the flower market', items: '4 items' }, { caption: 'last light on the seine' }, { caption: 'white shirt, black skirt, done.', items: '2 items' }] },
+    // The try-on room. Per scene, its pieces' names, in the order data/site.ts lists them.
     tryOn: {
-      change: 'change', save: 'save', ask: 'ask', friends: 'ask your friends', buyAt: 'buy at',
-      making: 'making your picture', makingLine: 'it keeps going. you get a notification when it is ready.', keep: 'keep browsing', yours: 'yours',
+      change: 'change', ask: 'ask', discuss: 'discuss', buyAt: 'buy at', making: 'making your picture', yours: 'yours',
       rooms: [
-        [{ name: 'midi wool blend coat', from: 'Zara', size: 'M', price: '149 €' }, { name: 'black wide trousers', size: 'M' }],
-        [{ name: 'black knit polo', size: 'L' }, { name: 'ecru wide trousers', size: '32' }, { name: 'brown loafers', size: '43' }],
-        [{ name: 'black satin maxi skirt', from: 'Omnes', size: '8', price: '£59' }, { name: 'white oxford shirt', size: 'S' }],
+        ['midi wool blend coat', 'black wide trousers'],
+        ['black knit polo', 'ecru wide trousers', 'brown loafers'],
+        ['black satin maxi skirt', 'white oxford shirt'],
       ],
     },
     // Per scene: the card beside the phone, then the question. A piece from a shop or the feed gets its size the way the app
     // shows it: the one that fits (ruler) and the one to the person's taste (heart). Clothes already owned need no size.
-    sizeCard: { label: 'recommended size', fit: 'fits you', style: 'as you like it' },
+    sizeCard: { label: 'your size', recommended: 'recommended' },
     scenes: [
-      { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'what goes with it?', a: 'Great pick! It goes with your black trousers and turtleneck. Here are 3 outfits.' },
+      { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', q: 'what goes with it?', a: 'Great pick! It goes with your black trousers and turtleneck. Here are 3 outfits.' },
       { kind: 'facts' as const, label: 'your friday', rows: [['18°', 'weather', 'dry all evening'], ['3', 'outfits', 'with this polo']], q: 'good for friday’s dinner?', a: 'Yes, perfect for dinner. It will be 18° and dry, so no jacket needed.' },
-      { kind: 'size' as const, sizes: ['6', '8', '10', '12'], fit: '8', style: '10', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
+      { kind: 'size' as const, sizes: ['6', '8', '10', '12'], fit: '8', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
     ],
   },
   more: {
@@ -211,26 +207,25 @@ const fr: Copy = {
       options: 'Options', more: 'Plus', actions: ['Copier', 'Ajouter aux signets', 'Ajouter à la liste de lecture', 'Afficher plus'],
     },
     wardrobe: {
-      title: 'dressing', search: 'rechercher', select: 'choisir', tabs: ['vêtements', 'tenues', 'favoris'],
-      complete: '3 articles à compléter', fillIn: 'compléter',
-      kinds: { all: 'tout', outerwear: 'vestes et manteaux', tops: 'hauts', bottoms: 'bas', shoes: 'chaussures', accessories: 'accessoires' },
-      piece: { name: 'polo en maille noir', inOutfits: 'dans 3 tenues', wearWith: 'porter avec…' }, see: 'voir sur moi',
+      title: 'dressing', search: 'chercher', select: 'choisir', tabs: ['articles', 'tenues', 'boutique'],
+      kinds: { all: 'tout', favourites: 'favoris', outerwear: 'vestes et manteaux', tops: 'hauts' },
+      inOutfits: 'dans 3 tenues', wearWith: 'porter avec…',
     },
-    feed: { search: 'rechercher', follow: 'suivre', try: 'essayer', posts: [{ caption: 'dimanche au marché aux fleurs', items: '4 vêtements' }, { caption: 'dernière lumière sur la seine' }, { caption: 'chemise blanche, jupe noire, c’est tout.', items: '2 vêtements' }] },
+    builder: { clear: 'effacer', slots: { top: 'haut', bottom: 'bas', shoes: 'chaussures', accessories: 'accessoires' }, try: 'essayer' },
+    feed: { title: 'explorer', search: 'rechercher', try: 'essayer', posts: [{ caption: 'dimanche au marché aux fleurs', items: '4 articles' }, { caption: 'dernière lumière sur la seine' }, { caption: 'chemise blanche, jupe noire, c’est tout.', items: '2 articles' }] },
     tryOn: {
-      change: 'changer', save: 'enregistrer', ask: 'demander', friends: 'demande à tes amis', buyAt: 'acheter sur',
-      making: 'ton image arrive', makingLine: 'ça continue. tu reçois une notification quand elle est prête.', keep: 'continuer à explorer', yours: 'à toi',
+      change: 'changer', ask: 'demander', discuss: 'discuter', buyAt: 'acheter sur', making: 'ton image arrive', yours: 'à toi',
       rooms: [
-        [{ name: 'manteau mi-long en laine', from: 'Zara', size: 'M', price: '149 €' }, { name: 'pantalon large noir', size: 'M' }],
-        [{ name: 'polo en maille noir', size: 'L' }, { name: 'pantalon large écru', size: '32' }, { name: 'mocassins marron', size: '43' }],
-        [{ name: 'jupe longue noire en satin', from: 'Omnes', size: '8', price: '59 £' }, { name: 'chemise oxford blanche', size: 'S' }],
+        ['manteau mi-long en laine', 'pantalon large noir'],
+        ['polo en maille noir', 'pantalon large écru', 'mocassins marron'],
+        ['jupe longue noire en satin', 'chemise oxford blanche'],
       ],
     },
-    sizeCard: { label: 'taille recommandée', fit: 'ta taille', style: 'comme tu l’aimes' },
+    sizeCard: { label: 'ta taille', recommended: 'recommandée' },
     scenes: [
-      { kind: 'size', sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'ça va avec quoi ?', a: 'Beau choix ! Ton pantalon noir et ton col roulé vont très bien avec. Voici 3 tenues.' },
+      { kind: 'size', sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', q: 'ça va avec quoi ?', a: 'Beau choix ! Ton pantalon noir et ton col roulé vont très bien avec. Voici 3 tenues.' },
       { kind: 'facts', label: 'ton vendredi', rows: [['18°', 'météo', 'sec toute la soirée'], ['3', 'tenues', 'avec ce polo']], q: 'pour le dîner de vendredi ?', a: 'Oui, parfait pour ce dîner. Il fera 18° et sec, pas besoin de veste.' },
-      { kind: 'size', sizes: ['6', '8', '10', '12'], fit: '8', style: '10', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
+      { kind: 'size', sizes: ['6', '8', '10', '12'], fit: '8', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
     ],
   },
   more: {

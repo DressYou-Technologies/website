@@ -126,6 +126,17 @@ test('each outfit piece comes from its row', () => {
   }
 });
 
+test("the phone's outfit builder opens on the piece tapped and wears pieces its wardrobe holds", () => {
+  const { grid, favourites, start, places } = site.HOW.wardrobe;
+  assert.ok(grid.includes(start), start);
+  for (const id of favourites) assert.ok(grid.includes(id), `${id} is a favourite the grid does not show`);
+  assert.equal(places[0].worn, start);
+  for (const { slot, items, worn } of places) {
+    assert.ok(items.includes(worn), `${slot}: ${worn} is not among its pieces`);
+    assert.equal(new Set(items).size, items.length, `${slot}: a piece shows twice`);
+  }
+});
+
 test("the feed story's render wears the post's look", () => {
   assert.equal(site.HOW.feed.posts.at(-1).image, 'feed-w-shirt');
   assert.equal(site.HOW.feed.posts[0].image, site.HOW.feed.grid[site.HOW.feed.opened], 'the post opened is the tile tapped');

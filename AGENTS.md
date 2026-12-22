@@ -26,7 +26,8 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 ## Layout
 
 - `src/data/site.ts` — every image slot on the page, the site's name, tagline, description and store links.
-- `src/components/` — one component per section, scoped CSS.
+- `src/components/` — one component per section, scoped CSS. `How.astro` draws the app's own screens in iOS points, 402 × 874 (`phone/`:
+  the parts they share): when the app's change, change them too.
 - `src/info/` — the pages people find by searching: the app's features, the about page and the guides, both languages side by side in one file each. Adding a page: the last section.
 - `src/lib/schema.ts` — every page's JSON-LD.
 - `src/motion/` — one GSAP module per section, started from `index.ts` under `gsap.matchMedia`.
