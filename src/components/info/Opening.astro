@@ -19,7 +19,7 @@ const { title, lang, picture } = Astro.props;
   .opening { padding-top: calc(var(--header-clear) + clamp(8px, 2vw, 24px)); }
   h1 { margin: 0; font-size: clamp(2.375rem, 4.2vw, 4.5rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.03; }
   .lead { margin-top: 20px; }
-  .lead :global(p) { margin: 0; max-width: 36em; color: rgba(10,10,11,.76); font-size: clamp(1.0625rem, 1.25vw, 1.25rem); font-weight: 500; line-height: 1.55; }
+  .lead :global(:is(p, pre)) { margin: 0; max-width: 36em; color: rgba(10,10,11,.76); font-size: clamp(1.0625rem, 1.25vw, 1.25rem); font-weight: 500; line-height: 1.55; }
   .lead :global(.dock-app) { margin-top: 28px; }
   .lead :global(p.date) { margin-top: 20px; color: rgba(10,10,11,.6); font-size: .875rem; }
   .picture { margin-top: clamp(28px, 3vw, 44px); }

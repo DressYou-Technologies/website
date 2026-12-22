@@ -44,7 +44,7 @@ const contents = sections.flatMap(([h2]) => { const id = h2.match(/\sid="([^"]+)
 
 <style>
   .doc:last-child { padding-bottom: clamp(56px, 7vw, 112px); }
-  .doc :global(.lead > p + p) { margin-top: 12px; }
+  .doc :global(.lead > :is(p, pre) + :is(p, pre)) { margin-top: 12px; }
   .doc :global(.lead a) { text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
   .doc :global(p.address) { font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
   .doc :global(p.address a) { color: var(--ink); }
