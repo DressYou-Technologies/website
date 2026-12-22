@@ -662,7 +662,7 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   for (const path of ['/', '/fr', '/legal/privacy', '/guides/feed.xml', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
     assert.deepEqual(policy(path), ['same-site'], path);
   }
-  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-redblazer.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
+  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-cricketvest.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
     assert.deepEqual(policy(path), ['cross-origin'], path);
   }
   assert.match(all['permissions-policy'] ?? '', /camera=\(\)/);

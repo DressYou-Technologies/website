@@ -28,7 +28,7 @@ async function home() {
 
 // The emails show it 540 px wide, from this address: the file is replaced, never renamed.
 async function email() {
-  const people = ['wall-w-burgundysuit', 'wall-m-denimset', 'wall-w-creampleats', 'wall-m-jacquard'], width = 280, height = 560;
+  const people = ['wall-w-ivorysuit', 'wall-m-snowflake', 'wall-w-dotskirt', 'wall-m-leatherjacket'], width = 280, height = 560;
   const tiles = await Promise.all(people.map(async (id, i) => ({ input: await sharp(master(id)).resize(width, height).toBuffer(), left: i * width, top: 0 })));
   await sharp({ create: { width: people.length * width, height, channels: 3, background: NIGHT } }).composite(tiles).jpeg(JPEG).toFile('public/email/models.jpg');
 }

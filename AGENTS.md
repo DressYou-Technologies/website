@@ -53,8 +53,8 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - The logo mark is white on transparency. Anything that may sit on a light background (favicons,
   touch icons) needs the black plate baked in, or it disappears.
 - The information pages' people (`look-*`) stand on one flat ground, the `--studio` token, so no frame shows around them.
-  The home page's (`wall-*`, `render-*`) stand on paper of several tones. Everyone wears real products, named in the manifest.
-  How they and the shops' garments are made: `tools/imagery/README.md`.
+  The hero's (`wall-*`) keep to DressYou's own colours: black, grey, white and cream clothes on four neutral greys.
+  Everyone wears real products, named in the manifest. How they and the shops' garments are made: `tools/imagery/README.md`.
 - Fonts are latin and latin-ext subsets. Keep each OFL licence beside its font.
 
 ## Metadata
