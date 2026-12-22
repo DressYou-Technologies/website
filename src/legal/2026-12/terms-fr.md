@@ -14,7 +14,7 @@ DressYou est réservé aux personnes de 18 ans ou plus, dans les pays où il est
 
 ## 3. Votre compte
 
-Vous pouvez créer votre jumeau numérique et ajouter des pièces avant de créer un compte. Ce que vous créez est supprimé 7 jours après votre début, sauf si vous créez votre compte. Vous vous connectez avec votre adresse e-mail et un mot de passe, ou avec « Se connecter avec Apple », et vous pouvez ajouter des clés d'accès et la vérification en deux étapes. N'utilisez que votre propre compte et protégez ses moyens de connexion. Dans l'application, vous pouvez voir où votre compte est connecté, déconnecter un appareil ou un navigateur associé, et vous déconnecter partout ailleurs. Si vous pensez que quelqu'un d'autre a utilisé votre compte, prévenez DressYou en écrivant à support@dressyouapp.com.
+Vous pouvez créer votre jumeau numérique et ajouter des pièces avant de créer un compte. Ce que vous créez est supprimé 7 jours après votre début, sauf si vous créez votre compte. Vous vous connectez avec votre adresse e-mail et un mot de passe, ou avec « Se connecter avec Apple ». N'utilisez que votre propre compte et protégez ses moyens de connexion. Dans l'application, vous pouvez voir où votre compte est connecté, déconnecter un appareil ou un navigateur associé, et vous déconnecter partout ailleurs. Si vous pensez que quelqu'un d'autre a utilisé votre compte, prévenez DressYou en écrivant à support@dressyouapp.com.
 
 ## 4. Capture du corps et votre jumeau numérique
 
