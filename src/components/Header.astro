@@ -106,17 +106,31 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shor
   /* Phones: the header is the logo and the menu button, and the menu takes the whole screen, dark like the site's cards,
      with its own close button where the menu button was and the page held still behind it. */
   @media (max-width: 599.98px) {
-    /* The logo and the menu button float with no plate: each turns ink over light sections and white over dark ones
-       (chrome.ts). The bar between them lets taps through to the page. Both glyphs sit 20px inside the hero card's sides and
-       18px below its top, clear of its 28px corners (founder, 2026-11-02): the card's 12px margin plus 6px, as each 44px tap
-       area already pads its glyph by 14px.
-       The bar itself has no height: Safari on iOS 26 and later paints a solid strip behind the status bar, in the colour
-       of any fixed box lying across the top of the screen, and grey when that box is clear (founder, 2026-11-16). With no
-       box there the page runs under the status bar. */
-    .top, .top.folded { top: 20px; left: 18px; right: 18px; width: auto; height: 0; align-items: flex-start; margin: 0; padding: 0; border-radius: 16px; background-color: transparent; backdrop-filter: none; box-shadow: none; pointer-events: none; }
-    .top.light { left: 6px; right: 6px; }
+    /* At the top of the page the logo and the menu button float with no plate: each turns ink over light sections and white
+       over dark ones (chrome.ts). Both glyphs sit 20px inside the hero card's sides and 18px below its top, clear of its 28px
+       corners (founder, 2026-11-02): the card's 12px margin plus 6px, as each 44px tap area already pads its glyph by 14px.
+       The white pages have no card: there both stand on the page's own 20px edge (info.css).
+       The header's own box is half the screen wide and has no height, and its parts hang out of it: Safari on iOS 26 and
+       later paints a solid strip behind the status bar, in the colour of any fixed box lying across the top of the screen,
+       and grey when that box is clear (founder, 2026-11-16). WebKit takes nine tenths of the width for "across"
+       (LocalFrameView::fixedContainerEdges). With no such box the page runs under the status bar. */
+    .top, .top.folded, :global(html:not(.js)) .top { top: 20px; left: 25%; right: 25%; width: auto; height: 0; align-items: flex-start; margin: 0; padding: 0; background-color: transparent; backdrop-filter: none; box-shadow: none; pointer-events: none; }
     .top > * { pointer-events: auto; }
-    :global(html:not(.js)) .top { height: auto; background-color: rgba(14,14,14,.6); }
+    .brand, .bar { transition: opacity .3s, margin .3s cubic-bezier(.32,.94,.3,1); }
+    .brand { margin-left: calc(18px - 50%); }
+    .bar { margin-right: calc(18px - 50%); }
+    :global(html.js) .top.light:not(.folded) .brand { margin-left: calc(6px - 50%); }
+    :global(html.js) .top.light:not(.folded) .bar { margin-right: calc(6px - 50%); }
+    /* Once the page has scrolled the header returns on this plate, so no title runs through the logo (founder, 2026-12-22):
+       the bento's dark glass over dark sections, the demo phone's white one over light ones. */
+    .top::before {
+      content: ''; position: absolute; z-index: -1; top: -8px; left: calc(10px - 50%); right: calc(10px - 50%); height: 60px; border-radius: 22px; opacity: 0;
+      background-color: rgba(18,18,20,.6); backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 32px rgba(0,0,0,.3);
+      transition: opacity .3s, background-color .45s ease, box-shadow .45s ease;
+    }
+    .top.folded::before, :global(html:not(.js)) .top::before { opacity: 1; pointer-events: auto; }
+    .top.on-light::before { background-color: rgba(255,255,255,.78); box-shadow: inset 0 0 0 1px rgba(10,10,11,.08), 0 6px 20px rgba(10,10,11,.1); }
     :global(html.js) .hdr-burger.on-light { color: #0a0a0a; }
     /* 44 px tall to tap, and inset like the menu button's bars. */
     .brand { height: 44px; padding: 0 14px; }
@@ -145,6 +159,11 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shor
   @media (max-width: 599.98px), (orientation: landscape) and (max-height: 499.98px) {
     .top.away:not(:has(:focus-visible, .menu-pop:popover-open)), .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) > * { pointer-events: none; }
     .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) { transform: translateY(calc(-1 * var(--header-clear))); opacity: 0; }
+  }
+  /* Upright, the parts fade and not the header: while a box fades, a plate inside it has no page to blur. */
+  @media (max-width: 599.98px) {
+    .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) { opacity: 1; }
+    .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) > *, .top.away:not(:has(:focus-visible, .menu-pop:popover-open))::before { opacity: 0; pointer-events: none; }
   }
 
   /* Below 600 px the extension buttons fold away (the export's clamp); out of the tab order too. */

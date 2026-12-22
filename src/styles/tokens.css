@@ -20,7 +20,7 @@
   --h2-size: clamp(1.875rem, min(4vw, 7.5 * var(--svh)), 3.375rem);
   --h2-leading: 1.12;
   --h2-tracking: -.05em;
-  /* The floating header's bottom edge (88px, 64px on phones) plus 8px. */
+  /* The floating header's bottom edge, 88px, plus 8px. On phones, the bottom edge of its plate. */
   --header-clear: 96px;
 }
 /* Below 40px the display tracking closes letters up (4vw drops under 40px at 1000px wide, 7.5% of the screen's height at 533px tall). */
