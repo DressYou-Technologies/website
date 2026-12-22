@@ -1,0 +1,38 @@
+---
+import { Picture } from 'astro:assets';
+import { localize, type Lang } from '../../i18n/lang';
+import { image } from '../../lib/image';
+import { typeset } from '../../info/text';
+import type { InfoPage } from '../../info/types';
+
+// Links to information pages, a picture and the page's title each. On phones the picture sits beside the title.
+interface Props { pages: InfoPage[]; lang: Lang; heading: 'h2' | 'h3' }
+const { pages, lang, heading: Heading } = Astro.props;
+// The wall's photos are twice as tall as wide: the card keeps their upper part, heads whole.
+const tall = (id: string) => image(id).height >= 1.8 * image(id).width;
+---
+<ul class="cards" style={`--n:${pages.length % 4 === 0 ? 4 : 3}`}>
+  {pages.map((page) => (
+    <li><a href={localize(lang, page.path)}>
+      <Picture class={tall(page.picture) ? 'tall' : undefined} src={image(page.picture)} formats={['avif', 'webp']} widths={[180, 360, 540, 760]} sizes="(min-width: 900px) 380px, (min-width: 600px) 30vw, 96px" alt="" loading="lazy" />
+      <Heading>{typeset(page.copy[lang].h1, lang)}</Heading>
+    </a></li>
+  ))}
+</ul>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 48px) clamp(14px, 1.8vw, 24px); margin: 0; padding: 0; list-style: none; }
+  a { display: grid; gap: 16px; text-decoration: none; }
+  a :global(picture) { display: block; border-radius: 20px; overflow: hidden; background: #ececea; }
+  a :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  a :global(img.tall) { object-position: 50% 10%; }
+  @media (hover: hover) { a:hover :global(img) { transform: scale(1.03); } }
+  :is(h2, h3) { margin: 0; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
+  @media (max-width: 599.98px) {
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    li + li { border-top: 1px solid rgba(10,10,11,.12); }
+    a { grid-template-columns: 84px minmax(0, 1fr); align-items: center; padding: 12px 0; }
+    a :global(picture) { border-radius: 14px; }
+    a :global(img) { aspect-ratio: 5 / 6; }
+  }
+</style>

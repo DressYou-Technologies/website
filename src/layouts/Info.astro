@@ -1,0 +1,115 @@
+---
+import Base from './Base.astro';
+import AppButton from '../components/AppButton.astro';
+import Finale from '../components/Finale.astro';
+import GetDialog from '../components/GetDialog.astro';
+import Header from '../components/Header.astro';
+import Blocks from '../components/info/Blocks.astro';
+import Cards from '../components/info/Cards.astro';
+import Closing from '../components/info/Closing.astro';
+import Figure from '../components/info/Figure.astro';
+import Rich from '../components/info/Rich.astro';
+import { localize, type Lang } from '../i18n/lang';
+import { ALT } from '../info/alt';
+import { FEATURES, GUIDES } from '../info';
+import { LABELS } from '../info/labels';
+import { longDate, plain, slug, typeset } from '../info/text';
+import type { InfoPage } from '../info/types';
+import { absolute, app, faqPage } from '../lib/schema';
+
+interface Props { page: InfoPage; lang: Lang }
+const { page, lang } = Astro.props;
+const copy = page.copy[lang], t = LABELS[lang];
+const guide = GUIDES.includes(page), about = page.path === '/about';
+// The next ones on the list, going round, so every page is linked from others. The about page introduces them all.
+const siblings = guide ? GUIDES : FEATURES, at = siblings.indexOf(page);
+const related = at < 0 ? siblings : [1, 2, 3].map((k) => siblings[(at + k) % siblings.length]);
+const side = 'look' in page.figure;
+const words = (text: string) => plain(text, lang);
+---
+<Base
+  lang={lang} path={page.path} title={words(copy.title)} description={words(copy.description)} heading={words(copy.h1)}
+  type={about ? 'AboutPage' : 'WebPage'} article={guide} published={page.published} updated={page.updated}
+  trail={guide ? [[t.index.h1, '/guides']] : []} feed={guide ? '/guides/feed.xml' : undefined}
+  share={{ file: `/og/${slug(page.path)}.jpg`, alt: page.share.map((id) => ALT[id][lang]).join(', ') }}
+  nodes={[...(guide ? [] : [app(lang)]), faqPage(absolute(lang, page.path), copy.faq.map(([q, a]) => [words(q), words(a)]))]}
+>
+  <Header lang={lang} />
+  <main id="main">
+    <section class="band" data-tone="dark">
+      <div class:list={['open', { side }]}>
+        <div class="intro">
+          <div>
+            {guide && <a class="up" href={localize(lang, '/guides')}><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="m15 18-6-6 6-6" /></svg>{t.guides}</a>}
+            <h1>{typeset(copy.h1, lang)}</h1>
+          </div>
+          <div>
+            <p class="answer"><Rich text={copy.answer} lang={lang} /></p>
+            {!guide && <AppButton lang={lang} first />}
+            <p class="date">{t.updated} <time datetime={page.updated}>{longDate(page.updated, lang)}</time></p>
+          </div>
+        </div>
+        <Figure figure={page.figure} captions={copy.captions} lang={lang} />
+      </div>
+    </section>
+    <article class="body">
+      {copy.sections.map(({ h, body }) => <section><h2 id={slug(h)}>{typeset(h, lang)}</h2><div><Blocks blocks={body} lang={lang} /></div></section>)}
+      <section>
+        <h2 id="questions">{t.questions}</h2>
+        <div class="faq">{copy.faq.map(([question, answer]) => <div><h3><Rich text={question} lang={lang} /></h3><p><Rich text={answer} lang={lang} /></p></div>)}</div>
+      </section>
+    </article>
+    <section class="next">
+      <div class="next-head"><h2>{guide ? t.moreGuides : t.moreFeatures}</h2>{guide && <a href={localize(lang, '/guides')}>{t.all}</a>}</div>
+      <Cards pages={related} lang={lang} heading="h3" />
+    </section>
+    <Closing lang={lang} />
+  </main>
+  <Finale lang={lang} path={page.path} />
+  <GetDialog lang={lang} />
+</Base>
+
+<script>
+  import { startChrome } from '../scripts/chrome';
+  startChrome();
+</script>
+
+<style>
+  /* The header is white, so the page opens on the site's dark card, as the home page does. */
+  main { --edge: calc(12px + clamp(20px, 4vw, 56px)); }
+  @media (max-width: 599.98px) { main { --edge: 20px; } }
+  .band { margin: 12px; padding: clamp(100px, 10vw, 140px) clamp(20px, 4vw, 56px) clamp(24px, 4vw, 56px); border-radius: 28px; background: radial-gradient(120% 90% at 50% 0%, #2a2a2a 0%, #0b0b0b 55%, #000 100%); color: #fff; overflow: hidden; }
+  .open { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); max-width: var(--page-max); margin-inline: auto; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2vw, 28px); align-content: center; }
+  .up { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -10px 0 2px -4px; color: #cfcfcf; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+  .up svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { .up:hover { color: #fff; } }
+  h1 { margin: 0; font-size: clamp(2.25rem, 5.2vw, 4.25rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.02; }
+  .answer { margin: 0 0 24px; max-width: 58ch; color: rgba(255,255,255,.86); font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); font-weight: 500; line-height: 1.55; }
+  .date { margin: 20px 0 0; color: #a1a1a1; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .answer + .date { margin-top: 0; }
+  @media (min-width: 900px) {
+    .open.side { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+    .side h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
+    .open:not(.side) .intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+  }
+
+  /* Below the card, everything starts on the left edge of its text, titles beside what they introduce. */
+  .body, .next { max-width: calc(var(--page-max) + 2 * var(--edge)); margin: 0 auto; padding-inline: var(--edge); }
+  .body { padding-block: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 48px); font-size: 1.0625rem; line-height: 1.6; }
+  .body section + section { margin-top: clamp(28px, 5vw, 64px); }
+  .body h2 { margin: 0 0 16px; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
+  @media (min-width: 900px) {
+    .body section { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 720px); gap: 0 clamp(32px, 4.5vw, 64px); align-items: baseline; }
+  }
+  .body :global(a) { text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
+  @media (hover: hover) { .body :global(a:hover) { text-decoration-color: currentColor; } }
+  .faq > div { padding: 18px 0; border-top: 1px solid rgba(10,10,11,.12); }
+  .faq h3 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.45; }
+  .faq p { margin: 0; color: rgba(10,10,11,.76); }
+
+  .next { padding-top: clamp(24px, 4vw, 56px); }
+  .next-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(16px, 2.4vw, 32px); }
+  .next h2 { margin: 0; font-size: var(--h2-size); font-weight: 700; letter-spacing: var(--h2-tracking); line-height: var(--h2-leading); }
+  .next-head a { padding-block: 10px; font-weight: 600; text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
+</style>

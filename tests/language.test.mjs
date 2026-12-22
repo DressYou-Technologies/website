@@ -4,6 +4,7 @@ import test from 'node:test';
 import { SITE } from '../src/data/site.ts';
 import { ROLE_PATHS } from '../src/i18n/company.ts';
 import { LANGS, LANG_NAMES, chosen, localize } from '../src/i18n/lang.ts';
+import { PAGES } from '../src/info/index.ts';
 import { browserLang } from '../src/lib/auth.ts';
 
 // The root page follows the browser's language (Accept-Language), English otherwise (hub ruling, 2026-12-20). Every page
@@ -77,7 +78,7 @@ const read = (path) => readFile(new URL(path, DIST), 'utf8');
 const fileOf = (lang, path) => { const url = localize(lang, path); return url === '/' ? 'index.html' : `${url.slice(1)}.html`; };
 
 test('every indexed page names its address in each language, and the root page as the default', async () => {
-  for (const path of ['/', '/legal', '/privacy', '/support', '/team', '/manifesto', ...ROLE_PATHS]) for (const lang of LANGS) {
+  for (const path of ['/', '/legal', '/privacy', '/support', '/team', '/manifesto', '/guides', ...PAGES.map((page) => page.path), ...ROLE_PATHS]) for (const lang of LANGS) {
     const page = await read(fileOf(lang, path));
     for (const alt of LANGS) assert.ok(page.includes(`<link rel="alternate" hreflang="${alt}" href="${SITE.url}${localize(alt, path)}"`), `${lang} ${path} → ${alt}`);
     assert.ok(page.includes(`<link rel="alternate" hreflang="x-default" href="${SITE.url}${path}"`), `${lang} ${path} x-default`);

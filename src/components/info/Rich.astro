@@ -1,0 +1,15 @@
+---
+import type { Lang } from '../../i18n/lang';
+import { parts } from '../../info/text';
+
+// A text of the information pages, its [words](/path) as links. "T-shirt" stays on one line, with its plain hyphen, so a
+// search in the page still finds it.
+interface Props { text: string; lang: Lang }
+const { text, lang } = Astro.props;
+const TEE = /(T-shirts?)/;
+---
+{parts(text, lang).map((part) => typeof part === 'string' ? part.split(TEE).map((run) => TEE.test(run) ? <span class="nb">{run}</span> : run) : <a href={part.href}>{part.text}</a>)}
+
+<style>
+  .nb { white-space: nowrap; }
+</style>

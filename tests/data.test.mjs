@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import * as site from '../src/data/site.ts';
+import { PAGES } from '../src/info/index.ts';
 
 const ASSETS = new URL('../src/assets/', import.meta.url);
 const GROUPS = ['people', 'feed', 'garments', 'shops'];
@@ -57,9 +58,8 @@ test('the wall is 9 columns of 3 different people, none repeated', () => {
   for (const id of wallPeople) assert.ok(seen.has(id), `${id} is not on the wall`);
 });
 
-const WAITING = ['g-black-tee'];   // the guides wear it, in the next pull request
 test('every master is used somewhere on the site', () => {
-  const used = new Set([...ids(site), ...WAITING]);
+  const used = new Set([...ids(site), ...PAGES.flatMap(({ figure, share, picture }) => [...Object.values(figure).flat(2), ...share, picture])]);
   for (const id of masters.keys()) assert.ok(used.has(id), `${id} is not used`);
 });
 

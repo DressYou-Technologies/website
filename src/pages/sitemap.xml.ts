@@ -1,15 +1,25 @@
 import { SITE } from '../data/site';
 import { LANGS, localize } from '../i18n/lang';
 import { ROLE_PATHS } from '../i18n/company';
+import { GUIDES, PAGES as INFO } from '../info';
 
-// Every indexable page, in both languages, each listing its alternates (Google's hreflang sitemap form).
-export const PAGES = ['/', '/manifesto', '/team', ...ROLE_PATHS, '/support', '/legal', '/privacy'];
+// Every indexable page, in both languages, each listing its alternates (Google's hreflang sitemap form). `lastmod` only
+// where the page itself carries a date: search engines stop reading it when it is wrong.
+const updated = (pages: typeof INFO) => pages.map((page) => page.updated).sort().at(-1);
+export const PAGES: [path: string, lastmod?: string][] = [
+  ['/'],
+  ...INFO.map((page): [string, string] => [page.path, page.updated]),
+  ['/guides', updated(GUIDES)],
+  ['/manifesto'], ['/team'], ...ROLE_PATHS.map((path): [string] => [path]),
+  ['/support'], ['/legal'], ['/privacy'],
+];
 
 export function GET(): Response {
   const href = (lang: (typeof LANGS)[number], path: string) => `${SITE.url}${localize(lang, path)}`;
-  const urls = PAGES.flatMap((path) => LANGS.map((lang) => [
+  const urls = PAGES.flatMap(([path, lastmod]) => LANGS.map((lang) => [
     '  <url>',
     `    <loc>${href(lang, path)}</loc>`,
+    ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
     ...LANGS.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${href(alt, path)}"/>`),
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${href('en', path)}"/>`,
     '  </url>',

@@ -126,12 +126,27 @@ const en = {
     },
     ask: 'ask your stylist',
   },
+  // What people and assistants ask first. Every answer is a fact of the app's first release, and a longer one is a page of
+  // src/info. A link is written [words](/path).
+  faq: {
+    title: 'your questions.',
+    items: [
+      ['what is DressYou?', 'a social fashion app from Paris, with virtual try-on and an AI stylist. you see clothes from online shops on your digital twin before you buy, you keep your wardrobe in one place, and friends vote on your looks. [more about DressYou](/about).'],
+      ['how does the try-on work?', 'one photo makes your digital twin. then paste a shop link, or share a page from Safari, and you see the item on you in a whole outfit. [see each step](/virtual-try-on).'],
+      ['which shops does it work with?', 'any online shop with a product page. you bring the link, and you buy on the shop’s own page.'],
+      ['does it tell me my size?', 'yes, apart from the picture. the size comes from the shop’s size chart and the clothes you own that fit, never from a photo. [how the size works](/size-recommendation).'],
+      ['what happens to my photo?', 'it is checked, then it makes your digital twin and your outfit pictures, nothing else. the app asks you before an AI provider receives it. it is never sold and never used for ads, and you can delete it. [read the app’s privacy notice](/legal/privacy).'],
+      ['is it free?', 'DressYou is free.'],
+      ['when is it out?', 'it is not out yet. it comes to iPhone first, in French and English. join the waitlist and you get one email when it is.'],
+    ],
+  },
   finale: {
     // Only what exists (founder, 2026-11-16): the home page's sections first, under "product" (founder, 2026-11-17), then
     // the pages. The contact address follows as its own column.
     columns: [
       { label: 'product', links: [['try-on', '/#how'], ['wardrobe and feed', '/#more'], ['AI stylist', '/#stylist']] },
-      { label: 'company', links: [['manifesto', '/manifesto'], ['team', '/team'], ['support', '/support']] },
+      { label: 'guides', links: [['how virtual try-on works', '/virtual-try-on'], ['find your size online', '/size-recommendation'], ['build a digital wardrobe', '/digital-wardrobe'], ['what to ask an AI stylist', '/ai-stylist'], ['what to wear and when', '/guides']] },
+      { label: 'company', links: [['about', '/about'], ['manifesto', '/manifesto'], ['team', '/team'], ['support', '/support']] },
       { label: 'legal', links: [['legal notice', '/legal'], ['privacy', '/privacy'], ['terms of use', '/legal/terms'], ['app privacy', '/legal/privacy']] },
     ],
     contact: 'contact',
@@ -259,10 +274,23 @@ const fr: Copy = {
     },
     ask: 'demande à ton styliste',
   },
+  faq: {
+    title: 'tes questions.',
+    items: [
+      ['c’est quoi, DressYou ?', 'une app mode sociale conçue à Paris, avec essayage virtuel et styliste IA. tu vois les vêtements des boutiques en ligne sur ton jumeau numérique avant d’acheter, tu gardes ton dressing au même endroit, et tes amis votent pour tes looks. [en savoir plus sur DressYou](/about).'],
+      ['comment marche l’essayage ?', 'une photo crée ton jumeau numérique. ensuite, colle le lien d’une boutique ou partage une page depuis Safari, et tu vois l’article sur toi dans une tenue complète. [voir chaque étape](/virtual-try-on).'],
+      ['avec quelles boutiques ça marche ?', 'avec toute boutique en ligne qui a une page produit. tu apportes le lien, et tu achètes sur la page de la boutique.'],
+      ['est-ce que ça me donne ma taille ?', 'oui, à part de l’image. la taille vient du guide des tailles de la boutique et des vêtements que tu as et qui te vont, jamais d’une photo. [comment marche la taille](/size-recommendation).'],
+      ['que devient ma photo ?', 'elle est vérifiée, puis elle sert à créer ton jumeau numérique et tes images de tenues, et à rien d’autre. l’app te demande ton accord avant qu’un fournisseur d’IA la reçoive. elle n’est jamais vendue ni utilisée pour de la publicité, et tu peux la supprimer. [lire la notice de confidentialité de l’app](/legal/privacy).'],
+      ['c’est gratuit ?', 'DressYou est gratuit.'],
+      ['ça sort quand ?', 'l’app n’est pas encore sortie. elle arrive d’abord sur iPhone, en français et en anglais. rejoins la liste d’attente et tu reçois un e-mail à sa sortie.'],
+    ],
+  },
   finale: {
     columns: [
       { label: 'produit', links: [['essayage', '/#how'], ['dressing et fil', '/#more'], ['styliste IA', '/#stylist']] },
-      { label: 'entreprise', links: [['manifeste', '/manifesto'], ['équipe', '/team'], ['assistance', '/support']] },
+      { label: 'guides', links: [['comment marche l’essayage virtuel', '/virtual-try-on'], ['trouver ta taille en ligne', '/size-recommendation'], ['créer un dressing virtuel', '/digital-wardrobe'], ['quoi demander à un styliste IA', '/ai-stylist'], ['quoi porter et quand', '/guides']] },
+      { label: 'entreprise', links: [['à propos', '/about'], ['manifeste', '/manifesto'], ['équipe', '/team'], ['assistance', '/support']] },
       { label: 'légal', links: [['mentions légales', '/legal'], ['confidentialité', '/privacy'], ['conditions d’utilisation', '/legal/terms'], ['confidentialité de l’app', '/legal/privacy']] },
     ],
     contact: 'contact',

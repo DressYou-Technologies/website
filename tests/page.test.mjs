@@ -5,6 +5,7 @@ import { SITE } from '../src/data/site.ts';
 import { ROLE_PATHS } from '../src/i18n/company.ts';
 import { COPY } from '../src/i18n/copy.ts';
 import { LANGS, LANG_NAMES, chosen, localize } from '../src/i18n/lang.ts';
+import { PAGES } from '../src/info/index.ts';
 import { FULL_MENU_QUERY, SHORT_QUERY, WIDE_QUERY } from '../src/lib/constants.ts';
 
 // Runs over the built site: `npm run build` first.
@@ -18,7 +19,7 @@ const html = home.fr;
 const metaIn = (page, attr, key) => page.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]*)"`))?.[1];
 // &amp; last, so an escaped entity such as &amp;quot; is decoded once, not twice.
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-const INDEXED = ['/', '/legal', '/privacy', '/support', '/team', '/manifesto', ...ROLE_PATHS];
+const INDEXED = ['/', '/legal', '/privacy', '/support', '/team', '/manifesto', '/guides', ...PAGES.map((page) => page.path), ...ROLE_PATHS];
 // The pages that had no content yet are gone until they have some (founder, 2026-11-16).
 const REMOVED = ['/journal', '/terms'];
 
@@ -240,16 +241,16 @@ test('without store links the app button offers the waitlist and the extension w
 
 // On phones the header has no room for the French label, so its button carries a short one too (founder, 2026-12-22); the
 // home page repeats the button halfway, as the header leaves on the way down.
-test("the waitlist button is on the page's first screen, in the header and halfway down, in each language", () => {
+test("the waitlist button is on the page's first screen, in the header, halfway down and at the end, in each language", () => {
   for (const lang of LANGS) {
     const { get } = COPY[lang], header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
     const button = header.match(/<span class="hdr-app"[\s\S]*?<\/button>/)?.[0] ?? '';
     assert.deepEqual([...button.matchAll(/<span class="(long|short)"[^>]*>([^<]*)</g)].map(([, kind, label]) => [kind, decode(label)]), [['long', get.waitlist], ['short', get.waitlistShort]], lang);
     assert.ok(get.waitlistShort.length <= 17, `${lang}: "${get.waitlistShort}" is too long for a phone's header`);
     const at = [...home[lang].matchAll(/<button[^>]*class="dock-app[^"]*"[^>]*>/g)];
-    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false], `${lang}: the first one only is marked as the page's first`);
-    const [hero, bento] = ['hero', 'more'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
-    for (const section of [hero, bento]) assert.match(section, /class="dock-app/, lang);
+    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false, false], `${lang}: the first one only is marked as the page's first`);
+    const [hero, bento, faq] = ['hero', 'more', 'faq'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
+    for (const section of [hero, bento, faq]) assert.match(section, /class="dock-app/, lang);
   }
 });
 
@@ -653,10 +654,10 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   // elsewhere. Each path gets one of the two, never both.
   const policy = (path) => config.headers.filter((rule) => new RegExp(`^${rule.source}$`).test(path))
     .flatMap((rule) => rule.headers).filter((h) => h.key === 'Cross-Origin-Resource-Policy').map((h) => h.value);
-  for (const path of ['/', '/fr', '/legal/privacy', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
+  for (const path of ['/', '/fr', '/legal/privacy', '/guides/feed.xml', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
     assert.deepEqual(policy(path), ['same-site'], path);
   }
-  for (const path of ['/og-image.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-red.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
+  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-red.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
     assert.deepEqual(policy(path), ['cross-origin'], path);
   }
   assert.match(all['permissions-policy'] ?? '', /camera=\(\)/);
