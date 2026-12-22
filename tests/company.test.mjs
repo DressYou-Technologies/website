@@ -69,7 +69,7 @@ test('only the roles listed as open are online', async () => {
   if (ROLE_PATHS.length) return;
   for (const file of (await readdir(DIST, { recursive: true })).filter((f) => /\.(html|txt|xml)$/.test(f))) {
     // The words the page's scripts hold are not shown.
-    const page = (await readFile(new URL(file, DIST), 'utf8')).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, '');
+    const page = (await readFile(new URL(file, DIST), 'utf8')).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ');
     assert.doesNotMatch(page, /JobPosting|\/team\/|open roles|postes ouverts/i, `${file} offers a role`);
   }
   for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
