@@ -677,17 +677,27 @@ test('the demo section carries the scale limit its script reads to size the phon
   assert.match(css, /--fit-max:\s*\d/, 'fitPhone reads --fit-max from the stage (How.astro)');
 });
 
-test('on phones the header bar has no height, so Safari paints no strip behind the status bar', async () => {
-  const css = (await Promise.all((await readdir(new URL('_astro/', DIST))).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)))).join('');
-  const phone = css.match(/\.top\[[^\]]*\],\.top\[[^\]]*\]\.folded\{[^}]*\}/)?.[0] ?? '';
-  assert.match(phone, /pointer-events:none/, 'the phone header rule (Header.astro)');
-  assert.match(phone, /[{;]height:0[;}]/, 'a fixed box across the top of the screen makes Safari on iOS 26 and later draw a solid strip there');
-});
-
 // The stylesheets as built: the files, and the small shared one Astro inlines in each page (the tokens, once the company
 // pages made it a chunk of its own).
 const builtCss = async () => (await Promise.all((await readdir(new URL('_astro/', DIST))).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)))).join('')
   + [...(await read('index.html')).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
+
+test('on phones no fixed box lies across the top, so Safari paints no strip behind the status bar', async () => {
+  const phone = (await builtCss()).match(/\.top\[[^\]]*\],\.top\[[^\]]*\]\.folded,html:not\(\.js\) \.top\[[^\]]*\]\{[^}]*\}/)?.[0] ?? '';
+  assert.match(phone, /pointer-events:none/, 'the phone header rule (Header.astro)');
+  assert.match(phone, /[{;]height:0[;}]/, 'a fixed box across the top of the screen makes Safari on iOS 26 and later draw a solid strip there');
+  for (const side of ['left', 'right']) assert.match(phone, new RegExp(`[{;]${side}:25%[;}]`), 'the header is as wide as the screen again');
+});
+
+// Scrolling back up, the logo and the buttons once landed bare on the titles (founder, 2026-12-22).
+test('on phones the header returns on a translucent plate, dark or white as the section under it', async () => {
+  const css = await builtCss(), plate = (state) => css.match(new RegExp(`\\.top\\[[^\\]]*\\]${state}:before[^{]*\\{([^}]*)\\}`))?.[1] ?? '';
+  assert.match(plate(''), /;opacity:0;/, 'the plate shows at the top of the page');
+  assert.match(plate('\\.folded'), /opacity:1/, 'the plate never shows');
+  assert.match(plate(''), /backdrop-filter:blur/);
+  assert.match(plate(''), /background-color:#1[0-9a-f]{5}[0-9a-e][0-9a-f];/, 'the dark plate hides the page');
+  assert.match(plate('\\.on-light'), /background-color:#ffffff[0-9a-e][0-9a-f];/, 'the white plate hides the page');
+});
 
 // Each section once set its own side room, width and title size, so their text started on four different left edges
 // (founder, 2026-11-16: "alignment between elements"). They read the shared tokens (tokens.css).

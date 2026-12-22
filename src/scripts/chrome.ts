@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { FULL_MENU_QUERY, HEADER_AWAY_STEP, HEADER_FOLD_AT, HERO_PASSED_OFFSET, MOTION_QUERY, TOUCH_QUERY } from '../lib/constants';
+import { FULL_MENU_QUERY, HEADER_AWAY_STEP, HEADER_FOLD_AT, HEADER_FOLD_AT_PHONE, HERO_PASSED_OFFSET, MOTION_QUERY, TOUCH_QUERY } from '../lib/constants';
 import { barsMoved } from '../lib/steady';
 import { all, one } from '../motion/dom';
 
@@ -25,36 +25,40 @@ function steadyViewport() {
 function header(top: HTMLElement) {
   const hero = document.querySelector<HTMLElement>('.hero'), own = document.querySelector<HTMLElement>('main [data-first]');
   const passed = () => (hero ? window.scrollY > hero.offsetHeight - HERO_PASSED_OFFSET : !own || own.getBoundingClientRect().bottom < 0);
+  const phone = window.matchMedia(FULL_MENU_QUERY);
   let last = window.scrollY;
   const update = () => {
-    const y = window.scrollY;
-    top.classList.toggle('folded', y > HEADER_FOLD_AT);
+    const y = window.scrollY, fold = phone.matches ? HEADER_FOLD_AT_PHONE : HEADER_FOLD_AT;
+    const tremor = y > fold && top.classList.contains('folded') && Math.abs(y - last) < HEADER_AWAY_STEP;
+    top.classList.toggle('folded', y > fold);
     top.classList.toggle('app-shown', passed());
-    // Scrolling down, past the fold: phones let the header leave (Header.astro). Scrolling up brings it back.
-    if (Math.abs(y - last) < HEADER_AWAY_STEP) return;
-    top.classList.toggle('away', y > last && y > HEADER_FOLD_AT);
+    // Scrolling down, phones let the header leave (Header.astro): from the fold itself, or its plate would show for an
+    // instant. Scrolling up brings it back.
+    if (tremor) return;
+    top.classList.toggle('away', y > last && y > fold);
     last = y;
   };
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
 
-// On phones the logo, the app's button and the menu button float with no plate, so each takes the colour that reads on
-// whatever is under it: sections on a dark ground say so with data-tone="dark", everything else is light.
+// On phones the logo, the app's button and the menu button take the colour that reads on whatever is under them: sections
+// on a dark ground say so with data-tone="dark", everything else is light. Once the page has scrolled they share a plate,
+// which takes the tone of what passes under its middle, and they follow it.
 function tone(top: HTMLElement, marks: HTMLElement[]) {
   const phone = window.matchMedia(FULL_MENU_QUERY);
+  // The skip link lies over the logo for as long as it holds the focus: it is no ground.
+  const isLight = (x: number, y: number) => !document.elementsFromPoint(x, y).find((el) => !top.contains(el) && !el.matches('.skip'))?.closest('[data-tone="dark"]');
   let frame = 0;
   const update = () => {
     frame = 0;
     // An open dialog is all that can be read under them: the answer waits until it closes.
     if (document.querySelector('dialog[open]')) return;
-    for (const mark of marks) {
-      if (!phone.matches) { mark.classList.remove('on-light'); continue; }
-      // Its place when the header is in, not where it is now: on the way back it would read what is above the screen.
-      const x = top.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2, y = top.offsetTop + mark.offsetTop + mark.offsetHeight / 2;
-      const under = document.elementsFromPoint(x, y).find((el) => !top.contains(el));
-      mark.classList.toggle('on-light', !under?.closest('[data-tone="dark"]'));
-    }
+    // Their place when the header is in, not where it is now: on the way back they would read what is above the screen.
+    const row = top.offsetTop + marks[0].offsetTop + marks[0].offsetHeight / 2, plate = phone.matches && top.classList.contains('folded');
+    const under = plate && isLight(window.innerWidth / 2, row);
+    top.classList.toggle('on-light', under);
+    for (const mark of marks) mark.classList.toggle('on-light', plate ? under : phone.matches && isLight(top.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2, row));
   };
   const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
   window.addEventListener('scroll', queue, { passive: true });

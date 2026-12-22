@@ -4,6 +4,7 @@ export const STACKED_QUERY = '(max-width: 1099.98px)';   // the bento's cards st
 export const PHONE_QUERY = '(max-width: 599.98px)';
 export const SHORT_QUERY = '(orientation: landscape) and (max-height: 499.98px)';   // a phone held sideways (How.astro, Header.astro)
 export const HEADER_FOLD_AT = 80;          // px scrolled before the header becomes a pill
+export const HEADER_FOLD_AT_PHONE = 24;    // the same on phones, before a title can reach the logo: the header leaves, and returns on a plate (Header.astro)
 export const HEADER_AWAY_STEP = 6;         // px scrolled one way before the phone header leaves or returns: less is a finger's tremor
 export const HERO_PASSED_OFFSET = 90;      // the header's "Get the app" shows this far before the hero ends
 export const TOUCH_QUERY = '(hover: none) and (pointer: coarse)';   // touch-only screens, whose browsers slide their bars away
