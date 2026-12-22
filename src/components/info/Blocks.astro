@@ -15,7 +15,7 @@ const { blocks, lang, shots } = Astro.props;
   if ('list' in block) return <ul class="list">{block.list.map((item) => <li><Rich text={item} lang={lang} /></li>)}</ul>;
   if ('steps' in block) return (
     <ol class:list={['steps', { shown: shots }]}>{block.steps.map(([title, text], i) => (
-      <li>{shots && <Shot ids={shots[i]} lang={lang} sizes="(min-width: 900px) 380px, 40vw" />}<div><h3>{typeset(title, lang)}</h3><p><Rich text={text} lang={lang} /></p></div></li>
+      <li>{shots && <Shot ids={shots[i]} lang={lang} span={[30, 44, 22.5]} />}<div><h3>{typeset(title, lang)}</h3><p><Rich text={text} lang={lang} /></p></div></li>
     ))}</ol>
   );
   if ('facts' in block) return <dl class="facts">{block.facts.map(([label, value]) => <div><dt>{typeset(label, lang)}</dt><dd><Rich text={value} lang={lang} /></dd></div>)}</dl>;

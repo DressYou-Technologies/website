@@ -6,9 +6,9 @@ export const aiStylist: InfoPage = {
   path: '/ai-stylist',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'look-w-cable',
-  share: ['look-w-cable', 'look-m-herringbone', 'look-w-cordblazer', 'look-m-camel'],
-  figure: { items: ['g-cable-cardigan', 'g-floral-skirt', 'g-knee-boots', 'g-black-bag'], look: 'look-w-cable' },
+  picture: 'look-w-cardigan',
+  share: ['look-w-cardigan', 'look-m-navysuit', 'look-w-camelblazer', 'look-m-overcoat'],
+  figure: { items: ['g-burgundy-cardigan', 'g-floral-skirt', 'g-tall-boots', 'g-brown-bag'], look: 'look-w-cardigan' },
   copy: {
     en: {
       title: 'AI stylist that starts from your own wardrobe · DressYou',

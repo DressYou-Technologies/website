@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageId } from '../../data/site';
 import type { Lang } from '../../i18n/lang';
-import { image, shareOf } from '../../lib/image';
+import { image, served, shareOf, type Span } from '../../lib/image';
 import { ALT } from '../../info/alt';
 import { LABELS } from '../../info/labels';
 import { typeset } from '../../info/text';
@@ -13,25 +13,28 @@ import type { Figure } from '../../info/types';
 interface Props { figure: Figure; captions?: string[]; lang: Lang }
 const { figure, captions = [], lang } = Astro.props;
 const caption = (i: number) => captions[i] && typeset(captions[i], lang);
-const person = (id: ImageId, sizes: string) => ({ src: image(id), formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [320, 480, 720, 1024], sizes, alt: ALT[id][lang] });
+const person = (id: ImageId, span: Span) => ({ ...served(id, span), alt: ALT[id][lang] });
 // The first pictures are on screen when the page opens.
 const EAGER = 2, MANY = 6;
 const loading = (i: number) => (i < EAGER ? 'eager' as const : 'lazy' as const);
-const item = (id: ImageId, sizes: string) => ({ src: image(id), formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [120, 240, 360, 540], sizes, alt: ALT[id][lang] });
+const item = (id: ImageId, span: Span, share: number) => ({ ...served(id, span, share), alt: ALT[id][lang] });
+const small = (id: ImageId) => shareOf(id) < .7;
+// An item fills its square of the grid by its longer side.
+const fill = (id: ImageId) => Math.min(small(id) ? shareOf(id) : 1, image(id).width / image(id).height);
 const row = (id: ImageId) => `minmax(0,${(shareOf(id) * image(id).height / image(id).width).toFixed(2)}fr)`;
 ---
 {'looks' in figure ? (
   <div class="stage people" style={`--n:${figure.looks.length}`} role="region" tabindex="0" aria-label={LABELS[lang].looks}>
-    {figure.looks.map((id, i) => <figure><Picture {...person(id, '(min-width: 900px) 440px, 260px')} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
+    {figure.looks.map((id, i) => <figure><Picture {...person(id, [57, 36, 22])} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
   </div>
 ) : 'look' in figure ? (
   <div class="stage room"><div class="set">
-    <div class="stack" style={`grid-template-rows:${figure.items.map(row).join(' ')}`}>{figure.items.map((id) => <Picture {...item(id, '(min-width: 900px) 220px, 110px')} loading="eager" />)}</div>
-    <Picture {...person(figure.look, '(min-width: 900px) 600px, 280px')} loading="eager" fetchpriority="high" />
+    <div class="stack" style={`grid-template-rows:${figure.items.map(row).join(' ')}`}>{figure.items.map((id) => <Picture {...item(id, [18, 18, 9], shareOf(id))} loading="eager" />)}</div>
+    <Picture {...person(figure.look, [72, 72, 36])} loading="eager" fetchpriority="high" />
   </div></div>
 ) : (
   <div class:list={['stage', 'items', { many: figure.items.length > MANY }]}>
-    {figure.items.map((id, i) => <figure><Picture {...item(id, '(min-width: 900px) 220px, 28vw')} class:list={{ small: shareOf(id) < .7 }} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
+    {figure.items.map((id, i) => <figure><Picture {...item(id, [24, figure.items.length > MANY ? 19 : 28, 14], fill(id))} class:list={{ small: small(id) }} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
   </div>
 )}
 

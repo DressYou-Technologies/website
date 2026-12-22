@@ -10,7 +10,7 @@ export const longSkirt: InfoPage = {
   copy: {
     en: {
       title: 'What to wear with a long skirt: 5 outfits · DressYou',
-      description: 'What to wear with a long skirt: which tops, shoes and coats work, by fabric and by season, with five outfits made from the same long black skirt.',
+      description: 'What to wear with a long skirt: which tops, shoes and coats work, by fabric and by season, with five outfits made from the same long navy skirt.',
       h1: 'What to wear with a long skirt',
       answer: 'Keep the top short, or tuck it in, so the skirt keeps its line. A shirt, a short jumper or a plain T-shirt all work. Then let the shoes set the tone: trainers for the day, loafers for work, boots when it is cold. Over it, wear a jacket that stops at the hips or a long coat.',
       captions: ['For work', 'For the weekend', 'When it is cold', 'For an evening out', 'For a day that starts cool'],
@@ -18,7 +18,7 @@ export const longSkirt: InfoPage = {
         { h: 'Five outfits, one skirt', body: [
           { facts: [
             ['For work', 'Blue striped shirt, tucked in, with black loafers'],
-            ['For the weekend', 'Rugby shirt, front tucked in, with canvas trainers'],
+            ['For the weekend', 'Rugby shirt, tucked in, with canvas trainers'],
             ['When it is cold', 'Green wool jumper with tall black boots, which close the gap under the skirt'],
             ['For an evening out', 'White T-shirt under a short leather jacket, with heeled sandals'],
             ['For a day that starts cool', 'Striped top, with a long trench coat left open'],
@@ -62,15 +62,15 @@ export const longSkirt: InfoPage = {
       description: 'Que porter avec une jupe longue : quels hauts, quelles chaussures et quel manteau, selon la matière et la saison, avec cinq tenues autour de la même jupe.',
       h1: 'Que porter avec une jupe longue',
       answer: 'Choisis un haut court, ou rentre-le, pour que la jupe garde sa ligne. Une chemise, un pull court ou un t-shirt uni conviennent. Les chaussures donnent le ton : baskets la journée, mocassins au travail, bottes quand il fait froid. Par-dessus, une veste qui s’arrête aux hanches ou un long manteau.',
-      captions: ['Au travail', 'Le week-end', 'Quand il fait froid', 'Pour sortir le soir', 'Quand la matinée est fraîche'],
+      captions: ['Au travail', 'Le week-end', 'Quand il fait froid', 'Pour sortir le soir', 'Par un matin frais'],
       sections: [
         { h: 'Cinq tenues, une jupe', body: [
           { facts: [
             ['Au travail', 'Chemise à rayures bleues rentrée, avec des mocassins noirs'],
-            ['Le week-end', 'Polo de rugby rentré devant, avec des baskets en toile'],
+            ['Le week-end', 'Polo de rugby rentré, avec des baskets en toile'],
             ['Quand il fait froid', 'Pull en laine vert, avec des bottes hautes noires qui couvrent la jambe sous la jupe'],
             ['Pour sortir le soir', 'T-shirt blanc sous un blouson court en cuir, avec des sandales à talons'],
-            ['Quand la matinée est fraîche', 'Marinière, avec un long trench ouvert'],
+            ['Par un matin frais', 'Marinière, avec un long trench ouvert'],
           ] },
         ] },
         { h: 'Quel haut, selon la matière', body: [

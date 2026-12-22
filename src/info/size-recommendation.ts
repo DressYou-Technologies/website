@@ -8,7 +8,7 @@ export const sizeRecommendation: InfoPage = {
   updated: '2026-12-22',
   picture: 'look-w-yellow',
   share: ['look-w-yellow', 'look-m-olivedenim', 'look-w-oliveblack', 'look-m-olivegrey'],
-  figure: { items: ['g-blue-rugby', 'g-green-coverall', 'g-navy-polo', 'g-denim-trucker', 'g-tan-cords', 'g-yellow-skirt'] },
+  figure: { items: ['g-rugby', 'g-denim-coat', 'g-camel-polo', 'g-short-trench', 'g-brown-cords', 'g-blue-skirt'] },
   copy: {
     en: {
       title: 'How to find your size when you shop online · DressYou',

@@ -2,7 +2,7 @@
 
 python3 -I generate.py <jobs.json> <outDir> [id ...]
 Each job: {"id", "prompt", "size", "quality", optional "refs": ids of earlier outputs to edit from,
-optional "background": "transparent" for a cutout, saved as .png, optional "model"}.
+optional "background": "transparent" for a cutout, optional "format": "png" for no compression at all, optional "model"}.
 """
 import base64
 import concurrent.futures
@@ -15,7 +15,7 @@ import uuid
 MODEL = "gpt-image-2.5-sunburst"
 HOST = "https://api.openai.com/v1/images"
 PARALLEL = 4
-TIMEOUT_SECONDS = 300
+TIMEOUT_SECONDS = 420   # quality "max" takes over a minute, more at busy hours
 KEY_FILE = pathlib.Path.home() / "Startup/DressYou/api/.env"
 
 
@@ -34,7 +34,7 @@ def post(path, body, content_type, key):
 
 
 def ext(job):
-    return "png" if job.get("background") == "transparent" else "jpg"
+    return "png" if job.get("background") == "transparent" else job.get("format", "jpg")
 
 
 def ref_file(out, ref):
@@ -44,8 +44,9 @@ def ref_file(out, ref):
 def run(job, out, key):
     model = job.get("model", MODEL)
     fields = {"model": model, "prompt": job["prompt"], "size": job["size"], "quality": job["quality"], "n": 1}
-    fields.update({"background": "transparent", "output_format": "png"} if ext(job) == "png"
-                  else {"output_format": "jpeg", "output_compression": 95})
+    fields.update({"output_format": "png"} if ext(job) == "png" else {"output_format": "jpeg", "output_compression": 95})
+    if job.get("background"):
+        fields["background"] = job["background"]
     if "refs" not in job:
         data = post("generations", json.dumps(fields).encode(), "application/json", key)
     else:

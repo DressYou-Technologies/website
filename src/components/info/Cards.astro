@@ -14,7 +14,7 @@ const several = ({ share }: InfoPage) => share.slice(0, share[0].startsWith('g-'
 <ul class:list={['cards', { wide }]} style={`--n:${wide ? 3 : pages.length}`}>
   {pages.map((page) => (
     <li><a href={localize(lang, page.path)}>
-      <Shot ids={wide ? several(page) : [page.picture]} lang={lang} sizes={wide ? '(min-width: 900px) 300px, 45vw' : '(min-width: 900px) 280px, 30vw'} named={false} />
+      <Shot ids={wide ? several(page) : [page.picture]} lang={lang} span={wide ? [90, 44, 30] : [22, 29, pages.length > 3 ? 22.5 : 15]} named={false} />
       <Heading>{typeset(page.copy[lang].h1, lang)}</Heading>
     </a></li>
   ))}

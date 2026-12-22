@@ -4,16 +4,16 @@ export const wedding: InfoPage = {
   path: '/guides/what-to-wear-to-a-wedding',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'look-w-magenta',
-  share: ['look-w-magenta', 'look-m-pinstripe', 'look-w-navyslip', 'look-w-crochet'],
-  figure: { looks: ['look-w-magenta', 'look-m-pinstripe', 'look-w-navyslip', 'look-w-crochet'] },
+  picture: 'look-w-cornflower',
+  share: ['look-w-cornflower', 'look-m-greysuit', 'look-w-fig', 'look-w-floral'],
+  figure: { looks: ['look-w-cornflower', 'look-m-greysuit', 'look-w-fig', 'look-w-floral'] },
   copy: {
     en: {
       title: 'What to wear to a wedding as a guest · DressYou',
       description: 'What to wear to a wedding as a guest: what each dress code means, what to leave to the couple, and how to choose for a church, a garden or the evening.',
       h1: 'What to wear to a wedding as a guest',
       answer: 'Start from the dress code on the invitation. If there is none, dress as for a cocktail party: a dress to the knee or longer, a dressy jumpsuit, or a dark suit. Leave white to the couple, choose shoes you can stand in for hours, and take a layer for the evening.',
-      captions: ['Midi dress and heels', 'Suit, no tie', 'Slip dress for the evening', 'Knit dress and boots, in winter'],
+      captions: ['Midi dress and heels', 'Suit, no tie', 'Long evening dress', 'In winter, with boots'],
       sections: [
         { h: 'What each dress code means', body: [
           { table: { caption: 'Wedding dress codes and what to wear', stack: true, head: ['On the invitation', 'What to wear'], rows: [
@@ -59,7 +59,7 @@ export const wedding: InfoPage = {
       description: 'Comment s’habiller pour un mariage quand on est invité : ce que veut dire chaque dress code, ce qu’on laisse aux mariés, et quoi choisir selon le lieu.',
       h1: 'Comment s’habiller pour un mariage',
       answer: 'Pars du dress code de l’invitation. S’il n’y en a pas, habille-toi comme pour un cocktail : une robe au genou ou plus longue, une combinaison habillée, ou un costume sombre. Laisse le blanc aux mariés, choisis des chaussures dans lesquelles tu tiens des heures, et prends une veste pour le soir.',
-      captions: ['Robe mi-longue et talons', 'Costume, sans cravate', 'Robe nuisette pour le soir', 'Robe en maille et bottes, en hiver'],
+      captions: ['Robe midi et talons', 'Costume, sans cravate', 'Robe longue pour le soir', 'En hiver, en bottes'],
       sections: [
         { h: 'Ce que veut dire chaque dress code', body: [
           { table: { caption: 'Les dress codes de mariage et quoi porter', stack: true, head: ['Sur l’invitation', 'Quoi porter'], rows: [

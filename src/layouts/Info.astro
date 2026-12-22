@@ -6,9 +6,9 @@ import Finale from '../components/Finale.astro';
 import GetDialog from '../components/GetDialog.astro';
 import Header from '../components/Header.astro';
 import Blocks from '../components/info/Blocks.astro';
-import Cards from '../components/info/Cards.astro';
 import Closing from '../components/info/Closing.astro';
 import Figure from '../components/info/Figure.astro';
+import Next from '../components/info/Next.astro';
 import Opening from '../components/info/Opening.astro';
 import Rich from '../components/info/Rich.astro';
 import { localize, type Lang } from '../i18n/lang';
@@ -56,10 +56,7 @@ const words = (text: string) => plain(text, lang);
         <div class="faq">{copy.faq.map(([question, answer]) => <div><h3><Rich text={question} lang={lang} /></h3><p><Rich text={answer} lang={lang} /></p></div>)}</div>
       </section>
     </article>
-    <section class:list={['next', related.length > 3 ? 'across' : 'halves']}>
-      <div><h2>{guide ? t.moreGuides : t.moreFeatures}</h2>{guide && <a href={localize(lang, '/guides')}>{t.all}</a>}</div>
-      <Cards pages={related} lang={lang} heading="h3" />
-    </section>
+    <Next pages={related} lang={lang} title={guide ? t.moreGuides : t.moreFeatures} all={guide ? { href: localize(lang, '/guides'), label: t.all } : undefined} />
     <Closing lang={lang} />
   </main>
   <Finale lang={lang} path={page.path} />
@@ -76,20 +73,11 @@ const words = (text: string) => plain(text, lang);
   .up svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   @media (hover: hover) { .up:hover { color: var(--ink); } }
 
-  /* Each section starts under a rule: its title on the page's edge, its words on the middle line. */
-  .body { padding-top: clamp(48px, 6vw, 96px); font-size: 1.0625rem; line-height: 1.6; }
-  .body section, .next { padding-block: clamp(24px, 2.4vw, 36px) clamp(40px, 5vw, 80px); border-top: var(--line); }
-  .body h2, .next h2 { margin-bottom: 20px; }
-  @media (min-width: 900px) { .halves > h2, .next h2 { margin-bottom: 0; } }
   .across { --between: var(--gap); }
-  .across h2 { margin-bottom: clamp(24px, 2.6vw, 40px); }
-  .body :global(a) { text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
-  @media (hover: hover) { .body :global(a:hover) { text-decoration-color: currentColor; } }
+  .across h2 { margin-bottom: var(--under); }
   .faq > div { padding: 18px 0; border-top: var(--line); }
   .faq > div:first-child { padding-top: 0; border-top: 0; }
   .faq > div:last-child { padding-bottom: 0; }
   .faq h3 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.45; }
   .faq p { margin: 0; max-width: 44rem; color: rgba(10,10,11,.76); }
-
-  .next a { display: inline-block; padding-block: 10px; font-weight: 600; text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
 </style>

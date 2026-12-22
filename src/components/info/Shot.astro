@@ -3,15 +3,18 @@ import { Picture } from 'astro:assets';
 import type { ImageId } from '../../data/site';
 import type { Lang } from '../../i18n/lang';
 import { ALT } from '../../info/alt';
-import { image, shareOf } from '../../lib/image';
+import { served, shareOf, type Span } from '../../lib/image';
 
 // A small picture on the studio ground: people standing side by side, or items laid out in columns of two. `named` is false
-// where the words beside it already say what it shows.
-interface Props { ids: ImageId[]; lang: Lang; sizes: string; named?: boolean }
-const { ids, lang, sizes, named = true } = Astro.props;
+// where the words beside it already say what it shows, `span` its own width.
+interface Props { ids: ImageId[]; lang: Lang; span: Span; named?: boolean }
+const { ids, lang, span, named = true } = Astro.props;
 const PAIR = 2, people = !ids[0].startsWith('g-');
 const columns = Array.from({ length: Math.ceil(ids.length / PAIR) }, (_, i) => ids.slice(i * PAIR, (i + 1) * PAIR));
-const picture = (id: ImageId) => ({ src: image(id), formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [160, 320, 480, 720], sizes, alt: named ? ALT[id][lang] : '', loading: 'lazy' as const });
+// How much of the ground's width a person takes, alone or beside others, and an item, in one column, two or three.
+const PERSON = [.84, .54], COLUMN = [.8, .37, .21];
+const share = (id: ImageId) => (people ? PERSON[Math.min(ids.length, PAIR) - 1] : COLUMN[columns.length - 1] * shareOf(id));
+const picture = (id: ImageId) => ({ ...served(id, span, share(id)), alt: named ? ALT[id][lang] : '', loading: 'lazy' as const });
 ---
 {people ? (
   <div class="shot people">{ids.map((id) => <Picture {...picture(id)} />)}</div>

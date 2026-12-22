@@ -8,7 +8,7 @@ import { GUIDES, PAGES } from '../src/info/index.ts';
 import { slug } from '../src/info/text.ts';
 
 // The night of the home page, and the flat ground the information pages' pictures stand on (--studio in tokens.css).
-const WIDTH = 1200, HEIGHT = 630, NIGHT = '#0a0a0b', STUDIO = '#f0f0ee', QUALITY = 86;
+const WIDTH = 1200, HEIGHT = 630, NIGHT = '#0a0a0b', STUDIO = '#f0f0ee', JPEG = { quality: 90, chromaSubsampling: '4:4:4' };
 const canvas = (background) => sharp({ create: { width: WIDTH, height: HEIGHT, channels: 3, background } });
 const master = (id) => `src/assets/people/${id}.jpg`;
 const tile = (id, width, height, radius) => sharp(master(id)).resize(width, height, { fit: 'cover', position: 'top' })
@@ -22,7 +22,7 @@ async function home() {
   const logo = await sharp('src/assets/brand/logo-white.png').resize({ width: LOGO_W }).toBuffer();
   const { height } = await sharp(logo).metadata();
   await canvas(NIGHT).composite([...tiles, { input: logo, left: (WIDTH - LOGO_W) / 2, top: Math.round(TOP + TILE_H + (HEIGHT - TOP - TILE_H - height) / 2) }])
-    .jpeg({ quality: QUALITY }).toFile('public/og-image.jpg');
+    .jpeg(JPEG).toFile('public/og-image.jpg');
 }
 
 // Each picture has the same share of the width: a person at the image's whole height, an item with room around it.
@@ -34,7 +34,7 @@ async function looks(file, ids) {
     const input = await sharp(`src/assets/garments/${id}.webp`).resize(width - 2 * ITEM_ROOM, ITEM_HEIGHT, { fit: 'contain', background: 'transparent' }).png().toBuffer();
     return { input, left: left + ITEM_ROOM, top: (HEIGHT - ITEM_HEIGHT) / 2 };
   }));
-  await canvas(STUDIO).composite(tiles).jpeg({ quality: QUALITY }).toFile(`public/og/${file}.jpg`);
+  await canvas(STUDIO).composite(tiles).jpeg(JPEG).toFile(`public/og/${file}.jpg`);
 }
 
 await mkdir('public/og', { recursive: true });

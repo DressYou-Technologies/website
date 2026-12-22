@@ -44,7 +44,8 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - `/` opens in the browser's language (`vercel.json`). The footer, never the header, lists every language (`LANGS`, `LANG_NAMES` in
   `src/i18n/lang.ts`).
 - A section on a dark ground says so with `data-tone="dark"`: the header reads it to choose its colours (`src/scripts/chrome.ts`).
-- The information pages are white and stand on two vertical lines, the page's edge and its middle (`src/styles/info.css`).
+- The information pages, the support page and the legal ones are white, with no dark block, and stand on two vertical lines,
+  the page's edge and its middle (`src/styles/info.css`).
 
 ## Assets
 

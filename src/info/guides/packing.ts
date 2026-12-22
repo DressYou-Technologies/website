@@ -5,10 +5,10 @@ export const packing: InfoPage = {
   published: '2026-12-22',
   updated: '2026-12-22',
   picture: 'look-w-suede',
-  share: ['g-navy-mac', 'g-green-jumper', 'g-tuxedo-stripe', 'g-tan-cords', 'g-black-pleated', 'g-canvas-trainers'],
+  share: ['g-navy-raincoat', 'g-green-jumper', 'g-striped-shirt', 'g-brown-cords', 'g-blue-jeans', 'g-canvas-trainers'],
   figure: { items: [
-    'g-breton', 'g-pocket-tee', 'g-tuxedo-stripe', 'g-navy-polo', 'g-washed-jeans', 'g-tan-cords',
-    'g-black-pleated', 'g-green-jumper', 'g-suede-jacket', 'g-navy-mac', 'g-canvas-trainers', 'g-penny-loafers',
+    'g-striped-top', 'g-pocket-tee', 'g-striped-shirt', 'g-navy-polo', 'g-blue-jeans', 'g-brown-cords',
+    'g-black-trousers', 'g-green-jumper', 'g-suede-jacket', 'g-navy-raincoat', 'g-canvas-trainers', 'g-patent-loafers',
   ] },
   copy: {
     en: {
@@ -20,7 +20,7 @@ export const packing: InfoPage = {
         { h: 'The list', body: [
           { facts: [
             ['Four tops', 'Long-sleeved striped top, light blue T-shirt, blue striped shirt, navy knit polo'],
-            ['Three bottoms', 'Blue jeans, tan corduroy trousers, black trousers'],
+            ['Three bottoms', 'Blue jeans, brown corduroy trousers, black trousers'],
             ['Three layers', 'Green jumper, suede jacket, navy raincoat'],
             ['Two pairs of shoes', 'Canvas trainers to walk in, loafers for the evening'],
             ['The rest', 'Underwear and socks for each day, something to sleep in, a swimsuit if there is water'],
@@ -28,15 +28,15 @@ export const packing: InfoPage = {
         ] },
         { h: 'Why it makes twelve outfits', body: [
           'Each of the four tops goes with each of the three bottoms: 4 times 3 is 12. The layers and the shoes come on top, so you never wear the same thing twice.',
-          'Colour does the work. Navy, light blue, tan, green and black all go together, so no item waits for the only other one it matches. If you want a stronger colour, bring it in one item, such as a shirt, that still goes with all three bottoms.',
+          'Colour does the work. Navy, light blue, brown, green and black all go together, so no item waits for the only other one it matches. If you want a stronger colour, bring it in one item, such as a shirt, that still goes with all three bottoms.',
         ] },
         { h: 'Seven days, seven outfits', body: [
           { table: { caption: 'One outfit a day from the same twelve items', stack: true, head: ['Day', 'Outfit'], rows: [
             ['Day 1, on the way', 'Striped top, green jumper, blue jeans, navy raincoat, canvas trainers'],
-            ['Day 2', 'Blue striped shirt, tan trousers, loafers'],
+            ['Day 2', 'Blue striped shirt, brown trousers, loafers'],
             ['Day 3', 'Light blue T-shirt, black trousers, suede jacket, canvas trainers'],
             ['Day 4', 'Navy knit polo, blue jeans, loafers'],
-            ['Day 5', 'Striped top, tan trousers, suede jacket, canvas trainers'],
+            ['Day 5', 'Striped top, brown trousers, suede jacket, canvas trainers'],
             ['Day 6, dinner out', 'Blue striped shirt, black trousers, loafers'],
             ['Day 7, on the way back', 'Light blue T-shirt, green jumper, blue jeans, navy raincoat, canvas trainers'],
           ] } },
@@ -77,7 +77,7 @@ export const packing: InfoPage = {
         { h: 'La liste', body: [
           { facts: [
             ['Quatre hauts', 'Marinière à manches longues, t-shirt bleu clair, chemise à rayures bleues, polo en maille bleu marine'],
-            ['Trois bas', 'Jean bleu, pantalon en velours camel, pantalon noir'],
+            ['Trois bas', 'Jean bleu, pantalon en velours marron, pantalon noir'],
             ['Trois couches', 'Pull vert, blouson en daim, imperméable bleu marine'],
             ['Deux paires de chaussures', 'Des baskets en toile pour marcher, des mocassins pour le soir'],
             ['Le reste', 'Des sous-vêtements et des chaussettes pour chaque jour, de quoi dormir, un maillot s’il y a de l’eau'],
@@ -85,15 +85,15 @@ export const packing: InfoPage = {
         ] },
         { h: 'Pourquoi ça fait douze tenues', body: [
           'Chacun des quatre hauts va avec chacun des trois bas : 4 fois 3 font 12. Les couches et les chaussures s’ajoutent, alors tu ne portes jamais deux fois la même chose.',
-          'C’est la couleur qui fait le travail. Bleu marine, bleu clair, camel, vert et noir vont tous ensemble, donc aucun vêtement n’attend le seul autre qui lui va. Si tu veux une couleur plus vive, mets-la dans un seul vêtement, comme une chemise, qui va quand même avec les trois bas.',
+          'C’est la couleur qui fait le travail. Bleu marine, bleu clair, marron, vert et noir vont tous ensemble, donc aucun vêtement n’attend le seul autre qui lui va. Si tu veux une couleur plus vive, mets-la dans un seul vêtement, comme une chemise, qui va quand même avec les trois bas.',
         ] },
         { h: 'Sept jours, sept tenues', body: [
           { table: { caption: 'Une tenue par jour avec les douze mêmes vêtements', stack: true, head: ['Jour', 'Tenue'], rows: [
             ['Jour 1, en route', 'Marinière, pull vert, jean bleu, imperméable bleu marine, baskets en toile'],
-            ['Jour 2', 'Chemise à rayures bleues, pantalon camel, mocassins'],
+            ['Jour 2', 'Chemise à rayures bleues, pantalon marron, mocassins'],
             ['Jour 3', 'T-shirt bleu clair, pantalon noir, blouson en daim, baskets en toile'],
             ['Jour 4', 'Polo en maille bleu marine, jean bleu, mocassins'],
-            ['Jour 5', 'Marinière, pantalon camel, blouson en daim, baskets en toile'],
+            ['Jour 5', 'Marinière, pantalon marron, blouson en daim, baskets en toile'],
             ['Jour 6, dîner dehors', 'Chemise à rayures bleues, pantalon noir, mocassins'],
             ['Jour 7, retour', 'T-shirt bleu clair, pull vert, jean bleu, imperméable bleu marine, baskets en toile'],
           ] } },

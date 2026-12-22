@@ -4,9 +4,9 @@ export const interview: InfoPage = {
   path: '/guides/what-to-wear-to-a-job-interview',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'look-m-herringbone',
-  share: ['look-w-blazer', 'look-m-herringbone', 'look-w-cordblazer', 'look-m-lime'],
-  figure: { looks: ['look-w-blazer', 'look-m-herringbone', 'look-w-cordblazer', 'look-m-lime'] },
+  picture: 'look-m-navysuit',
+  share: ['look-w-blazer', 'look-m-navysuit', 'look-w-camelblazer', 'look-m-embroidered'],
+  figure: { looks: ['look-w-blazer', 'look-m-navysuit', 'look-w-camelblazer', 'look-m-embroidered'] },
   copy: {
     en: {
       title: 'What to wear to a job interview · DressYou',
@@ -54,7 +54,7 @@ export const interview: InfoPage = {
       description: 'Comment s’habiller pour un entretien d’embauche dans un bureau, une banque, une start-up, une boutique ou en visio. Une règle, un tableau et quoi vérifier avant.',
       h1: 'Comment s’habiller pour un entretien',
       answer: 'Habille-toi un cran au-dessus des personnes qui y travaillent un jour normal. Dans la plupart des bureaux, ça donne une chemise ou une maille fine, un pantalon habillé ou une jupe, et des chaussures propres. Dans une banque ou un cabinet d’avocats, mets un costume ou un tailleur. Dans une start-up, un jean brut avec un blazer convient.',
-      captions: ['La plupart des bureaux', 'La plupart des bureaux, sans cravate', 'Une start-up, version habillée', 'Métiers créatifs'],
+      captions: ['La plupart des bureaux', 'Au bureau, sans cravate', 'Start-up, version chic', 'Métiers créatifs'],
       sections: [
         { h: 'Quoi porter selon le métier', body: [
           { table: { caption: 'Tenues d’entretien selon le métier', stack: true, head: ['Le métier', 'Quoi porter'], rows: [

@@ -161,7 +161,7 @@ const en = {
     says: { ok: 'check your inbox to confirm.', email: 'this email looks invalid.', closed: 'sign-ups open soon.', failed: 'something went wrong. try again.' },
     appReady: 'get the app.',
   },
-  doc: { updated: 'Last updated' },
+  doc: { updated: 'Last updated', contents: 'Contents' },
   skip: 'skip to content',
   notFound: { title: 'This page does not exist.', text: 'The link may be old.', home: 'Go to the home page' },
   // Where the verification mail lands (src/lib/auth.ts). In the app's words where it has them
@@ -305,7 +305,7 @@ const fr: Copy = {
     says: { ok: 'confirme depuis ta boîte mail.', email: 'adresse e-mail invalide.', closed: 'les inscriptions ouvrent bientôt.', failed: 'une erreur est survenue. réessaie.' },
     appReady: 'télécharger l’app.',
   },
-  doc: { updated: 'Mis à jour le' },
+  doc: { updated: 'Mis à jour le', contents: 'Sommaire' },
   skip: 'aller au contenu',
   notFound: { title: 'Cette page n’existe pas.', text: 'Le lien est peut-être ancien.', home: 'Aller à l’accueil' },
   verified: {

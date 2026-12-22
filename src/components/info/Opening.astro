@@ -2,16 +2,17 @@
 import { typeset } from '../../info/text';
 import type { Lang } from '../../i18n/lang';
 
-// The first screen of an information page: its title, what it answers, and its picture. The picture stands beside the
-// words, or goes across the page under them and takes the height the screen has left. A list of cards has its own height.
-interface Props { title: string; lang: Lang; picture: 'beside' | 'across' | 'list' }
+// The first screen of an information page: its title, what it answers, and its picture if it has one. The picture stands
+// beside the words, or goes across the page under them and takes the height the screen has left. A list of cards has its
+// own height.
+interface Props { title: string; lang: Lang; picture?: 'beside' | 'across' | 'list' }
 const { title, lang, picture } = Astro.props;
 ---
 <section class:list={['opening halves', picture]}>
   <slot name="up" />
   <h1>{typeset(title, lang)}</h1>
   <div class="lead"><slot /></div>
-  <div class="picture"><slot name="picture" /></div>
+  {picture && <div class="picture"><slot name="picture" /></div>}
 </section>
 
 <style>

@@ -518,7 +518,15 @@ test('every dark section says so, for the phone header to take colours that read
     }
     // The bento's cards stay dark while the ground around them turns white (motion/more.ts).
     assert.equal((home[lang].match(/<article class="card [^>]*data-tone="dark"/g) ?? []).length, 3, `${lang}: the bento's cards`);
-    assert.match(await read(fileOf(lang, '/legal')), /<section class="band"[^>]*data-tone="dark"/, `${lang}: the legal page's band`);
+  }
+});
+
+// Founder, 2026-12-22: "the support would need modification too. especially the huge block".
+test('the support and legal pages are white from the header to the footer', async () => {
+  for (const lang of LANGS) for (const path of ['/support', '/legal', '/privacy', '/legal/privacy', '/legal/terms']) {
+    const main = (await read(fileOf(lang, path))).match(/<main[\s\S]*<\/main>/)[0];
+    assert.doesNotMatch(main, /data-tone="dark"/, `${lang} ${path}: a dark block`);
+    assert.match(main, /<h1[^>]*>/, `${lang} ${path}: no title`);
   }
 });
 

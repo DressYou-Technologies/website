@@ -6,8 +6,8 @@ export const digitalWardrobe: InfoPage = {
   updated: '2026-12-22',
   picture: 'look-m-plaid',
   share: ['look-m-plaid', 'look-w-olivenavy', 'look-m-rugby', 'look-w-blazer'],
-  figure: { items: ['g-plaid-overshirt', 'g-pocket-tee', 'g-double-knee', 'g-suede-boots'], look: 'look-m-plaid' },
-  steps: [['g-black-tee', 'g-suede-boots', 'g-double-knee'], ['g-plaid-overshirt'], ['g-plaid-overshirt', 'g-pocket-tee', 'g-double-knee', 'g-suede-boots'], ['look-m-plaid']],
+  figure: { items: ['g-plaid-overshirt', 'g-grey-tee', 'g-cream-cords', 'g-suede-boots'], look: 'look-m-plaid' },
+  steps: [['g-grey-tee', 'g-suede-boots', 'g-cream-cords'], ['g-plaid-overshirt'], ['g-plaid-overshirt', 'g-grey-tee', 'g-cream-cords', 'g-suede-boots'], ['look-m-plaid']],
   copy: {
     en: {
       title: 'Digital wardrobe: make outfits with what you own · DressYou',

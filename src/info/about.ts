@@ -8,9 +8,9 @@ export const about: InfoPage = {
   path: '/about',
   published: '2026-12-22',
   updated: '2026-12-22',
-  picture: 'look-w-magenta',
-  share: ['look-w-magenta', 'look-m-plaid', 'look-w-cordtrench', 'look-m-lime', 'look-w-cable'],
-  figure: { looks: ['look-w-magenta', 'look-m-plaid', 'look-w-cordtrench', 'look-m-lime', 'look-w-cable'] },
+  picture: 'look-w-cornflower',
+  share: ['look-w-cornflower', 'look-m-plaid', 'look-w-trench', 'look-m-embroidered', 'look-w-cardigan'],
+  figure: { looks: ['look-w-cornflower', 'look-m-plaid', 'look-w-trench', 'look-m-embroidered', 'look-w-cardigan'] },
   copy: {
     en: {
       title: 'What is DressYou? The fashion app and the company',
