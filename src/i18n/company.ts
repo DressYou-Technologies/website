@@ -6,6 +6,10 @@ import type { Lang } from './lang';
 
 const S = ' '; // French puts a no-break space before : ? !
 
+// The team page is off for now (founder, 2026-12-22): it is not built, and nothing links or lists it. `true` brings it back
+// whole, with the open roles.
+export const TEAM_ONLINE: boolean = false;
+
 export const TEAM_KEYS = ['engineering', 'product', 'marketing', 'design', 'operations'] as const;
 export type TeamKey = (typeof TEAM_KEYS)[number];
 
@@ -123,11 +127,12 @@ export const TEAM_COPY: Record<Lang, TeamCopy> = {
   },
 };
 
-export const openIn = (lang: Lang, team: TeamKey) => TEAM_COPY[lang].jobs[team].filter((role) => role.slug in OPEN);
+export const openIn = (lang: Lang, team: TeamKey) => TEAM_COPY[lang].jobs[team].filter((role) => TEAM_ONLINE && role.slug in OPEN);
 // Every open role with its team, in the teams' order. Each has a page of its own (components/company/Role.astro).
 export const rolesOf = (lang: Lang) => TEAM_KEYS.flatMap((team) => openIn(lang, team).map((role) => ({ team, role })));
 export const rolePath = (role: Role) => `/team/${role.slug}`;
 export const ROLE_PATHS = rolesOf('en').map(({ role }) => rolePath(role));
+export const TEAM_PATHS = TEAM_ONLINE ? ['/team', ...ROLE_PATHS] : [];
 
 // The manifesto: an article in chapters. Document pages keep their capitals.
 export interface Chapter { id: string; title: string; kicker: string; lead: string; body: string[] }
@@ -169,7 +174,7 @@ export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
       { after: 'identity', fx: 'strings', label: 'strings that ring as the pointer crosses them', caption: 'style works like music. run your pointer across.' },
     ],
     silk: 'black silk in long folds under a moving light', you: 'you',
-    closing: { eyebrow: 'in short', title: 'This is DressYou.', lines: ['A place where you see before you buy, buy less and better, and find your style and your people along the way.', 'If it sounds like something that should exist, come build it with us.'], sign: 'The DressYou team', join: HIRING ? 'join the team →' : 'meet the team →' },
+    closing: { eyebrow: 'in short', title: 'This is DressYou.', lines: ['A place where you see before you buy, buy less and better, and find your style and your people along the way.', `If it sounds like something that should exist, ${TEAM_ONLINE ? 'come build it with us' : 'join the waitlist'}.`], sign: 'The DressYou team', join: HIRING ? 'join the team →' : 'meet the team →' },
   },
   fr: {
     meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: `Pourquoi on construit DressYou${S}: on achète encore des vêtements comme si on lisait à leur sujet. Six courts chapitres sur les retours, le goût, les gens et le style.` },
@@ -198,6 +203,6 @@ export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
       { after: 'identity', fx: 'strings', label: 'des cordes qui vibrent quand le pointeur les traverse', caption: 'le style marche comme la musique. passe ton pointeur dessus.' },
     ],
     silk: 'de la soie noire en longs plis sous une lumière qui bouge', you: 'toi',
-    closing: { eyebrow: 'en bref', title: 'Voilà DressYou.', lines: ['Un endroit où tu vois avant d’acheter, où tu achètes moins et mieux, et où tu trouves ton style et les tiens en chemin.', 'Si ça te semble devoir exister, viens le construire avec nous.'], sign: 'L’équipe DressYou', join: HIRING ? 'rejoindre l’équipe →' : 'voir l’équipe →' },
+    closing: { eyebrow: 'en bref', title: 'Voilà DressYou.', lines: ['Un endroit où tu vois avant d’acheter, où tu achètes moins et mieux, et où tu trouves ton style et les tiens en chemin.', `Si ça te semble devoir exister, ${TEAM_ONLINE ? 'viens le construire avec nous' : 'rejoins la liste d’attente'}.`], sign: 'L’équipe DressYou', join: HIRING ? 'rejoindre l’équipe →' : 'voir l’équipe →' },
   },
 };

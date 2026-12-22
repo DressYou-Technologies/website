@@ -1,9 +1,9 @@
 import { SITE } from '../data/site';
 import { LANGS, localize } from '../i18n/lang';
-import { ROLE_PATHS } from '../i18n/company';
+import { TEAM_PATHS } from '../i18n/company';
 
 // Every indexable page, in both languages, each listing its alternates (Google's hreflang sitemap form).
-export const PAGES = ['/', '/manifesto', '/team', ...ROLE_PATHS, '/support', '/legal', '/privacy'];
+export const PAGES = ['/', '/manifesto', ...TEAM_PATHS, '/support', '/legal', '/privacy'];
 
 export function GET(): Response {
   const href = (lang: (typeof LANGS)[number], path: string) => `${SITE.url}${localize(lang, path)}`;

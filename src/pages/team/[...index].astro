@@ -1,0 +1,8 @@
+---
+import Team from '../../components/company/Team.astro';
+import { TEAM_ONLINE } from '../../i18n/company';
+
+// Only the team page itself: a dynamic route, so that it can stay unbuilt.
+export const getStaticPaths = () => (TEAM_ONLINE ? [{ params: { index: undefined } }] : []);
+---
+<Team lang="en" />

@@ -20,7 +20,6 @@ One photo makes your digital twin, and you try on clothes from any online shop, 
 - [Home](https://dressyouapp.com/)
 - [Accueil](https://dressyouapp.com/fr)
 - [Manifesto](https://dressyouapp.com/manifesto), [Manifeste](https://dressyouapp.com/fr/manifesto)
-- [Team](https://dressyouapp.com/team), [Équipe](https://dressyouapp.com/fr/team)
 - [Legal notice](https://dressyouapp.com/legal), [Mentions légales](https://dressyouapp.com/fr/legal)
 - [Privacy](https://dressyouapp.com/privacy), [Confidentialité](https://dressyouapp.com/fr/privacy)
 - [Support](https://dressyouapp.com/support), [Assistance](https://dressyouapp.com/fr/support)

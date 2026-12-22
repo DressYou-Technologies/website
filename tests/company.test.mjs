@@ -1,27 +1,28 @@
 import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { MANIFESTO_COPY, OPEN, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, rolePath, rolesOf } from '../src/i18n/company.ts';
+import { MANIFESTO_COPY, OPEN, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
 // The company pages (founder, 2026-12-20): a team page with five teams and their open roles, and a manifesto, under the
 // home page's header and in its lettering (founder, 2026-12-22). Runs over the built site: `npm run build` first.
+// The team page is off for now (founder, 2026-12-22): the tests that read it wait for TEAM_ONLINE.
 const DIST = new URL('../dist/', import.meta.url);
 const PUBLIC = new URL('../public/', import.meta.url);
 const fileOf = (lang, path) => `${localize(lang, path).slice(1)}.html`;
 const leaves = (o) => (typeof o === 'string' ? [o] : Object.values(o).flatMap(leaves));
 
 // The language follows the browser, and only the footer's list links another one's pages (tests/language.test.mjs).
-test('the team page, the manifesto and the role pages are built in each language, and link only pages in theirs', async () => {
+test('the company pages are built in each language, and link only pages in theirs', async () => {
   const home = Object.fromEntries(await Promise.all(LANGS.map(async (lang) => [lang, await readFile(new URL(lang === 'en' ? 'index.html' : `${lang}.html`, DIST), 'utf8')])));
   const headerOf = (page) => page.match(/<header class="top"[\s\S]*?<\/header>/)?.[0];
-  for (const lang of LANGS) for (const path of ['/team', '/manifesto', ...ROLE_PATHS]) {
+  for (const lang of LANGS) for (const path of ['/manifesto', ...TEAM_PATHS]) {
     const page = await readFile(new URL(fileOf(lang, path), DIST), 'utf8');
     assert.match(page, new RegExp(`<html lang="${lang}"`), `${lang} ${path}`);
     assert.equal(headerOf(page), headerOf(home[lang]), `${lang} ${path}: the header is not the home page's`);
     assert.match(page, /<dialog[^>]*id="get-app"/, `${lang} ${path}: the header's button opens nothing`);
     const footer = page.match(/<footer class="finale"[\s\S]*?<\/footer>/)?.[0] ?? '';
-    for (const to of ['/', '/manifesto', '/team', '/support']) assert.ok((headerOf(page) + footer).includes(`href="${localize(lang, to)}"`), `${lang} ${path}: neither the header nor the footer links ${to}`);
+    for (const to of ['/', '/manifesto', '/support', ...(TEAM_ONLINE ? ['/team'] : [])]) assert.ok((headerOf(page) + footer).includes(`href="${localize(lang, to)}"`), `${lang} ${path}: neither the header nor the footer links ${to}`);
     const links = [...page.replace(/<details class="langs"[\s\S]*?<\/details>/, '').matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)].map((m) => m[1]);
     for (const href of links) assert.equal(/^\/fr(\/|$|#|\?)/.test(href), lang === 'fr', `${lang} ${path} links ${href}`);
   }
@@ -29,7 +30,7 @@ test('the team page, the manifesto and the role pages are built in each language
 
 // A role has a page of its own for people, job boards and Google's job search, which reads its JobPosting: the fields it
 // asks for, and only words the page shows.
-test('every open role has a page that says what its job posting says, linked from the team page', async () => {
+test('every open role has a page that says what its job posting says, linked from the team page', { skip: !TEAM_ONLINE }, async () => {
   for (const lang of LANGS) {
     const team = await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8');
     for (const { role } of rolesOf(lang)) {
@@ -49,7 +50,7 @@ test('every open role has a page that says what its job posting says, linked fro
   }
 });
 
-test('every team has its words in each language, and a card links its view', async () => {
+test('every team has its words in each language, and a card links its view', { skip: !TEAM_ONLINE }, async () => {
   for (const lang of LANGS) {
     const page = await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8');
     for (const key of TEAM_KEYS) {
@@ -67,12 +68,13 @@ test('only the roles listed as open are online', async () => {
   const built = (await readdir(DIST, { recursive: true })).filter((f) => /(^|\/)team\/[^/]+\.html$/.test(f)).sort();
   assert.deepEqual(built, LANGS.flatMap((lang) => ROLE_PATHS.map((path) => fileOf(lang, path))).sort());
   if (ROLE_PATHS.length) return;
+  const offered = TEAM_ONLINE ? /JobPosting|\/team\/|open roles|postes ouverts/i : /JobPosting|\/team\b|open roles|postes ouverts/i;
   for (const file of (await readdir(DIST, { recursive: true })).filter((f) => /\.(html|txt|xml)$/.test(f))) {
     // The words the page's scripts hold are not shown.
     const page = (await readFile(new URL(file, DIST), 'utf8')).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ');
-    assert.doesNotMatch(page, /JobPosting|\/team\/|open roles|postes ouverts/i, `${file} offers a role`);
+    assert.doesNotMatch(page, offered, `${file} offers a role${TEAM_ONLINE ? '' : ' or leads to the team page'}`);
   }
-  for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
+  if (TEAM_ONLINE) for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
 });
 
 // The pictures are loaded by the scripts, so the build cannot check them: every one the pages ask for must be served.
