@@ -14,7 +14,7 @@ DressYou is for people aged 18 or over, in the countries where it is offered: Fr
 
 ## 3. Your account
 
-You can make your digital twin and add pieces before creating an account. What you make is deleted 7 days after you start, unless you create your account. You sign in with your email address and a password, or with Sign in with Apple, and you can add passkeys and two-step verification. Use only your own account and keep its sign-in methods secure. In the app you can see where you are signed in, sign out a device or a linked browser, and sign out everywhere else. If you think someone else has used your account, tell DressYou at support@dressyouapp.com.
+You can make your digital twin and add pieces before creating an account. What you make is deleted 7 days after you start, unless you create your account. You sign in with your email address and a password, or with Sign in with Apple. Use only your own account and keep its sign-in methods secure. In the app you can see where you are signed in, sign out a device or a linked browser, and sign out everywhere else. If you think someone else has used your account, tell DressYou at support@dressyouapp.com.
 
 ## 4. Body capture and your digital twin
 
