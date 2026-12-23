@@ -1,10 +1,9 @@
-// The manifesto's motion. The jacket's three states follow each other in CSS alone (manifesto.css); this writes its words,
-// lights each lead as it is read, turns the outfits, and starts the pictures drawn live when they come near.
+// The manifesto's motion, at its opening and its end only. The jacket's three states follow each other in CSS alone
+// (manifesto.css); this writes its words, and starts the silk when it comes near.
 import { pageLinks, riseOnView } from './motion.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const one = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
-const clamp = (x) => Math.min(1, Math.max(0, x));
 
 riseOnView();
 pageLinks();
@@ -26,40 +25,11 @@ if (!reduce) setTimeout(() => {
   addEventListener('scroll', () => hint.cancel(), { once: true, passive: true });
 }, 3200);
 
-// A lead lights up word by word as it climbs the screen.
-const leads = reduce ? [] : all('.lead').map((lead) => {
-  const spans = lead.textContent.trim().split(/ /).map((word) => { const span = document.createElement('span'); span.textContent = word; return span; });
-  lead.replaceChildren(...spans.flatMap((span, i) => (i ? [' ', span] : [span])));
-  return { lead, spans, lit: -1 };
-});
-function read() {
-  for (const it of leads) {
-    const { top, height } = it.lead.getBoundingClientRect(), h = innerHeight;
-    if (top > h * 1.2 && it.lit === 0) continue;
-    const lit = Math.round(clamp((h * .86 - top) / (h * .3 + height)) * it.spans.length);
-    if (lit === it.lit) continue;
-    it.lit = lit; it.spans.forEach((span, i) => span.classList.toggle('lit', i < lit));
-  }
-}
-
-// The same person in six outfits: each rises over the last as the picture crosses the screen.
-const looks = one('.looks'), outfits = all('.looks picture');
-function turn() {
-  const { top, height } = looks.getBoundingClientRect(), h = innerHeight;
-  const seen = reduce ? outfits.length - 1 : Math.floor(clamp((h * .5 - top) / (height * .92)) * (outfits.length - .01));
-  outfits.forEach((outfit, i) => outfit.classList.toggle('on', i <= seen));
-}
-
-const update = () => {
+if (!reduce) addEventListener('scroll', () => {
   if (scrollY < innerHeight * 2) threads.forEach((thread, i) => { thread.style.translate = `${(i ? 1 : -1) * scrollY * .12}px`; });
-  read(); turn();
-};
-if (!reduce) addEventListener('scroll', update, { passive: true });
-addEventListener('resize', update);
-update();
+}, { passive: true });
 
-// Once each, when it is reached.
-const near = (el, run, margin) => new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); run(el); } }, { rootMargin: margin }).observe(el);
-near(one('.five'), (el) => el.classList.add('in'), '0px 0px -25% 0px');
-near(one('.sea'), async (el) => (await import('./sea.js')).sea(el), '100% 0px');
-near(one('.silk'), async (el) => (await import('./silk.js')).silk(el), '100% 0px');
+new IntersectionObserver(async ([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect(); (await import('./silk.js')).silk(e.target);
+}, { rootMargin: '100% 0px' }).observe(one('.silk'));

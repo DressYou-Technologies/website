@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import sharp from 'sharp';
+import { MANIFESTO } from '../src/data/site.ts';
 import { MANIFESTO_COPY, MANIFESTO_DATE, OPEN, RETURNS_SOURCE, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
@@ -90,6 +91,9 @@ test('the manifesto is whole without its script, links the number it quotes and 
     assert.ok(!words.includes(t.jacket.page.slice(0, 24)), `${lang}: the jacket's words are read as the page's`);
     assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
     assert.match(main.slice(main.indexOf('class="closing"')), /class="dock-app/, `${lang}: nothing to do at the end`);
+    // "One in five" and "maybe twenty" are shown, so they must count right.
+    const pictures = (id) => main.match(new RegExp(`id="${id}"[\\s\\S]*?</section>`))[0].match(/<img/g).length;
+    assert.deepEqual([pictures('less'), pictures('ocean'), new Set(MANIFESTO.twenty).size], [5, 20, 20], lang);
   }
 });
 

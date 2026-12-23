@@ -38,44 +38,27 @@ html body { animation: none; }                       /* the title paints at once
 .rows > div + div { top: calc(1.18 * max(1.25cqw, 5px)); }
 .rows span { display: block; }
 
-/* The words: a title, its lead, a picture for some, then the rest. */
-.words { --side: 0px; padding: clamp(64px, 10 * var(--svh), 120px) 0 0; }
+/* The words: a claim, one still picture that shows it for some, then the rest, all in one column. */
+.words { padding-top: clamp(64px, 10 * var(--svh), 120px); }
 .byline { padding-inline: var(--pad); font-size: .9375rem; font-weight: 500; color: var(--quiet); text-wrap: balance; }
 .chapter { padding: clamp(72px, 11 * var(--svh), 152px) var(--pad) 0; }
 .byline + .chapter { padding-top: clamp(40px, 6 * var(--svh), 72px); }
 .chapter h2 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); }
-.lead { margin-top: 22px; font-size: clamp(1.4375rem, 2.1vw, 1.875rem); font-weight: 700; line-height: 1.28; letter-spacing: -.025em; }
-/* Unlit words keep 3:1 on white, enough for text this large and bold. */
-.lead span { color: #8d9096; transition: color .5s; }
-.lead .lit { color: inherit; }
-.more { margin-top: 20px; font-size: 1.0625rem; line-height: 1.6; color: var(--quiet); }
-.more p + p { margin-top: 18px; }
-.five, .sea, .wall, .looks { margin: 40px calc(-1 * var(--pad)) 36px; }
+.text { margin-top: 22px; font-size: 1.125rem; line-height: 1.6; }
+.text > * + * { margin-top: 18px; }
+.lead { font-size: clamp(1.4375rem, 2.1vw, 1.875rem); font-weight: 700; line-height: 1.28; letter-spacing: -.025em; }
 
-.five > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6vw; padding-inline: var(--pad); }
-.five img { width: 100%; height: auto; }
-.five span { position: relative; }
-.five span:last-child img { opacity: .14; }
-.five figcaption { margin-top: 18px; padding-inline: var(--pad); font-size: .875rem; }
-.five a { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--quiet); text-decoration: underline; text-decoration-color: rgba(10,10,11,.3); text-underline-offset: .2em; }
-
-.sea { position: relative; height: min(118vw, 74 * var(--svh)); margin-block: 12px 24px; }
-.sea canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; touch-action: pan-y; }
-.sea.drawn canvas { opacity: 1; }
-.sprites { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding-inline: var(--pad); }
-.js .sprites { visibility: hidden; position: absolute; inset: 0; overflow: hidden; }
-.sprites img { width: 100%; height: 88px; object-fit: contain; }
-
-.wall { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.wall > div { display: grid; gap: 8px; align-content: start; }
-.wall > div:nth-child(even) { padding-top: 28px; }
-.wall > div:nth-child(n + 3) { display: none; }
-.wall img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-
-.looks { position: relative; aspect-ratio: 3 / 4; overflow: clip; }
-.looks picture { position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path .8s var(--ease); }
-.looks picture.on, .looks picture:first-child, html:not(.js) .looks picture { clip-path: inset(0); }
-.looks img { width: 100%; height: 100%; object-fit: cover; }
+/* Every picture is as wide as the words: five items to a row, or four photos, two by two where the column is narrow. */
+.text > :is(figure, .items, .photos) { margin-block: 32px; }
+.items, .photos { display: grid; }
+.items { grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1vw, 16px); }
+.items img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.items .small { padding: 18%; }
+.five picture:last-child { opacity: .16; }
+.five figcaption { margin-top: 14px; color: var(--quiet); font-size: .875rem; }
+.five a { display: inline-block; padding-block: 12px; margin-block: -12px; color: inherit; text-decoration: underline; text-decoration-color: rgba(10,10,11,.3); text-underline-offset: .2em; }
+.photos { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.photos img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
 
 .closing { position: relative; margin-top: clamp(80px, 12 * var(--svh), 152px); min-height: var(--screen); display: grid; align-items: end; color: var(--mist); overflow: clip;
   /* The footer's own light (Finale.astro), upside down: the two meet without a line. */
@@ -97,27 +80,17 @@ html body { animation: none; }                       /* the title paints at once
   .say p:not(.title) { margin-top: clamp(12px, 2.6 * var(--svh), 24px); }
 }
 @media (min-width: 600px), (min-aspect-ratio: 1 / 1) {
-  .lead { max-width: 26em; }
-  .more { max-width: 36em; }
-  .looks { width: min(100%, 560px, 66 * var(--svh)); margin-inline: 0; }
-  .wall { grid-template-columns: repeat(3, 1fr); }
-  .wall > div:nth-child(3) { display: grid; }
-  .wall picture:nth-child(3) { display: none; }
+  .text { max-width: 40rem; }
+}
+@media (min-width: 600px) and (max-width: 899px), (min-width: 1200px) {
+  .photos { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 900px) {
   .say p:not(.title) { font-size: 1.1875rem; }
   .chapter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); }
-  .chapter h2 { grid-row: span 3; align-self: start; }
-  .lead { margin-top: 8px; }
-  .more { grid-column: 2; font-size: 1.125rem; }
-  /* The outfits are taller than the words beside them: the title waits. */
-  #identity h2 { position: sticky; top: calc(var(--header-clear) + 12px); }
-  .looks { grid-column: 2; width: min(100%, 74 * var(--svh)); margin: 40px 0 12px; }
-  .five, .sea, .wall { grid-column: 1 / -1; order: 1; margin-block: 72px 0; }
-  .five > div { gap: 2vw; }
-  .sea { height: min(50vw, 84 * var(--svh)); margin-top: 0; }
-  .wall { grid-template-columns: repeat(4, 1fr); }
-  .wall > div:nth-child(4) { display: grid; }
+  .chapter h2 { position: sticky; top: calc(var(--header-clear) + 12px); align-self: start; }
+  .text { max-width: 48rem; margin-top: 8px; font-size: 1.25rem; }
+  .text > p:not(.lead) { max-width: 34em; }
   .end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); justify-items: start; }
   .end h2 { grid-column: 1 / -1; font-size: min(8.6vw, 152px); }
   .end > :not(h2) { grid-column: 2; }
@@ -128,20 +101,9 @@ html body { animation: none; }                       /* the title paints at once
   .rows > div { animation: weave 2.4s cubic-bezier(.16, .8, .2, 1) backwards; }
   .rows > div + div { --from: 14%; }
   .ghost { animation: appear 1.8s ease backwards; }
-  .js .five span { opacity: 0; translate: 0 28px; }
-  .js .five.in span { opacity: 1; translate: none; transition: opacity .7s, translate .9s var(--ease); }
-  .five.in span:nth-child(2) { transition-delay: .08s; } .five.in span:nth-child(3) { transition-delay: .16s; } .five.in span:nth-child(4) { transition-delay: .24s; } .five.in span:nth-child(5) { transition-delay: .32s; }
-  /* The fifth arrives like the others, then goes back. */
-  .js .five:not(.in) span:last-child img { opacity: 1; }
-  .five.in span:last-child img { transition: opacity 1s 1.5s; }
-  /* Every other column climbs a little faster while the wall crosses the screen, where the browser can do it by itself. */
-  @supports (animation-timeline: view()) {
-    .wall > div:nth-child(even) { padding-top: 0; animation: climb linear both; animation-timeline: view(); }
-  }
 }
 @keyframes weave { from { transform: translateX(var(--from, -14%)); opacity: 0; } }
 @keyframes appear { from { opacity: 0; } }
-@keyframes climb { from { translate: 0 88px; } to { translate: 0 -72px; } }
 
 /* Still: the three states one under the other. */
 @media (prefers-reduced-motion: reduce) {
