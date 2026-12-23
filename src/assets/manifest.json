@@ -4280,5 +4280,48 @@
    "retrieved": "2026-12-22"
   },
   "made": "a reference for the people who wear it, never shown on its own"
+ },
+ "jacket-light": {
+  "id": "jacket-light",
+  "source": {
+   "brand": "Zara",
+   "colour": "Navy blue",
+   "price": "59.95 EUR",
+   "productUrl": "https://www.zara.com/fr/en/regular-fit-pocket-overshirt-p01437201.html?v1=548756765",
+   "imageUrl": "https://static.zara.net/assets/public/73f9/a2f1/bf7a4e57a9aa/b1d7601e968a/01437201401-f1/01437201401-f1.jpg",
+   "product": "REGULAR FIT POCKET OVERSHIRT",
+   "retrieved": "2026-11-01"
+  },
+  "made": "the folds and seams of g-navy-overshirt as opacity (tools/imagery/jacket.py light)"
+ },
+ "jacket-worn": {
+  "id": "jacket-worn",
+  "model": "gpt-image-2.6-sunburst",
+  "usage": {
+   "input_tokens": 9382,
+   "input_tokens_details": {
+    "image_tokens": 8762,
+    "text_tokens": 620
+   },
+   "output_tokens": 8892,
+   "output_tokens_details": {
+    "image_tokens": 8892,
+    "text_tokens": 0
+   },
+   "total_tokens": 18274
+  },
+  "prompt": "A real photograph from the online lookbook of a premium contemporary fashion house. Shot in a daylight photo studio on a medium-format digital camera with a long lens from several metres away, tack sharp from the hair to the shoes.\n\nSUBJECT\nImage 1 is the model, photographed a moment ago. It is the same person here: keep the face, hair, skin tone, body and proportions exactly. The products below replace the outfit and shoes of image 1 completely: none of those appears here. Bare, healthy skin with visible pores and small natural irregularities, individual hairs, clear eyes. No airbrushing and no plastic smoothness.\n\nOUTFIT\nImage 2 is the overshirt, worn open. Image 3 shows the same item again, closer or from another side.\nImage 4 is the jumper. Image 5 shows the same item again, closer or from another side.\nImage 6 is the trousers.\nImage 7 is the Chelsea boots.\nThese are real products. Reproduce each one exactly as its product photos show it: the same colour, material and surface, pattern and its scale, collar, buttons, pockets, seams, stitching, length and cut. Close-ups show the surface of the same item, not another one. Take only the products from their photos. The overshirt covers the hips: its cotton twill is sturdy with worn seams, the knit is thick and flecked, the pleated trousers are wide and break on the boots, with natural creases at the elbows, hips and knees.\n\nPOSE\nStanding at ease as a professional model does between two frames: the weight on one leg, one hand resting in a trouser pocket, the other arm loose, shoulders relaxed, a calm and confident look into the camera.\n\nLIGHT\nOne very large soft window-like source from the upper left with a gentle fill from the right, so the face, the folds and the fabrics have shape and depth. A soft natural shadow falls on the floor to the right of the shoes, darkest where the soles touch the ground.\n\nSET AND FRAMING\nA seamless warm light grey paper backdrop close to #e9e8e5, lit with a soft, gradual falloff towards the edges. The floor is the same paper and runs into the wall without a visible horizon, texture or prop. Full length, feet included, the model centred and filling about 84% of the height, with the same clear space above the hair as below the soles. Camera at hip height, straight on, natural proportions.\n\nNatural colour, fine tonal detail, no colour cast, no HDR look. No text, no watermark, no props, no added accessories.",
+  "size": "1536x2048",
+  "quality": "max",
+  "refs": [
+   "render-m-polo",
+   "g-navy-overshirt-m",
+   "g-navy-overshirt-d",
+   "g-grey-crewneck-m",
+   "g-grey-crewneck-d",
+   "g-black-wide-trousers-m",
+   "g-chelsea-boots-m"
+  ],
+  "made": "the overshirt's try-on at 1536x2048, its edges turned to a plain ground (tools/imagery/jacket.py worn)"
  }
 }

@@ -8,6 +8,7 @@ The scripts that made the site's images with `gpt-image-2.5-sunburst`, and with 
 - `frame.py`: puts every person at one size, with the same room above and below, and writes the master: a look on the pages' flat `--studio`, the wall and the try-ons on their own paper. The model never keeps the room it is asked for. `tests/data.test.mjs` measures it.
 - `item.py`: lifts a product off its shop's backdrop with its shadow, its own pixels unchanged, and writes the master.
 - `pad.py`, `pad_canvas.mjs`: outpainting from v2, superseded.
+- `jacket.py`: the manifesto's jacket, from pictures the site already has: its light map (`light`) and its photo on a plain ground (`worn`).
 
 Run from this folder: `python3 -I jobs_v6.py && python3 -I generate.py jobs-v6.json <outDir>`, with a job's references beside its outputs. Masters are saved into `src/assets/` as JPEG (people, posts) or alpha WebP (garments), with their entry in `src/assets/manifest.json`. A picture that looks cheap is made again at a higher quality or from a better photo, never sharpened or upscaled.
 

@@ -1,104 +1,152 @@
-/* The manifesto, laid out like a printed essay. One idea carries the page: the web was made of text, clothes are made of
-   cloth. The hero is a page of text that dissolves into black silk as you read on. Below it: a contents rail, chapters with
-   large numerals, pull quotes and full-bleed plates. Every picture is made live (mf-fx.js): silk, a thread, glyphs, strings. Quiet structure behind it all: four hairline columns and film grain. */
-html body { --col: min(1320px, 100vw - 2 * var(--pad)); --line2: rgba(236, 235, 241, .1); }
-body { position: relative; }
-body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: repeating-linear-gradient(to right, transparent 0, transparent calc(25% - 1px), var(--line2) calc(25% - 1px), var(--line2) 25%);
-  width: var(--col); margin: 0 auto; opacity: .35; }
-body::after { content: ''; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: overlay;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-main { position: relative; z-index: 1; }
-/* the site's footer covers the hairlines */
-.finale { position: relative; z-index: 1; }
-/* the light over the page (mf-fx.js mountBeam): added on top, never blocks the pointer */
-canvas.beam { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; mix-blend-mode: screen; }
+/* The manifesto: one jacket opens it, white pages carry the words, black silk ends it. */
+html body { animation: none; }                       /* the title paints at once: no fade of the whole page (base.css) */
+.mf { --screen: calc(100 * var(--svh)); --quiet: #55585e; background: #fff; color: var(--ink); }
+.mf :is(h1, h2, .title) { font-weight: 700; letter-spacing: -.05em; line-height: 1; text-wrap: balance; }
 
-/* hero: a page of text that turns to silk */
-.m-hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
-.m-hero .page-of-text { position: absolute; inset: 0; padding: 96px var(--pad) 0; font-size: 10px; line-height: 1.9; color: var(--mist); opacity: .075;
-  text-align: justify; hyphens: auto; overflow: hidden; word-break: break-word; user-select: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 34%, transparent 66%); mask-image: linear-gradient(to bottom, #000 0, #000 34%, transparent 66%);
-  transform: translateY(calc(var(--p, 0) * -12%)); }
-.m-hero .silk { position: absolute; left: 0; right: 0; bottom: 0; height: 78%; width: 100%; display: block;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 46%); mask-image: linear-gradient(to bottom, transparent 0, #000 46%);
-  transform: translateY(calc(var(--p, 0) * -6%)) scale(calc(1.04 - var(--in, 0) * .04)); transition: transform 2.4s var(--ease); }
-.m-hero .glow { position: absolute; right: -10%; top: -20%; width: 70vw; height: 70vw; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(236, 235, 241, .07), transparent); }
-.m-hero .inner { position: absolute; left: 0; right: 0; bottom: clamp(56px, 10vh, 112px); width: var(--col); margin: 0 auto; display: grid; grid-template-columns: 3fr 1fr; gap: 24px 48px; align-items: end; }
-.m-hero .eyebrow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 0; }
-.m-hero .eyebrow span { white-space: nowrap; }
-.m-hero .eyebrow span:not(:last-child)::after { content: '·'; margin-inline: 1ch; color: var(--slate); }
-.m-hero h1 { font-size: clamp(2.75rem, 8.6vw, 8.25rem); }
-.m-hero .stand { font-size: clamp(1rem, 1.2vw, 1.125rem); font-weight: 500; line-height: 1.55; color: var(--haze); padding-bottom: .4em; }
-.m-hero .stand b { display: block; margin-top: 16px; font-weight: 500; font-size: .875rem; color: var(--slate); }
-.m-hero .cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+/* The scene. Its three panes hold the same jacket at the same place. Each is a tall box whose content sticks to the screen,
+   and starts one screen above its own top edge: the part above that edge is clipped away, so as the edge rises the new
+   light rises over the old one and nothing else moves. The browser does it all while scrolling. */
+.scene { --w: min(88vw, 47 * var(--svh)); --fs: min(14.6vw, 8.6 * var(--svh), 120px); --x: 50vw;
+  --y: max(var(--screen) - 1.0204 * var(--w), var(--header-clear) + 36px + 2.94 * var(--fs) + .2717 * var(--w));   /* the head clears three lines of title */
+  --photo: calc(var(--w) / .4961); --photo-y: calc(var(--y) - var(--photo) * .2259);
+  --box: 110lvh; --rest: calc(36 * var(--svh)); }
+.scene:lang(fr) { --fs: min(13vw, 8.6 * var(--svh), 112px); }   /* its longest line is longer */
+.pane { position: relative; }
+.still { position: sticky; top: 0; height: var(--box); overflow: clip; }
+.say { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); top: calc(var(--header-clear) + 12px); }
+.say :is(h1, .title) { max-width: 11ch; margin: 0; font-size: var(--fs); letter-spacing: -.055em; line-height: .98; }
+.say p:not(.title) { max-width: 34ch; margin-top: 14px; font-size: 1.0625rem; font-weight: 500; line-height: 1.45; color: #b7bbc2; }
+/* The photo's box, and the jacket's place in it, measured on the photo (src/assets/company/jacket-worn.jpg). */
+.figure { position: absolute; top: var(--photo-y); left: calc(var(--x) - var(--photo) * .5065); width: var(--photo); aspect-ratio: 3 / 4; }
+.figure .photo { width: 100%; height: 100%; }
+.figure .jacket { position: absolute; left: 25.98%; top: 16.94%; width: 49.61%; height: auto; aspect-ratio: 1176 / 1200; }
 
-/* body: contents rail, text column, margin */
-.m-body { position: relative; width: var(--col); margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 0 48px; padding-top: clamp(64px, 12vh, 140px); }
-/* the rail lives in its own full-height track so the grid's rows stay free; it fades while a plate passes under it */
-.rail-wrap { position: absolute; top: clamp(64px, 12vh, 140px); bottom: 0; left: 0; width: calc((100% - 96px) / 4); }
-.rail { position: sticky; top: calc(var(--header-clear) + 16px); font-size: .875rem; font-weight: 500; transition: opacity .5s var(--ease); }
-.rail.hide { opacity: 0; pointer-events: none; }
-.rail .eyebrow { margin-bottom: 18px; }
-.rail ol { list-style: none; padding: 0; display: grid; gap: 2px; border-left: 1px solid var(--line); }
-.rail a { display: flex; gap: 12px; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 1px solid transparent; color: var(--slate); transition: color .4s, border-color .4s; }
-.rail a span { font-variant-numeric: tabular-nums; opacity: .7; }
-.rail a:hover { color: var(--haze); }
-.rail a.on { color: var(--mist); border-left-color: var(--mist); }
-.rail .time { margin-top: 22px; color: var(--slate); }
+.written { height: calc(var(--screen) + var(--box)); background: var(--deep); color: var(--mist); }
+.cloth, .worn { margin-top: calc(-1 * (var(--screen) + var(--box))); clip-path: inset(var(--screen) 0 0); }
+.cloth { height: calc(2 * var(--screen) + var(--rest) + var(--box)); }
+.worn { --tall: max(var(--box), var(--photo-y) + var(--photo) * 4 / 3); height: calc(var(--screen) + var(--rest) + var(--tall)); }
+.worn .still { height: var(--tall); }
+/* The studio's ground, as the photo has it (tools/imagery/jacket.py). */
+.cloth .still, .worn .still { background: #c9c5c2 linear-gradient(#c9c5c2 0, #cbc7c4 20%, #ccc9c5 42%, #cbc8c4 62%, #cac6c3 71%, #cccac6 76%, #d0ccc9 80%, #d5d2cd 85%, #dbd8d3 90%, #dedbd6 95%) 0 var(--photo-y) / 100% calc(var(--photo) * 4 / 3) no-repeat; }
 
-.chapter { grid-column: 2; position: relative; padding: clamp(56px, 9vh, 96px) 0 0; scroll-margin-top: 40px; }
-.chapter .num { position: absolute; right: calc(100% + 28px); top: clamp(48px, 8.4vh, 88px); font-size: clamp(4rem, 7vw, 6.75rem); font-weight: 200; line-height: .8; letter-spacing: -.06em; color: rgba(236, 235, 241, .2); pointer-events: none; }
-.chapter .kicker, .pull cite { font-family: var(--font-mono); font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
-.chapter h2 { margin-top: 12px; }
-.chapter p { margin-top: 20px; font-size: 1.0625rem; line-height: 1.7; color: var(--haze); max-width: 62ch; }
-.chapter p.lead { margin-top: 24px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); font-weight: 500; line-height: 1.5; letter-spacing: -.01em; color: var(--mist); }
+/* Written: the cloth's light, faint, under rows of words, both seen through the jacket's light. The rows are set three
+   times too large and shrunk, as some browsers hold a font at a smallest size. */
+.written .jacket { container-type: inline-size; overflow: hidden; }
+.ghost, .rows { position: absolute; inset: 0; mask: var(--light) center / 100% 100% no-repeat; }
+.ghost { background: #aab2be; opacity: .42; }
+.rows > div { position: absolute; left: -50%; top: 0; font-size: calc(3 * max(1.25cqw, 5px)); font-weight: 700; line-height: 2.36; letter-spacing: -.01em; white-space: nowrap; transform-origin: 0 0; scale: .33333; }
+.rows > div + div { top: calc(1.18 * max(1.25cqw, 5px)); }
+.rows span { display: block; }
 
-.pull { grid-column: 2 / 4; margin-top: clamp(56px, 9vh, 96px); padding-top: 22px; border-top: 1px solid var(--line); }
-.pull p { font-size: clamp(1.875rem, 3.8vw, 3.5rem); line-height: 1.06; letter-spacing: -.05em; font-weight: 700; color: var(--mist); max-width: 20ch; text-wrap: balance; }
-.pull cite { display: block; margin-top: 18px; }
+/* The words: a title, its lead, a picture for some, then the rest. */
+.words { --side: 0px; padding: clamp(64px, 10 * var(--svh), 120px) 0 0; }
+.byline { padding-inline: var(--pad); font-size: .9375rem; font-weight: 500; color: var(--quiet); text-wrap: balance; }
+.chapter { padding: clamp(72px, 11 * var(--svh), 152px) var(--pad) 0; }
+.byline + .chapter { padding-top: clamp(40px, 6 * var(--svh), 72px); }
+.chapter h2 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); }
+.lead { margin-top: 22px; font-size: clamp(1.4375rem, 2.1vw, 1.875rem); font-weight: 700; line-height: 1.28; letter-spacing: -.025em; }
+/* Unlit words keep 3:1 on white, enough for text this large and bold. */
+.lead span { color: #8d9096; transition: color .5s; }
+.lead .lit { color: inherit; }
+.more { margin-top: 20px; font-size: 1.0625rem; line-height: 1.6; color: var(--quiet); }
+.more p + p { margin-top: 18px; }
+.five, .sea, .wall, .looks { margin: 40px calc(-1 * var(--pad)) 36px; }
 
-.plate { grid-column: 1 / -1; margin: clamp(64px, 11vh, 120px) calc(50% - 50vw) 0; }
-main > .plate { margin: clamp(64px, 11vh, 120px) 0 0; }
-.plate .img { display: block; aspect-ratio: 2 / 1; max-height: 78vh; width: 100%; opacity: 0; transition: opacity 1.4s var(--ease); }
-.plate .img[data-fx="strings"] { cursor: crosshair; }
-.plate.in .img { opacity: 1; transform: none; }
-.plate figcaption { width: var(--col); margin: 14px auto 0; display: flex; justify-content: space-between; gap: 24px; font-size: .875rem; color: var(--slate); }
-.plate figcaption b { font-weight: 500; color: var(--haze); white-space: nowrap; }
+.five > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6vw; padding-inline: var(--pad); }
+.five img { width: 100%; height: auto; }
+.five span { position: relative; }
+.five span:last-child img { opacity: .14; }
+.five figcaption { margin-top: 18px; padding-inline: var(--pad); font-size: .875rem; }
+.five a { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--quiet); text-decoration: underline; text-decoration-color: rgba(10,10,11,.3); text-underline-offset: .2em; }
 
-.closing { width: var(--col); margin: clamp(96px, 16vh, 180px) auto 0; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 0 48px; padding: clamp(48px, 8vh, 80px) 0 clamp(96px, 14vh, 160px); border-top: 1px solid var(--line); }
-.closing .eyebrow { grid-column: 1; }
-.closing .say { grid-column: 2 / 4; }
-.closing h2 { font-size: clamp(2.75rem, 7.4vw, 7rem); letter-spacing: -.055em; line-height: .98; }
-.closing p { margin-top: 26px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 500; line-height: 1.55; color: var(--haze); max-width: 46ch; }
-.closing p.sign { font-size: .9375rem; color: var(--mist); }
-.closing .write { margin-top: 34px; }
+.sea { position: relative; height: min(118vw, 74 * var(--svh)); margin-block: 12px 24px; }
+.sea canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; touch-action: pan-y; }
+.sea.drawn canvas { opacity: 1; }
+.sprites { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding-inline: var(--pad); }
+.js .sprites { visibility: hidden; position: absolute; inset: 0; overflow: hidden; }
+.sprites img { width: 100%; height: 88px; object-fit: contain; }
 
-/* The numerals hang in the margin where it holds both them and the contents. On anything narrower they stand above their chapter. */
-@media (min-width: 1360px) { .rail { max-width: 190px; } }
-@media (max-width: 1359.98px) { .chapter .num { position: static; display: block; font-size: 4rem; margin-bottom: 16px; } }
+.wall { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wall > div { display: grid; gap: 8px; align-content: start; }
+.wall > div:nth-child(even) { padding-top: 28px; }
+.wall > div:nth-child(n + 3) { display: none; }
+.wall img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 
-html { scroll-behavior: smooth; }
-@media (max-width: 900px) {
-  body::before { background: repeating-linear-gradient(to right, transparent 0, transparent calc(50% - 1px), var(--line2) calc(50% - 1px), var(--line2) 50%); }
-  .m-hero .inner { grid-template-columns: 1fr; }
-  /* One column: the words sit where the silk shines, so it moves above them and goes dark before the first line. */
-  .m-hero .silk { top: 0; bottom: auto; height: 56%; -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 46%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 6%, #000 46%, transparent 92%); }
-  .m-body { grid-template-columns: 1fr; }
-  .rail-wrap { position: static; width: auto; }
-  .rail { position: static; margin-bottom: 8px; }
-  .rail ol { grid-template-columns: 1fr 1fr; gap: 0 20px; border-left: 0; }
-  .rail a { padding-left: 0; border-left: 0; }
-  .rail a.on { border: 0; }
-  .chapter, .pull { grid-column: 1; }
-  .plate .img { aspect-ratio: 4 / 3; }
-  .closing { grid-template-columns: 1fr; }
-  .closing .say { grid-column: 1; margin-top: 18px; }
+.looks { position: relative; aspect-ratio: 3 / 4; overflow: clip; }
+.looks picture { position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path .8s var(--ease); }
+.looks picture.on, .looks picture:first-child, html:not(.js) .looks picture { clip-path: inset(0); }
+.looks img { width: 100%; height: 100%; object-fit: cover; }
+
+.closing { position: relative; margin-top: clamp(80px, 12 * var(--svh), 152px); min-height: var(--screen); display: grid; align-items: end; color: var(--mist); overflow: clip;
+  /* The footer's own light (Finale.astro), upside down: the two meet without a line. */
+  background: radial-gradient(120% 46% at 50% 100%, #2a2a2e 0%, #151517 48%, var(--deep) 100%); }
+.silk { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 30%, transparent 74%); }
+.end { position: relative; padding: calc(40 * var(--svh)) var(--pad) clamp(48px, 9 * var(--svh), 88px); }
+.end h2 { font-size: min(14.6vw, 80px); letter-spacing: -.055em; line-height: .98; }
+.end p { max-width: 40ch; margin-top: 18px; font-size: 1.0625rem; line-height: 1.55; color: #b7bbc2; }
+.end .root { margin-top: 22px; color: var(--mist); font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.36; }
+.end .dock-app { margin-top: 30px; }
+.end .write, .end .write:hover { margin-top: 12px; background: none; color: var(--mist); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
+
+/* A screen wider than tall, a phone held sideways too: the jacket stands against the page's right edge, below the header,
+   which stays in sight there. */
+@media (min-width: 560px) and (min-aspect-ratio: 1 / 1) {
+  .scene { --w: min(60 * var(--svh), 40vw); --fs: min(7.6vw, 13.6 * var(--svh), 132px); --x: calc(100vw - var(--pad) - var(--w) / 2); --y: calc(var(--header-clear) + 8px + .2717 * var(--w)); }
+  .scene:lang(fr) { --fs: min(7vw, 12.6 * var(--svh), 122px); }
+  .say { top: 0; right: auto; display: grid; align-content: end; height: calc(var(--screen) - clamp(28px, 8 * var(--svh), 88px)); max-width: calc(100vw - 2 * var(--pad) - var(--w) - 16px); }
+  .say p:not(.title) { margin-top: clamp(12px, 2.6 * var(--svh), 24px); }
 }
-@media (pointer: coarse) { .rail a { padding-block: 11px; } }
+@media (min-width: 600px), (min-aspect-ratio: 1 / 1) {
+  .lead { max-width: 26em; }
+  .more { max-width: 36em; }
+  .looks { width: min(100%, 560px, 66 * var(--svh)); margin-inline: 0; }
+  .wall { grid-template-columns: repeat(3, 1fr); }
+  .wall > div:nth-child(3) { display: grid; }
+  .wall picture:nth-child(3) { display: none; }
+}
+@media (min-width: 900px) {
+  .say p:not(.title) { font-size: 1.1875rem; }
+  .chapter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); }
+  .chapter h2 { grid-row: span 3; align-self: start; }
+  .lead { margin-top: 8px; }
+  .more { grid-column: 2; font-size: 1.125rem; }
+  /* The outfits are taller than the words beside them: the title waits. */
+  #identity h2 { position: sticky; top: calc(var(--header-clear) + 12px); }
+  .looks { grid-column: 2; width: min(100%, 74 * var(--svh)); margin: 40px 0 12px; }
+  .five, .sea, .wall { grid-column: 1 / -1; order: 1; margin-block: 72px 0; }
+  .five > div { gap: 2vw; }
+  .sea { height: min(50vw, 84 * var(--svh)); margin-top: 0; }
+  .wall { grid-template-columns: repeat(4, 1fr); }
+  .wall > div:nth-child(4) { display: grid; }
+  .end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); justify-items: start; }
+  .end h2 { grid-column: 1 / -1; font-size: min(8.6vw, 152px); }
+  .end > :not(h2) { grid-column: 2; }
+  .end .root { margin-top: 40px; font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rows > div { animation: weave 2.4s cubic-bezier(.16, .8, .2, 1) backwards; }
+  .rows > div + div { --from: 14%; }
+  .ghost { animation: appear 1.8s ease backwards; }
+  .js .five span { opacity: 0; translate: 0 28px; }
+  .js .five.in span { opacity: 1; translate: none; transition: opacity .7s, translate .9s var(--ease); }
+  .five.in span:nth-child(2) { transition-delay: .08s; } .five.in span:nth-child(3) { transition-delay: .16s; } .five.in span:nth-child(4) { transition-delay: .24s; } .five.in span:nth-child(5) { transition-delay: .32s; }
+  /* The fifth arrives like the others, then goes back. */
+  .js .five:not(.in) span:last-child img { opacity: 1; }
+  .five.in span:last-child img { transition: opacity 1s 1.5s; }
+  /* Every other column climbs a little faster while the wall crosses the screen, where the browser can do it by itself. */
+  @supports (animation-timeline: view()) {
+    .wall > div:nth-child(even) { padding-top: 0; animation: climb linear both; animation-timeline: view(); }
+  }
+}
+@keyframes weave { from { transform: translateX(var(--from, -14%)); opacity: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes climb { from { translate: 0 88px; } to { translate: 0 -72px; } }
+
+/* Still: the three states one under the other. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .m-hero .page-of-text, .m-hero .silk { transform: none; transition: none; }
-  .plate .img { opacity: 1; transform: none; transition: none; }
+  .pane, .worn { height: auto; }
+  .still, .worn .still { position: relative; height: max(var(--screen), var(--y) + 1.06 * var(--w)); }
+  .worn .still { height: var(--tall); }
+  .cloth, .worn { margin-top: 0; clip-path: none; }
 }

@@ -31,7 +31,7 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - `src/info/` — the pages people find by searching: the app's features, the about page and the guides, both languages side by side in one file each. Adding a page: the last section.
 - `src/lib/schema.ts` — every page's JSON-LD.
 - `src/motion/` — one GSAP module per section, started from `index.ts` under `gsap.matchMedia`.
-- `src/assets/{people,feed,garments}/` — image masters; Astro serves AVIF/WebP at each slot's size.
+- `src/assets/{people,feed,garments,company}/` — image masters; Astro serves AVIF/WebP at each slot's size.
 - `src/assets/manifest.json` — where every master comes from: its model and prompt, or its shop and product. All are temporary.
 - `public/` — served as-is: fonts with their OFL licences, icons, crawler files, the share images, the IndexNow key (`<key>.txt`).
 - `tests/` — Node's built-in runner. No framework.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { MANIFESTO_COPY, OPEN, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
+import { MANIFESTO_COPY, OPEN, RETURNS_SOURCE, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
 // The company pages (founder, 2026-12-20): a team page with five teams and their open roles, and a manifesto, under the
@@ -75,6 +75,21 @@ test('only the roles listed as open are online', async () => {
     assert.doesNotMatch(page, offered, `${file} offers a role${TEAM_ONLINE ? '' : ' or leads to the team page'}`);
   }
   if (TEAM_ONLINE) for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
+});
+
+// The manifesto, made again for phones first (founder, 2026-12-23). Every word is in the page before any script runs, except the
+// product page its jacket is written with: that one must never be read as the manifesto's own text.
+test('the manifesto is whole without its script, links the number it quotes and ends on the waitlist', async () => {
+  for (const lang of LANGS) {
+    const t = MANIFESTO_COPY[lang], page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8');
+    const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = main.replace(/<[^>]*>/g, ' ');
+    assert.equal(main.match(/<h1/g)?.length, 1, `${lang}: one title`);
+    assert.deepEqual([...main.matchAll(/<section class="chapter" id="([a-z]+)"/g)].map((m) => m[1]), t.chapters.map((c) => c.id), `${lang}: the chapters`);
+    for (const line of [t.title, t.stand, t.jacket.cloth, t.jacket.worn, ...t.chapters.flatMap((c) => [c.title, c.lead, ...c.body]), t.closing.title, t.closing.body]) assert.ok(main.includes(`>${line}<`), `${lang}: "${line}" is not in the page`);
+    assert.ok(!words.includes(t.jacket.page.slice(0, 24)), `${lang}: the jacket's words are read as the page's`);
+    assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
+    assert.match(main.slice(main.indexOf('class="closing"')), /class="dock-app/, `${lang}: nothing to do at the end`);
+  }
 });
 
 // The pictures are loaded by the scripts, so the build cannot check them: every one the pages ask for must be served.
