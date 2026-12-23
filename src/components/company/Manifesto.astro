@@ -18,7 +18,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = MANIFESTO_COPY[lang], path = '/manifesto', LATIN = 'texere';
 ---
-<Base lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
+<Base light lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
   <Header lang={lang} light />
   <main id="main">
     <article class="letter">

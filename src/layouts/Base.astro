@@ -9,11 +9,12 @@ import { absolute, graph, type Node, type PageFacts } from '../lib/schema';
 
 // `path` is language-neutral ("/", "/legal"): the page exists at that path in English and under /fr in French.
 // `share` is the page's own share image, a file of public/ and its description. `nodes` adds to the page's JSON-LD.
+// `light`: the page opens on white, and so does the bar some phones colour above it.
 interface Props extends Pick<PageFacts, 'type' | 'heading' | 'published' | 'updated' | 'trail' | 'article'> {
-  lang: Lang; path: string; title?: string; description?: string; noindex?: boolean; nofollow?: boolean;
+  lang: Lang; path: string; title?: string; description?: string; noindex?: boolean; nofollow?: boolean; light?: boolean;
   share?: { file: string; alt: string }; feed?: string; nodes?: Node[];
 }
-const { lang, path, noindex = false, nofollow = false, type, heading, published, updated, trail, article = false, feed, nodes = [] } = Astro.props;
+const { lang, path, noindex = false, nofollow = false, light = false, type, heading, published, updated, trail, article = false, feed, nodes = [] } = Astro.props;
 const meta = COPY[lang].meta;
 const title = Astro.props.title ?? meta.title, description = Astro.props.description ?? meta.description;
 const share = Astro.props.share ?? { file: '/og-image.jpg', alt: meta.ogAlt };
@@ -26,7 +27,7 @@ const data = graph({ lang, path, title, description, image: ogImage, type, headi
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script is:inline set:html={BOOT}></script>
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content={light ? '#ffffff' : '#000000'}>
     <title>{title}</title>
     <meta name="description" content={description}>
     <meta name="robots" content={noindex ? (nofollow ? 'noindex, nofollow' : 'noindex') : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}>

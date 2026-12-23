@@ -94,6 +94,7 @@ test('the manifesto is a letter: every line in order, two pictures, a source for
     assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.letter.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
     assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
     assert.match(main.slice(main.indexOf('class="sign"')), /class="dock-app/, `${lang}: nothing to do at the end`);
+    assert.match(page, /name="theme-color" content="#ffffff"/, `${lang}: the browser's bar is not white`);
   }
 });
 
