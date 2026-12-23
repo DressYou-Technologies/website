@@ -1,6 +1,5 @@
 ---
 import { Image, Picture } from 'astro:assets';
-import AppButton from './AppButton.astro';
 import { FEED_TRACKS, FRIENDS, FRIEND_ROUNDS, LOOK_PIECES, OUTFITS, WARDROBE_ROWS } from '../data/site';
 import { QUALITY, image } from '../lib/image';
 import { COPY } from '../i18n/copy';
@@ -106,7 +105,6 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
       </article>
     </div>
   </div>
-  <div class="mget"><AppButton lang={lang} /></div>
 </section>
 
 <style>
@@ -117,18 +115,12 @@ const send = 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.63
   svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   :global(picture) { display: block; }
   h3 { margin: 0 0 8px; font-weight: 700; letter-spacing: -.045em; line-height: 1.02; }
-  /* Phones: the page is long and the header leaves on the way down, so the button stands halfway too. */
-  .mget { display: none; }
-  @media (max-width: 599.98px) { .mget { display: flex; justify-content: center; margin-top: 32px; } }
   /* In motion the bento and its neighbours stand on the page's own ground, which turns to night and back (motion/more.ts). */
   :global(html.motion) .more { background: none; }
   :global(html.motion body) { transition: background-color .5s ease; }
   :global(html.motion body[data-tone='dark']) { background-color: var(--night); }
   :global(html.motion) .head { transition: color .5s ease; }
   :global(html.motion body:not([data-tone='dark'])) .head { color: var(--ink); }
-  :global(html.motion) .mget :global(.dock-app) { transition: background-color .5s ease, color .5s ease; }
-  :global(html.motion body:not([data-tone='dark'])) .mget :global(.dock-app) { background: var(--ink); color: #fff; }
-  :global(html.motion body:not([data-tone='dark'])) .mget :global(.dock-app img) { box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
   .card p { margin: 0; line-height: 1.5; }
 
   /* One edge for every card: a hairline of light all the way round, a little brighter along the top, drawn above the

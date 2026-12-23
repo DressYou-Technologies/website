@@ -22,16 +22,24 @@ function steadyViewport() {
 
 // The header is a pill once scrolled, at one size either way, and shows its buttons once the page's own first one is gone:
 // the home page's with its hero, an information page's when it leaves the screen. The other pages have none to wait for.
+// They leave again wherever the page shows its own: the same button is never twice on the screen (founder, 2026-12-23).
 function header(top: HTMLElement) {
   const hero = document.querySelector<HTMLElement>('.hero'), own = document.querySelector<HTMLElement>('main [data-first]');
   const passed = () => (hero ? window.scrollY > hero.offsetHeight - HERO_PASSED_OFFSET : !own || own.getBoundingClientRect().bottom < 0);
   const phone = window.matchMedia(FULL_MENU_QUERY);
+  const inSight = new Set<Element>();
+  const buttons = () => top.classList.toggle('app-shown', !inSight.size && passed());
+  const watch = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) if (isIntersecting) inSight.add(target); else inSight.delete(target);
+    buttons();
+  });
+  all(document, 'main .dock-app').forEach((button) => watch.observe(button));
   let last = window.scrollY;
   const update = () => {
     const y = window.scrollY, fold = phone.matches ? HEADER_FOLD_AT_PHONE : HEADER_FOLD_AT;
     const tremor = y > fold && top.classList.contains('folded') && Math.abs(y - last) < HEADER_AWAY_STEP;
     top.classList.toggle('folded', y > fold);
-    top.classList.toggle('app-shown', passed());
+    buttons();
     // Scrolling down, phones let the header leave (Header.astro): from the fold itself, or its plate would show for an
     // instant. Scrolling up brings it back.
     if (tremor) return;
@@ -52,6 +60,8 @@ function tone(top: HTMLElement, marks: HTMLElement[]) {
   let frame = 0;
   const update = () => {
     frame = 0;
+    // On its way down a phone shows no header: the scroll that brings it back asks again.
+    if (phone.matches && top.classList.contains('away') && !top.matches(':focus-within')) return;
     // An open dialog is all that can be read under them: the answer waits until it closes.
     if (document.querySelector('dialog[open]')) return;
     // Their place when the header is in, not where it is now: on the way back they would read what is above the screen.
@@ -167,7 +177,7 @@ export function startChrome() {
   steadyViewport();
   const top = document.querySelector<HTMLElement>('.top'), menu = document.querySelector<HTMLElement>('#menu');
   if (top && menu) { header(top); menuPop(menu); }
-  if (top) tone(top, all(top, '.brand, .hdr-ext, .hdr-app, .hdr-burger'));
+  if (top) tone(top, all(top, '.brand, .hdr-link, .hdr-ext, .hdr-app, .hdr-burger'));
   anchors();
   dialogs();
   const langs = document.querySelector<HTMLDetailsElement>('.langs');

@@ -3,7 +3,8 @@ import { one } from './dom';
 import { loopWhileShown } from './hold';
 import type { Section } from './index';
 
-const DRIFT_SECONDS = 8;   // one idle drift, up or down
+const DRIFT_MS = 8000;     // one idle drift, up or down
+const DRIFT_DELAY_MS = 350; // each column starts this much after its neighbour nearer the middle
 const DRIFT_PX = 40;
 const PARALLAX_PX = 160;   // alternate columns travel opposite ways while the hero scrolls away
 
@@ -28,8 +29,18 @@ export const hero: Section = (root, _wide, ctx) => {
   }
   // Three layers so the effects never share a transform: the column's place on the cylinder (CSS),
   // scroll parallax (.lift) and idle drift (.track).
-  const drift = gsap.fromTo(q('.track'), { y: (i: number) => (i % 2 ? DRIFT_PX : -DRIFT_PX) }, { y: (i: number) => (i % 2 ? -DRIFT_PX : DRIFT_PX), duration: DRIFT_SECONDS, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: { each: .35, from: 'center' }, paused: true });
+  // The browser runs the drift by itself, off the script's thread, so it cannot hold up a phone's scroll (founder, 2026-12-23).
+  const tracks = q('.track') as HTMLElement[], middle = (tracks.length - 1) / 2;
+  const drifts = tracks.map((track, i) => {
+    const from = i % 2 ? DRIFT_PX : -DRIFT_PX;
+    const drift = track.animate({ transform: [`translate3d(0, ${from}px, 0)`, `translate3d(0, ${-from}px, 0)`] },
+      { duration: DRIFT_MS, delay: Math.abs(i - middle) * DRIFT_DELAY_MS, easing: 'cubic-bezier(.37, 0, .63, 1)', direction: 'alternate', iterations: Infinity, fill: 'both' });
+    drift.pause();
+    return drift;
+  });
+  ctx.add(() => () => drifts.forEach((drift) => drift.cancel()));
   // The drift never ends, so the visitor's pause holds it with the other loops (WCAG 2.2.2).
-  loopWhileShown(ctx, { trigger: section, start: 'top bottom', end: 'bottom top' }, () => drift.play(), () => drift.pause());
-  gsap.to(q('.lift'), { y: (i: number) => (i % 2 ? PARALLAX_PX : -PARALLAX_PX), ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true } });
+  loopWhileShown(ctx, { trigger: section, start: 'top bottom', end: 'bottom top' }, () => drifts.forEach((drift) => drift.play()), () => drifts.forEach((drift) => drift.pause()));
+  // Not on phones: they scroll ahead of the script, so columns that follow it stutter.
+  if (!ctx.conditions?.phone) gsap.to(q('.lift'), { y: (i: number) => (i % 2 ? PARALLAX_PX : -PARALLAX_PX), ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true } });
 };

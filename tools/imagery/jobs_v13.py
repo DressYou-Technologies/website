@@ -44,12 +44,12 @@ POSES = {
             "calm and confident look into the camera.",
     "easy": EASE + "the weight settled on one leg, both arms loose with a little air between them and the body, soft hands, "
             "shoulders relaxed, a calm and confident look into the camera.",
-    "smile": EASE + "the weight settled on one leg, both arms loose with a little air between them and the body, soft hands, "
-             "shoulders relaxed, a natural, warm smile into the camera.",
+    "easy": EASE + "the weight settled on one leg, both arms loose with a little air between them and the body, soft hands, "
+             "shoulders relaxed, a calm look into the camera.",
     "step": "At the end of a slow step towards the camera: one foot ahead of the other, both soles on the ground, arms loose, "
             "shoulders relaxed, a calm and confident look into the camera.",
     "turn": "The body turned slightly to one side and the face to the camera, the weight on the back leg, arms loose with soft "
-            "hands, shoulders relaxed, the start of a natural smile.",
+            "hands, shoulders relaxed, a calm, neutral face.",
     "even": "Standing straight and relaxed, front-on, the weight even on both feet, arms loose at the sides, a calm look into "
             "the camera.",
 }
@@ -101,7 +101,7 @@ WALL = {
     "wall-w-greencardigan": ("a woman in her late twenties, Korean, long straight black hair with a soft fringe",
                              [("the cardigan, buttoned up and worn as a top", ["g-green-cardigan-0", "g-green-cardigan-1"]), ("the skirt", ["g-conker-skirt-6"]), ("the loafers", ["g-oxblood-loafers-1", "g-oxblood-loafers-3"])],
                              "The cardigan ends at the waist of the skirt: its Shetland wool is thick, with clear cables, the skirt has "
-                             "deep pleats and falls to the lower calf", "smile", "", "blush"),
+                             "deep pleats and falls to the lower calf", "easy", "", "blush"),
     "wall-w-burgundysuit": ("a woman in her early thirties, Filipina, shoulder-length black hair",
                             [("the double-breasted blazer, worn open", ["g-burgundy-blazer-2", "g-burgundy-blazer-3"]), ("the trousers", ["g-burgundy-trousers-2", "g-burgundy-trousers-3"]), ("the long-sleeved top, tucked in", ["g-cream-top-0", "g-cream-top-2"]), ("the satin shoes", ["g-satin-pumps-2", "g-satin-pumps-0"])],
                             "Blazer and trousers are one suit of the same burgundy wool: the shoulders are clean, the trousers are wide, "
@@ -109,7 +109,7 @@ WALL = {
     "wall-w-fairisle": ("a woman in her late twenties, Swedish, blonde hair loosely pinned up",
                         [("the jumper", ["g-blue-fairisle-3"]), ("the corduroy trousers", ["g-sand-cords-2", "g-sand-cords-3"]), ("the lace-up boots", ["g-shearling-boots-2", "g-shearling-boots-0"])],
                         "The jumper ends at the hips: its wool is thick, with cables and a sharp patterned yoke, the fine corduroy falls "
-                        "straight over the top of the boots, whose shearling edge shows", "smile", "", "oat"),
+                        "straight over the top of the boots, whose shearling edge shows", "easy", "", "oat"),
     "wall-w-orangerugby": ("a woman in her mid-twenties, Brazilian with light brown skin, one long braided ponytail over a shoulder",
                            [("the rugby shirt, its front tucked in", ["g-orange-rugby-1"]), ("the trousers", ["g-aviator-trousers-0", "g-aviator-trousers-5"]), ("the canvas trainers", ["g-canvas-trainers-0", "g-canvas-trainers-1"])],
                            "The jersey is heavy with a white woven collar, the cotton of the trousers is sturdy and washed, with its "
@@ -165,7 +165,7 @@ WALL = {
     "wall-m-jacquard": ("a man in his late twenties, Nigerian with deep dark skin, a low fade",
                         [("the jacquard jumper", ["g-jacquard-knit-0", "g-jacquard-knit-3"]), ("the wool trousers", ["g-navy-officer-0", "g-navy-officer-4"]), ("the loafers", ["g-tassel-loafers-5", "g-tassel-loafers-3"])],
                         "The jumper ends at the hips: its wool is thick with a sharp pattern, a cream collar and red edges, the wide "
-                        "trousers fall straight and break on the loafers", "smile", "", "clay"),
+                        "trousers fall straight and break on the loafers", "easy", "", "clay"),
 }
 WOMAN = "render-w-coat"
 MAN = "render-m-polo"
@@ -188,7 +188,7 @@ TWINS = {
                            "satin is thick, opaque and fluid, a very pale pink, with a soft sheen", "even"),
     "render-w-knit": (WOMAN, [("the jumper", ["g-red-jumper-3"]), ("the pinstriped trousers", ["g-pinstripe-trousers-m", "g-pinstripe-trousers-d"]), SNEAKERS],
                       "The jumper ends at the hips: its cashmere is soft with a light halo of fibres, the navy wool of the trousers has "
-                      "fine, straight stripes, is wide and pleated and rests on the sneakers", "smile"),
+                      "fine, straight stripes, is wide and pleated and rests on the sneakers", "easy"),
     MAN: ("v6/render-m-polo", [("the knitted polo, tucked in", ["g-black-knit-polo-m", "g-black-knit-polo-d"]), ECRU, LOAFERS],
           "The polo has a small two-button placket and a fine check knit, black on black, the wide trousers cross over at the front, fall straight and "
           "break on the loafers", "easy"),
@@ -203,7 +203,7 @@ TWINS = {
                           "stitching and rests on the sneakers", "pocket"),
     "render-m-oxford": (MAN, [("the shirt, tucked in, its top button open", ["g-white-oxford-shirt-m", "g-white-oxford-shirt-d"]), WIDE, ("the loafers", ["g-penny-loafers-0", "g-penny-loafers-1"])],
                         "The oxford cotton is crisp and opaque with a buttoned-down collar, the pleated trousers are wide, fall straight and "
-                        "break on the loafers", "smile"),
+                        "break on the loafers", "easy"),
 }
 
 

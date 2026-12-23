@@ -39,12 +39,12 @@ POSES = {
             "calm and confident look into the camera.",
     "easy": EASE + "the weight settled on one leg, both arms loose with a little air between them and the body, soft hands, "
             "shoulders relaxed, a calm and confident look into the camera.",
-    "smile": EASE + "the weight settled on one leg, both arms loose with a little air between them and the body, soft hands, "
-             "shoulders relaxed, a natural, warm smile into the camera.",
+    "easy": EASE + "the weight settled on one leg, both arms loose with a little air between them and the body, soft hands, "
+             "shoulders relaxed, a calm look into the camera.",
     "step": "At the end of a slow step towards the camera: one foot ahead of the other, both soles on the ground, arms loose, "
             "shoulders relaxed, a calm and confident look into the camera.",
     "turn": "The body turned slightly to one side and the face to the camera, the weight on the back leg, arms loose with soft "
-            "hands, shoulders relaxed, the start of a natural smile.",
+            "hands, shoulders relaxed, a calm, neutral face.",
 }
 WHITE_TEE = ("the T-shirt", ["g-white-tee-4"])
 # id: (person; what each image is; how it is worn and falls; pose; its pocketed layer; paper)
@@ -82,7 +82,7 @@ WALL = {
     "wall-w-breton": ("a woman in her mid-twenties, Chinese, a sleek black chin-length bob",
                       [("the striped jumper, its front tucked in", ["g-breton-jumper-0"]), ("the jeans", ["g-washed-jeans-0", "g-washed-jeans-3"]), ("the ballet flats", ["g-bow-ballerinas-2", "g-bow-ballerinas-5"])],
                       "The jumper is fine and close to the body, with four buttons along one shoulder: its ivory wool has narrow, even, "
-                      "near-black stripes, the washed denim is pale and straight and ends just above the flats", "smile", "", "deep"),
+                      "near-black stripes, the washed denim is pale and straight and ends just above the flats", "easy", "", "deep"),
     "wall-w-greysweats": ("a woman in her mid-twenties, Brazilian with light brown skin, one long braided ponytail over a shoulder",
                           [("the sweatshirt", ["g-grey-sweatshirt-0"]), ("the sweatpants", ["g-grey-sweatpants-0"]), ("the white canvas sneakers", ["g-canvas-sneakers-2", "g-canvas-sneakers-3"])],
                           "A matching set of the same grey marl fleece: the sweatshirt is short and ends at the waist, the trousers are wide and "
@@ -107,7 +107,7 @@ WALL = {
     "wall-w-dotskirt": ("a woman in her late twenties, Korean, long straight black hair with a soft fringe",
                         [("the cardigan, buttoned up and worn as a top", ["g-button-cardigan-1"]), ("the long skirt", ["g-dot-skirt-0", "g-dot-skirt-7"]), ("the sandals", ["g-kitten-sandals-1", "g-kitten-sandals-0"])],
                         "The cardigan ends at the waist of the skirt: its grey merino is fine, with small white buttons, the skirt is gathered at "
-                        "the waist, full and long, close to the ankle: its black silk is matt and opaque, with large white dots", "smile", "", "pale"),
+                        "the waist, full and long, close to the ankle: its black silk is matt and opaque, with large white dots", "easy", "", "pale"),
     "wall-m-charcoalsuit": ("a man in his early thirties, Pakistani, short black hair and a short neat beard",
                             [("the jacket, worn open", ["g-flannel-jacket-1", "g-flannel-jacket-3"]), ("the trousers", ["g-charcoal-trousers-2", "g-charcoal-trousers-3"]), ("the turtleneck", ["g-roll-neck-0"]), ("the shoes", ["g-derbies-1", "g-derbies-0"])],
                             "Jacket and trousers are one suit of the same charcoal flannel: the shoulders fit, the wool is soft and brushed, the "
@@ -123,7 +123,7 @@ WALL = {
     "wall-m-whiteshirt": ("a man in his late twenties, Nigerian with deep dark skin, a low fade",
                           [("the shirt, tucked in, its top button open", ["g-poplin-shirt-0", "g-poplin-shirt-1"]), ("the pleated trousers", ["g-wool-trousers-0", "g-wool-trousers-3"]), ("the loafers", ["g-suede-weejuns-1", "g-suede-weejuns-0"])],
                           "The white poplin is crisp, opaque and a little oversized, the black wool trousers are high-waisted and full and break "
-                          "once on the loafers", "smile", "", "light"),
+                          "once on the loafers", "easy", "", "light"),
     "wall-m-fisherman": ("a man in his late twenties, Senegalese with deep dark skin, long locs tied half back",
                          [("the cable-knit cardigan, buttoned up", ["g-fisherman-cardigan-0", "g-fisherman-cardigan-1"]), ("the T-shirt, which only shows at the neck", ["g-white-tee-4"]), ("the pleated trousers", ["g-moleskin-trousers-4", "g-moleskin-trousers-5"]), ("the lace-up boots", ["g-mountain-boots-1", "g-mountain-boots-4"])],
                          "The cardigan ends at the hips: its undyed wool is thick, with raised cables, the ecru moleskin is dense and matt, full in "

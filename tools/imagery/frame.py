@@ -14,21 +14,23 @@ from PIL import Image
 # --studio in src/styles/tokens.css: the pages' panels have the same colour. AVIF, WebP and JPEG all give this one back
 # exactly, in Safari too. One level more red and Safari shows the picture's edge.
 STUDIO = "f0f0ee"
-# Four neutral greys: black clothes stand on the paler ones, white clothes on the darker ones, no neighbours on the same.
-PAPERS = {"pale": "e6e6e6", "light": "d8d8d8", "mid": "cacaca", "deep": "bdbdbd", "twin": "dedbd7"}
+# The soft coloured papers of the first hero (founder, 2026-12-23), as they are on the floor, no neighbours on the same.
+# The try-ons' twins keep their own.
+PAPERS = {"grey": "d8d5d1", "oat": "ddd3c7", "stone": "d2cabf", "sage": "cfd1c9", "blue": "c4cad6", "blush": "e4d0ca",
+          "sand": "decfc0", "taupe": "cabfb7", "concrete": "cbcbca", "clay": "dccbbf", "twin": "dedbd7"}
 WALL = {
-    "wall-w-blackblazer": "pale", "wall-w-greycoat": "mid", "wall-w-velvetdress": "pale",
-    "wall-w-ivorysuit": "deep", "wall-w-leatherskirt": "deep", "wall-w-leatherjacket": "pale",
-    "wall-w-checkcoat": "light", "wall-w-breton": "deep", "wall-w-greysweats": "light",
-    "wall-w-cricketvest": "deep", "wall-w-knitdress": "mid", "wall-w-fauxfur": "mid",
-    "wall-w-whitedress": "deep", "wall-w-dotskirt": "pale", "wall-m-charcoalsuit": "pale",
-    "wall-m-blackcoat": "light", "wall-m-leatherjacket": "mid", "wall-m-whiteshirt": "light",
-    "wall-m-fisherman": "deep", "wall-m-snowflake": "mid", "wall-m-checkshirt": "light",
-    "wall-m-hoodie": "pale", "wall-m-blackdenim": "pale", "wall-m-parka": "deep",
-    "wall-m-retropolo": "mid", "wall-m-shorejacket": "deep", "wall-m-houndstooth": "light",
+    "wall-w-bluejeans": "grey", "wall-w-glacierpolo": "blue", "wall-w-fatigues": "sage",
+    "wall-w-putty": "sand", "wall-w-yellowshirt": "oat", "wall-w-rubydress": "taupe",
+    "wall-w-longtrench": "blush", "wall-w-velvet": "clay", "wall-w-greencoat": "concrete",
+    "wall-w-conker": "stone", "wall-w-pleats": "blue", "wall-w-shearling": "sand",
+    "wall-w-trackpants": "concrete", "wall-w-cardigan": "oat", "wall-m-blackpolo": "grey",
+    "wall-m-stripedpolo": "oat", "wall-m-greyknit": "sage", "wall-m-navyovershirt": "sand",
+    "wall-m-shearlingcoat": "taupe", "wall-m-denimjacket": "blue", "wall-m-yellowhoodie": "concrete",
+    "wall-m-rustsuede": "clay", "wall-m-flannelsuit": "stone", "wall-m-leather": "blush",
+    "wall-m-cordcoat": "stone", "wall-m-camo": "sage", "wall-m-rugby": "blush",
 }
 # (width, height), the person's share of the height, how much darker the paper is behind the person than on the floor
-KINDS = {"wall": ((1200, 2400), .80, .07), "render": ((1536, 2048), .86, .07)}
+KINDS = {"wall": ((1200, 2400), .80, .1), "render": ((1536, 2048), .86, .07)}
 LOOK = ((1600, 2400), .80, 0)
 NEAR = (10, 8)          # px around the person that stay as photographed, so hair and wool keep their edge, and their fade
 FLOOR = .16             # a shadow may lie this far up from the soles, as a share of the person's height
@@ -102,9 +104,13 @@ def frame(photo, mask, ground=STUDIO, kind=LOOK):
     h, w = person.shape
 
     # 1 is the backdrop. Whites are brighter: past WHITE they close up towards 255 instead of burning out.
-    light = px / backdrop(px, around(person, 28, 12) <= .02)
+    paper = backdrop(px, around(person, 28, 12) <= .02)
+    light = px / paper
     light = np.where(around(person, 2, 2)[..., None] > .02, light, np.minimum(light, 1))
+    # Only the paper changes colour: inside the person's edge the clothes keep theirs, and take only how light the new one is.
+    inside = (1 - around(~person, 3, 2))[..., None]
     even, knee = ground * light, np.maximum(ground, WHITE)
+    even = even * (1 - inside) + px * (ground.mean() / paper.mean(-1, keepdims=True)) * inside
     even = np.where(even <= knee, even, knee + (255 - knee) * (1 - np.exp((knee - even) / (255 - knee))))
 
     # The floor's shadow, without the grain of the paper and without the person's own colour bleeding into it.

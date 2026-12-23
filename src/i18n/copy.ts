@@ -25,8 +25,8 @@ const en = {
     who: 'The Paris company that makes the DressYou social fashion app. Its only website is dressyouapp.com.',
   },
   // Until the app has a store page its button offers the waitlist (founder, 2026-11-17).
-  get: { app: 'get the app', waitlist: 'join the waitlist', waitlistShort: 'join the waitlist', extension: 'get the extension', qr: 'QR code to download the app' },
-  menu: { label: 'menu' },
+  get: { app: 'get the app', waitlist: 'join the waitlist', extension: 'get the extension', qr: 'QR code to download the app' },
+  menu: { label: 'menu', links: [['manifesto', '/manifesto'], ['about', '/about']] },
   hero: { lines: ['try it on', "before it’s yours."], sub: 'your digital twin. your style. your AI stylist.' },
   how: {
     // Per source, in the phone's order (shop, wardrobe, feed): its heading and its four steps, as the content brief words
@@ -183,8 +183,8 @@ const fr: Copy = {
     tagline: "Essaie-le avant qu’il soit à toi.",
     who: 'L’entreprise parisienne qui crée l’app mode sociale DressYou. Son seul site est dressyouapp.com.',
   },
-  get: { app: "télécharger l’app", waitlist: 'rejoindre la liste d’attente', waitlistShort: 'liste d’attente', extension: "installer l’extension", qr: "QR code pour télécharger l’app" },
-  menu: { label: 'menu' },
+  get: { app: "télécharger l’app", waitlist: 'rejoindre la liste d’attente', extension: "installer l’extension", qr: "QR code pour télécharger l’app" },
+  menu: { label: 'menu', links: [['manifeste', '/manifesto'], ['à propos', '/about']] },
   hero: { lines: ['essaie-le', "avant qu’il soit à toi."], sub: 'ton jumeau numérique. ton style. ton styliste IA.' },
   how: {
     heads: ['essaie depuis tes boutiques préférées.', 'stylise ton dressing.', 'découvre des looks vraiment portés.'],

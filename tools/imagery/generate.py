@@ -86,6 +86,8 @@ def main():
                     print("ok", job["id"], json.dumps(manifest[job["id"]]["usage"]))
                 except urllib.error.HTTPError as e:
                     print("FAIL", job["id"], e.code, e.read().decode()[:400])
+                except OSError as e:   # a timeout or a dropped line: the others go on, and the next run makes this one
+                    print("FAIL", job["id"], e)
                 manifest_file.write_text(json.dumps(manifest, indent=1))
 
 
