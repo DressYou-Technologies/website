@@ -31,7 +31,7 @@ const manifest = JSON.parse(await readFile(new URL('manifest.json', ASSETS), 'ut
 
 // Every string in the data that names an image: anything shaped like an asset id.
 const ids = (value) => typeof value === 'string'
-  ? (/^(twin|render-|wall-|feed-|g-|shop-|letter-)/.test(value) ? [value] : [])
+  ? (/^(twin|render-|wall-|feed-|g-|shop-|manifesto-)/.test(value) ? [value] : [])
   : Array.isArray(value) || (value && typeof value === 'object') ? Object.values(value).flatMap(ids) : [];
 
 test('every image id in the data exists as a master', () => {

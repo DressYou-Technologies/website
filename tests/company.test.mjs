@@ -81,22 +81,22 @@ test('only the roles listed as open are online', async () => {
 // Words alone: a line reads the same whatever word in it is linked or Latin.
 const bare = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, '');
 
-// The manifesto is a letter that says the mission (founder, 2026-12-23): nothing in it waits for a script, and it stays simple.
-test('the manifesto is a letter: every line in order, two pictures, a source for its number, then the waitlist', async () => {
+// The manifesto says the mission in plain words (founder, 2026-12-23): nothing in it waits for a script, and it stays simple.
+test('the manifesto has every line in order, two pictures, a source for its number, then the waitlist', async () => {
   for (const lang of LANGS) {
     const t = MANIFESTO_COPY[lang], page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8');
     const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = bare(main);
-    const lines = t.letter.flatMap((line) => (typeof line === 'string' ? line.replace(/[[\]]/g, '') : line.mission ?? []));
+    const lines = t.lines.flatMap((line) => (typeof line === 'string' ? line.replace(/[[\]]/g, '') : line.mission ?? []));
     let at = 0;
-    for (const line of [t.date, t.dear, t.title, ...lines, t.bye, t.sign]) {
+    for (const line of [t.name, t.title, ...lines]) {
       const found = words.indexOf(bare(line), at);
       assert.ok(found >= 0, `${lang}: "${line}" is missing, or not in its place`);
       at = found + bare(line).length;
     }
     assert.equal(main.match(/<h1/g)?.length, 1, `${lang}: one title`);
-    assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.letter.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
+    assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.lines.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
     assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
-    assert.match(main.slice(main.indexOf('class="sign"')), /class="dock-app/, `${lang}: nothing to do at the end`);
+    assert.match(main.slice(main.lastIndexOf('</p>')), /class="dock-app/, `${lang}: nothing to do at the end`);
     assert.match(page, /name="theme-color" content="#ffffff"/, `${lang}: the browser's bar is not white`);
   }
 });
