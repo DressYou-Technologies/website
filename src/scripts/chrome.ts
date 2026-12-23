@@ -42,9 +42,9 @@ function header(top: HTMLElement) {
   update();
 }
 
-// On phones the logo, the app's button and the menu button take the colour that reads on whatever is under them: sections
-// on a dark ground say so with data-tone="dark", everything else is light. Once the page has scrolled they share a plate,
-// which takes the tone of what passes under its middle, and they follow it.
+// The logo and the buttons each take the colour that reads on whatever is under them: sections on a dark ground say so with
+// data-tone="dark", everything else is light. Once the page has scrolled they share a plate and follow it: always the dark
+// one on wide screens, and on phones the one of what passes under its middle.
 function tone(top: HTMLElement, marks: HTMLElement[]) {
   const phone = window.matchMedia(FULL_MENU_QUERY);
   // The skip link lies over the logo for as long as it holds the focus: it is no ground.
@@ -55,10 +55,10 @@ function tone(top: HTMLElement, marks: HTMLElement[]) {
     // An open dialog is all that can be read under them: the answer waits until it closes.
     if (document.querySelector('dialog[open]')) return;
     // Their place when the header is in, not where it is now: on the way back they would read what is above the screen.
-    const row = top.offsetTop + marks[0].offsetTop + marks[0].offsetHeight / 2, plate = phone.matches && top.classList.contains('folded');
-    const under = plate && isLight(window.innerWidth / 2, row);
-    top.classList.toggle('on-light', under);
-    for (const mark of marks) mark.classList.toggle('on-light', plate ? under : phone.matches && isLight(top.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2, row));
+    const row = top.offsetTop + marks[0].offsetTop + marks[0].offsetHeight / 2, folded = top.classList.contains('folded');
+    const plate = folded && phone.matches && isLight(window.innerWidth / 2, row);
+    top.classList.toggle('on-light', plate);
+    for (const mark of marks) mark.classList.toggle('on-light', folded ? plate : isLight(top.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2, row));
   };
   const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
   window.addEventListener('scroll', queue, { passive: true });
@@ -167,7 +167,7 @@ export function startChrome() {
   steadyViewport();
   const top = document.querySelector<HTMLElement>('.top'), menu = document.querySelector<HTMLElement>('#menu');
   if (top && menu) { header(top); menuPop(menu); }
-  if (top) tone(top, all(top, '.brand, .hdr-app, .hdr-burger'));
+  if (top) tone(top, all(top, '.brand, .hdr-ext, .hdr-app, .hdr-burger'));
   anchors();
   dialogs();
   const langs = document.querySelector<HTMLDetailsElement>('.langs');
