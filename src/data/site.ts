@@ -174,17 +174,12 @@ export const STYLIST: { opinion: ImageId; day: ImageId[]; item: ImageId; goes: I
   event: ['g-taupe-sweater', 'g-black-wide-trousers', 'g-chelsea-boots'],
 };
 
-// The manifesto's pictures (src/components/company/Manifesto.astro): one jacket as a light map, as cloth and worn, the clothes
-// of the sea, the wall's columns (phones show the first two), and one person's outfits.
-export const MANIFESTO: { jacket: { light: ImageId; cloth: ImageId; worn: ImageId }; sea: ImageId[]; wall: ImageId[][]; looks: ImageId[] } = {
+// The manifesto's pictures (src/components/company/Manifesto.astro): one jacket as a light map, as cloth and worn, the twenty
+// items it says are enough (coats, tops, trousers and skirts, shoes), people in the street, and one person's outfits.
+export const MANIFESTO: { jacket: { light: ImageId; cloth: ImageId; worn: ImageId }; twenty: ImageId[]; people: ImageId[]; identity: ImageId[] } = {
   jacket: { light: 'jacket-light', cloth: 'g-navy-overshirt', worn: 'jacket-worn' },
-  sea: ['g-trench', 'g-navy-overshirt', 'g-ecru-trousers', 'g-grey-crewneck', 'g-brown-boots', 'g-dark-straight-jeans', 'g-white-oxford-shirt', 'g-brown-coat', 'g-white-sneakers', 'g-taupe-sweater',
-    'g-black-wide-trousers', 'g-brown-loafers', 'g-white-tank', 'g-barrel-jeans', 'g-black-knit-polo', 'g-zara-coat', 'g-chelsea-boots', 'g-pinstripe-trousers', 'g-black-tee', 'g-black-satin-skirt'],
-  wall: [
-    ['feed-w-market', 'feed-m-canal', 'feed-w-gallery'],
-    ['feed-m-coffee', 'feed-w-bakery', 'feed-m-bridge'],
-    ['feed-w-terrace', 'feed-m-park', 'feed-w-steps'],
-    ['feed-m-stairs', 'feed-w-hallway', 'feed-m-lounge'],
-  ],
-  looks: ['render-w-turtleneck', 'render-w-shirt', 'render-w-coat', 'render-w-knit', 'render-w-slipdress', 'render-w-trench'],
+  twenty: ['g-navy-overshirt', 'g-trench', 'g-zara-coat', 'g-brown-coat', 'g-grey-crewneck', 'g-white-tank', 'g-black-tee', 'g-white-oxford-shirt', 'g-taupe-sweater', 'g-black-knit-polo',
+    'g-barrel-jeans', 'g-ecru-trousers', 'g-black-wide-trousers', 'g-pinstripe-trousers', 'g-dark-straight-jeans', 'g-black-satin-skirt', 'g-white-sneakers', 'g-brown-loafers', 'g-chelsea-boots', 'g-brown-boots'],
+  people: ['feed-w-market', 'feed-m-bridge', 'feed-w-gallery', 'feed-m-park'],
+  identity: ['render-w-trench', 'render-w-coat', 'render-w-shirt', 'render-w-slipdress'],
 };

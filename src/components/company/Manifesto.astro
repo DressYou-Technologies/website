@@ -1,7 +1,7 @@
 ---
 // The manifesto. One jacket opens it: written with the words of its product page, then as cloth, then worn, each state
-// rising over the last while the jacket keeps its place (manifesto.css, no script). Then the words, on white, each with
-// one picture of real clothes, and a night of black silk to end on.
+// rising over the last while the jacket keeps its place (manifesto.css, no script). Then the words, on white, simple and
+// easy to read (founder, 2026-12-23): a claim, one still picture that shows it, the rest. Black silk ends the page.
 import { Picture, getImage } from 'astro:assets';
 import AppButton from '../AppButton.astro';
 import Company from '../../layouts/Company.astro';
@@ -17,6 +17,8 @@ const t = MANIFESTO_COPY[lang], { jacket } = t, pictures = MANIFESTO.jacket;
 const light = await getImage({ src: image(pictures.light), format: 'avif', width: 900, quality: 50 });
 const [before, after] = t.closing.root.split('texere');
 const FORMATS = ['avif', 'webp'] as const, QUALITY = 78;
+// Clothes stand five to a row. Shoes are drawn smaller, as they are.
+const ITEM_WIDTHS = [120, 240, 360, 480], ITEM_SIZES = '(min-width: 900px) 9vw, 17vw', SMALL = /boots|loafers|sneakers/;
 ---
 <Company lang={lang} path="/manifesto" title={t.meta.title} description={t.meta.description} trail={[]}>
   <main id="main" class="mf">
@@ -40,20 +42,19 @@ const FORMATS = ['avif', 'webp'] as const, QUALITY = 78;
       {t.chapters.map((c) => (
         <section class="chapter" id={c.id}>
           <h2 data-rise>{c.title}</h2>
-          <p class="lead">{c.lead}</p>
-          {c.id === 'less' && (
-            <figure class="five"><div role="img" aria-label={c.picture}>{Array.from({ length: 5 }, () => <span><Picture src={image(pictures.cloth)} formats={[...FORMATS]} quality={QUALITY} widths={[160, 240, 360, 480]} sizes="19vw" alt="" loading="lazy" /></span>)}</div><figcaption><a href={RETURNS_SOURCE} rel="noopener">{t.source}</a></figcaption></figure>
-          )}
-          {c.id === 'ocean' && (
-            <div class="sea" role="img" aria-label={c.picture}><canvas></canvas><div class="sprites">{MANIFESTO.sea.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} width={256} alt="" loading="lazy" data-share={/boots|loafers|sneakers/.test(id) ? .62 : 1} />)}</div></div>
-          )}
-          {c.id === 'people' && (
-            <div class="wall" role="img" aria-label={c.picture}>{MANIFESTO.wall.map((column) => <div>{column.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} widths={[320, 480, 640, 800]} sizes="(min-width: 900px) 25vw, (min-width: 600px) 33vw, 50vw" alt="" loading="lazy" />)}</div>)}</div>
-          )}
-          {c.id === 'identity' && (
-            <div class="looks" role="img" aria-label={c.picture}>{MANIFESTO.looks.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} widths={[480, 800, 1152]} sizes="(min-width: 600px) 560px, 100vw" alt="" loading="lazy" />)}</div>
-          )}
-          <div class="more">{c.body.map((p) => <p>{p}</p>)}</div>
+          <div class="text">
+            <p class="lead">{c.lead}</p>
+            {c.id === 'less' && (
+              <figure class="five"><div class="items" role="img" aria-label={c.picture}>{Array.from({ length: 5 }, () => <Picture src={image(pictures.cloth)} formats={[...FORMATS]} quality={QUALITY} widths={ITEM_WIDTHS} sizes={ITEM_SIZES} alt="" loading="lazy" />)}</div><figcaption><a href={RETURNS_SOURCE} rel="noopener">{t.source}</a></figcaption></figure>
+            )}
+            {c.id === 'ocean' && (
+              <div class="items" role="img" aria-label={c.picture}>{MANIFESTO.twenty.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} widths={ITEM_WIDTHS} sizes={ITEM_SIZES} alt="" loading="lazy" class={SMALL.test(id) ? 'small' : undefined} />)}</div>
+            )}
+            {(c.id === 'people' || c.id === 'identity') && (
+              <div class:list={['photos', c.id]} role="img" aria-label={c.picture}>{MANIFESTO[c.id].map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} widths={[240, 360, 480, 640]} sizes="(min-width: 1200px) 12vw, (min-width: 900px) 23vw, (min-width: 600px) 160px, 45vw" alt="" loading="lazy" />)}</div>
+            )}
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
         </section>
       ))}
     </div>
