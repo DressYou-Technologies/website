@@ -34,7 +34,7 @@ POSES = {
     "step": "At the end of a slow step towards the camera: one foot ahead of the other, both soles on the ground, arms loose, "
             "shoulders relaxed, a calm and confident look into the camera.",
     "turn": "The body turned slightly to one side and the face to the camera, the weight on the back leg, arms loose with soft "
-            "hands, shoulders relaxed, the start of a natural smile.",
+            "hands, shoulders relaxed, a calm, neutral face.",
     "even": "Standing straight and relaxed, front-on, the weight even on both feet, arms loose at the sides, a calm look into "
             "the camera.",
 }

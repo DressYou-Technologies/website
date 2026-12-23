@@ -239,18 +239,15 @@ test('without store links the app button offers the waitlist and the extension w
   }
 });
 
-// On phones the header has no room for the French label, so its button carries a short one too (founder, 2026-12-22); the
-// home page repeats the button halfway, as the header leaves on the way down.
-test("the waitlist button is on the page's first screen, in the header, halfway down and at the end, in each language", () => {
+// The page asks at its start and at its end, and the header in between, on wide screens (founder, 2026-12-23).
+test("the waitlist button is on the page's first screen, in the header and the menu, and at the end, in each language", () => {
   for (const lang of LANGS) {
     const { get } = COPY[lang], header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
-    const button = header.match(/<span class="hdr-app"[\s\S]*?<\/button>/)?.[0] ?? '';
-    assert.deepEqual([...button.matchAll(/<span class="(long|short)"[^>]*>([^<]*)</g)].map(([, kind, label]) => [kind, decode(label)]), [['long', get.waitlist], ['short', get.waitlistShort]], lang);
-    assert.ok(get.waitlistShort.length <= 17, `${lang}: "${get.waitlistShort}" is too long for a phone's header`);
+    for (const part of [/<span class="hdr-app"[\s\S]*?<\/button>/, /<button[^>]*class="menu-app"[\s\S]*?<\/button>/]) assert.equal(decode(text(header.match(part)?.[0] ?? '')), get.waitlist, `${lang}: ${part}`);
     const at = [...home[lang].matchAll(/<button[^>]*class="dock-app[^"]*"[^>]*>/g)];
-    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false, false], `${lang}: the first one only is marked as the page's first`);
-    const [hero, bento, faq] = ['hero', 'more', 'faq'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
-    for (const section of [hero, bento, faq]) assert.match(section, /class="dock-app/, lang);
+    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false], `${lang}: the first one only is marked as the page's first`);
+    const [hero, faq] = ['hero', 'faq'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
+    for (const section of [hero, faq]) assert.match(section, /class="dock-app/, lang);
   }
 });
 
@@ -425,8 +422,8 @@ test('the footer links the home page sections first and the legal pages last, ea
 });
 
 // Only finished pages are linked (founder, 2026-10-31): careers, press and help wait. The language follows the browser and
-// can be changed in the footer, so neither the header nor the menu links another page (founder, 2026-12-22).
-test('the header logo goes home, and the header and the menu link no other page', async () => {
+// can be changed in the footer. The header and the menu link the manifesto and the about page (founder, 2026-12-23).
+test('the header logo goes home, and the header and the menu link the manifesto and the about page only', async () => {
   for (const lang of LANGS) {
     const header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
     const brand = header.match(/<a class="brand"[\s\S]*?<\/a>/)?.[0] ?? '';
@@ -435,9 +432,10 @@ test('the header logo goes home, and the header and the menu link no other page'
     assert.deepEqual([...brand.matchAll(/<img[^>]*src="[^"]*\/(wordmark-(?:white|black))[^"]*"/g)].map((m) => m[1]), ['wordmark-white', 'wordmark-black'], lang);
     assert.match(header, /<button[^>]*popovertarget="menu"/, `${lang}: no menu button`);
     const linksOf = (part, link) => [...part.matchAll(link)].map(([, href, label]) => [decode(text(label)), href]);
+    const links = COPY[lang].menu.links.map(([label, path]) => [label, localize(lang, path)]);
     const bar = header.match(/<div class="bar"[\s\S]*?(?=<div id="menu")/)[0], menu = header.slice(header.indexOf('id="menu"'));
-    assert.deepEqual(linksOf(bar, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [], `${lang}: the header`);
-    assert.deepEqual(linksOf(menu, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), [], `${lang}: the menu`);
+    assert.deepEqual(linksOf(bar, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), links, `${lang}: the header`);
+    assert.deepEqual(linksOf(menu, /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g), links, `${lang}: the menu`);
     for (const path of ['/careers', '/press', '/help']) {
       await assert.rejects(access(new URL(fileOf(lang, path), DIST)), `${lang} ${path} is still built`);
     }
@@ -662,7 +660,7 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   for (const path of ['/', '/fr', '/legal/privacy', '/guides/feed.xml', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
     assert.deepEqual(policy(path), ['same-site'], path);
   }
-  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-cricketvest.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
+  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-velvet.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
     assert.deepEqual(policy(path), ['cross-origin'], path);
   }
   assert.match(all['permissions-policy'] ?? '', /camera=\(\)/);

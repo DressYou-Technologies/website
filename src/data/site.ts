@@ -27,18 +27,18 @@ export const LINKS: { appUrl: string | null; extensionUrl: string | null; email:
   support: 'support@dressyouapp.com',
 };
 
-// Column-major: 9 columns on the hero cylinder, 3 tiles each. In DressYou's own colours (founder, 2026-12-22): black, grey,
-// white and cream, and hardly any other.
+// Column-major: 9 columns on the hero cylinder, 3 tiles each; a phone shows the middle five. Every style, on soft papers of
+// many colours, in four calm poses, and nobody smiles (founder, 2026-12-23). No neighbours stand on the same paper.
 export const WALL: ImageId[][] = [
-  ['wall-w-cricketvest', 'wall-m-leatherjacket', 'wall-w-dotskirt'],
-  ['wall-m-blackdenim', 'wall-w-checkcoat', 'wall-m-fisherman'],
-  ['wall-w-knitdress', 'wall-m-parka', 'wall-w-leatherjacket'],
-  ['wall-m-houndstooth', 'wall-w-greycoat', 'wall-m-whiteshirt'],
-  ['wall-w-whitedress', 'wall-m-charcoalsuit', 'wall-w-breton'],
-  ['wall-m-blackcoat', 'wall-w-fauxfur', 'wall-m-checkshirt'],
-  ['wall-w-leatherskirt', 'wall-m-hoodie', 'wall-w-ivorysuit'],
-  ['wall-m-retropolo', 'wall-w-greysweats', 'wall-m-snowflake'],
-  ['wall-w-blackblazer', 'wall-m-shorejacket', 'wall-w-velvetdress'],
+  ['wall-w-bluejeans', 'wall-m-greyknit', 'wall-w-cardigan'],
+  ['wall-m-stripedpolo', 'wall-w-conker', 'wall-m-navyovershirt'],
+  ['wall-w-rubydress', 'wall-m-denimjacket', 'wall-w-yellowshirt'],
+  ['wall-m-camo', 'wall-w-velvet', 'wall-m-flannelsuit'],
+  ['wall-w-longtrench', 'wall-m-yellowhoodie', 'wall-w-glacierpolo'],
+  ['wall-m-shearlingcoat', 'wall-w-fatigues', 'wall-m-leather'],
+  ['wall-w-greencoat', 'wall-m-rustsuede', 'wall-w-shearling'],
+  ['wall-m-rugby', 'wall-w-trackpants', 'wall-m-blackpolo'],
+  ['wall-w-pleats', 'wall-m-cordcoat', 'wall-w-putty'],
 ];
 
 // Real shops' product pages as their phone sites lay them out, each with the shop's own packshot (founder, 2026-11-01):
