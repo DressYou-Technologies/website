@@ -1,5 +1,5 @@
 // Every image slot on the page, by master file stem in src/assets/{people,feed,garments}.
-// The images are temporary generated placeholders; swapping one is a change here and a new master.
+// The images are temporary; swapping one is a change here and a new master.
 
 import type { Lang } from '../i18n/lang';
 
@@ -27,17 +27,18 @@ export const LINKS: { appUrl: string | null; extensionUrl: string | null; email:
   support: 'support@dressyouapp.com',
 };
 
-// Column-major: 9 columns on the hero cylinder, 3 tiles each.
+// Column-major: 9 columns on the hero cylinder, 3 tiles each. In DressYou's own colours (founder, 2026-12-22): black, grey,
+// white and cream, and hardly any other.
 export const WALL: ImageId[][] = [
-  ['wall-w-tank', 'wall-m-locs', 'wall-w-silver'],
-  ['wall-m-suit', 'wall-w-braids', 'wall-m-knit'],
-  ['wall-w-curls', 'wall-m-skate', 'wall-w-hijab'],
-  ['wall-m-polo', 'wall-w-afro', 'wall-m-camel'],
-  ['wall-w-street', 'wall-m-athletic', 'wall-w-wrap'],
-  ['wall-m-denim', 'wall-w-linen', 'wall-m-leather'],
-  ['wall-w-red', 'wall-m-overshirt', 'wall-w-pleats'],
-  ['wall-m-workwear', 'wall-w-knitset', 'wall-m-varsity'],
-  ['wall-w-blonde', 'wall-m-preppy', 'wall-w-track'],
+  ['wall-w-cricketvest', 'wall-m-leatherjacket', 'wall-w-dotskirt'],
+  ['wall-m-blackdenim', 'wall-w-checkcoat', 'wall-m-fisherman'],
+  ['wall-w-knitdress', 'wall-m-parka', 'wall-w-leatherjacket'],
+  ['wall-m-houndstooth', 'wall-w-greycoat', 'wall-m-whiteshirt'],
+  ['wall-w-whitedress', 'wall-m-charcoalsuit', 'wall-w-breton'],
+  ['wall-m-blackcoat', 'wall-w-fauxfur', 'wall-m-checkshirt'],
+  ['wall-w-leatherskirt', 'wall-m-hoodie', 'wall-w-ivorysuit'],
+  ['wall-m-retropolo', 'wall-w-greysweats', 'wall-m-snowflake'],
+  ['wall-w-blackblazer', 'wall-m-shorejacket', 'wall-w-velvetdress'],
 ];
 
 // Real shops' product pages as their phone sites lay them out, each with the shop's own packshot (founder, 2026-11-01):
@@ -46,21 +47,23 @@ export const WALL: ImageId[][] = [
 export type Shop = 'uniqlo' | 'arcteryx' | 'zara';
 export interface ShopPage { shop: Shop; domain: string; image: ImageId }
 // The phone's try-ons are studio photos in the hero's recipe (founder, 2026-10-30), not cutouts.
-// Each try-on room lists the outfit's pieces as the app does (NavTryOnRoom): every one a cutout, whole on its tile.
-// Their names and sizes are copy (src/i18n/copy.ts, how.tryOn.rooms), in the same order.
-// Explore opens a post into the posts after it, as the app's post view does (NavLookTall); `items` is how many pieces a
-// post links, which shows its "try". Their captions are copy (how.feed.posts), in the same order.
-// The wardrobe (NavWardrobeC): each piece with its brand (the shop it came from, data/manifest.json) and its type; `fav`
-// shows the heart, `missing` the amber dot of a piece with details to complete.
-export type PieceKind = 'outerwear' | 'tops' | 'bottoms' | 'shoes' | 'accessories';
-export interface WardrobePiece { id: ImageId; brand: string; kind: PieceKind; fav?: boolean; missing?: boolean }
-// The outfit maker (NavOutfitMaker): one row per type, swiped from `from` to `to`; a row with no pieces shows its word.
-export interface MakerRow { kind: PieceKind; items: ImageId[]; from: number; to: number }
-export interface ExplorePost extends Post { items?: number; counts: [number, number, number, number] }
+// The app's own screens follow the app as built (captured 2026-12-21), but the outfit builder, which follows the design its
+// first release ships (approved 2026-12-19). Each piece's brand is the shop it came from (assets/manifest.json).
+// Each try-on room lists the outfit's pieces (`pieces`, or the ones the builder's places wear), every one a cutout, whole on
+// its tile. `price` is the first one's where it is still to buy: the room's button then opens its shop. Their names are copy
+// (src/i18n/copy.ts, how.tryOn.rooms), in the same order.
+// Explore opens a post into the posts after it; `items` is how many pieces a post links, which shows its "try", and `face`
+// is where the poster's is in the photo (its centre, then how much of the width to show), for their picture. Their captions
+// are copy (how.feed.posts), in the same order.
+export type Kind = 'all' | 'favourites' | 'outerwear' | 'tops';
+// One place of the outfit builder: what the wardrobe holds for it, and the piece worn.
+export type Slot = 'top' | 'bottom' | 'shoes' | 'accessories';
+export interface Place { slot: Slot; items: ImageId[]; worn: ImageId }
+export interface ExplorePost extends Post { items?: number; counts: [number, number, number, number]; face: [number, number, number] }
 export const HOW: {
-  shop: { pages: ShopPage[]; garment: ImageId; render: ImageId; pieces: ImageId[]; buy: number };
-  wardrobe: { grid: WardrobePiece[]; start: ImageId; maker: MakerRow[]; render: ImageId; pieces: ImageId[] };
-  feed: { grid: ImageId[]; opened: number; posts: ExplorePost[]; render: ImageId; pieces: ImageId[]; buy: number };
+  shop: { pages: ShopPage[]; garment: ImageId; render: ImageId; pieces: ImageId[]; price: string };
+  wardrobe: { counts: [Kind, number][]; grid: ImageId[]; favourites: ImageId[]; start: ImageId; outfits: ImageId[]; places: Place[]; render: ImageId };
+  feed: { grid: ImageId[]; opened: number; posts: ExplorePost[]; render: ImageId; pieces: ImageId[]; price: string };
 } = {
   shop: {
     pages: [
@@ -71,29 +74,22 @@ export const HOW: {
     garment: 'g-zara-coat',
     render: 'render-w-coat',
     pieces: ['g-zara-coat', 'g-black-wide-trousers'],
-    buy: 0,
+    price: '149 €',
   },
-  // A piece is tapped, its page's "wear it with…" opens the outfit maker, whose rows are swiped to the bottoms and the
-  // shoes; "see it on me" is the tap.
+  // A piece is tapped, its page's "wear it with…" opens the outfit builder with it on, a tap adds the bottoms, another the
+  // shoes, and "try" is the last. The grid is the top of a wardrobe of 52, as the stylist counts it (copy.ts, stylist).
   wardrobe: {
-    grid: [
-      { id: 'g-navy-overshirt', brand: 'Zara', kind: 'outerwear' }, { id: 'g-black-knit-polo', brand: 'Les Deux', kind: 'tops', fav: true },
-      { id: 'g-ecru-trousers', brand: 'Zara', kind: 'bottoms' }, { id: 'g-brown-loafers', brand: 'Sebago', kind: 'shoes' },
-      { id: 'g-white-oxford-shirt', brand: "Drake's", kind: 'tops' }, { id: 'g-black-cap', brand: 'New Era', kind: 'accessories', missing: true },
-      { id: 'g-black-wide-trousers', brand: 'Massimo Dutti', kind: 'bottoms', fav: true }, { id: 'g-grey-crewneck', brand: 'Asket', kind: 'tops' },
-      { id: 'g-white-sneakers', brand: 'Veja', kind: 'shoes', missing: true }, { id: 'g-brown-coat', brand: 'Zara', kind: 'outerwear' },
-      { id: 'g-dark-straight-jeans', brand: 'A.P.C.', kind: 'bottoms', missing: true }, { id: 'g-chelsea-boots', brand: 'Dr. Martens', kind: 'shoes' },
-    ],
+    counts: [['all', 52], ['favourites', 9], ['outerwear', 8], ['tops', 17]],
+    grid: ['g-navy-overshirt', 'g-black-knit-polo', 'g-ecru-trousers', 'g-brown-loafers', 'g-white-oxford-shirt', 'g-black-cap', 'g-black-wide-trousers', 'g-grey-crewneck', 'g-white-sneakers'],
+    favourites: ['g-black-knit-polo', 'g-black-wide-trousers'],
     start: 'g-black-knit-polo',
-    maker: [
-      { kind: 'outerwear', items: [], from: 0, to: 0 },
-      { kind: 'tops', items: ['g-grey-crewneck', 'g-black-knit-polo', 'g-white-oxford-shirt'], from: 1, to: 1 },
-      { kind: 'bottoms', items: ['g-black-wide-trousers', 'g-dark-straight-jeans', 'g-ecru-trousers', 'g-pinstripe-trousers'], from: 0, to: 2 },
-      { kind: 'shoes', items: ['g-chelsea-boots', 'g-white-sneakers', 'g-brown-boots', 'g-brown-loafers'], from: 0, to: 3 },
-      { kind: 'accessories', items: [], from: 0, to: 0 },
+    outfits: ['render-m-overshirt', 'render-m-crewneck', 'render-m-coat'],
+    places: [
+      { slot: 'top', worn: 'g-black-knit-polo', items: ['g-black-knit-polo', 'g-white-oxford-shirt', 'g-grey-crewneck', 'g-taupe-sweater', 'g-grey-tee', 'g-navy-polo', 'g-striped-top', 'g-striped-shirt'] },
+      { slot: 'bottom', worn: 'g-ecru-trousers', items: ['g-black-wide-trousers', 'g-dark-straight-jeans', 'g-ecru-trousers', 'g-pinstripe-trousers', 'g-blue-jeans', 'g-black-trousers', 'g-cream-cords', 'g-brown-cords'] },
+      { slot: 'shoes', worn: 'g-brown-loafers', items: ['g-chelsea-boots', 'g-brown-loafers', 'g-white-sneakers', 'g-canvas-trainers', 'g-suede-boots'] },
     ],
     render: 'render-m-polo',
-    pieces: ['g-black-knit-polo', 'g-ecru-trousers', 'g-brown-loafers'],
   },
   // Explore, as the app shows it: a grid of posts, scrolled down twice, then a post opens (`opened`, a tile the scroll
   // brings into view) into the posts after it, which are swiped through to the last, the one tried. `counts`: likes,
@@ -104,13 +100,13 @@ export const HOW: {
       'feed-m-canal', 'feed-w-gallery', 'feed-m-park', 'feed-w-hallway', 'feed-m-coffee', 'feed-w-trench', 'feed-m-stairs', 'feed-w-terrace'],
     opened: 13,
     posts: [
-      { handle: 'sofia', age: '2h', image: 'feed-w-market', items: 4, counts: [312, 18, 41, 6] },
-      { handle: 'omar', age: '3h', image: 'feed-m-bridge', counts: [187, 9, 12, 3] },
-      { handle: 'linh', age: '4h', image: 'feed-w-shirt', items: 2, counts: [526, 34, 88, 14] },
+      { handle: 'sofia', age: '2h', image: 'feed-w-market', items: 4, counts: [312, 18, 41, 6], face: [.488, .14, .28] },
+      { handle: 'omar', age: '3h', image: 'feed-m-bridge', counts: [187, 9, 12, 3], face: [.625, .24, .22] },
+      { handle: 'linh', age: '4h', image: 'feed-w-shirt', items: 2, counts: [526, 34, 88, 14], face: [.475, .13, .22] },
     ],
     render: 'render-w-shirt',
     pieces: ['g-black-satin-skirt', 'g-white-oxford-shirt'],
-    buy: 0,
+    price: '£59',
   },
 };
 

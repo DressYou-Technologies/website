@@ -1,0 +1,83 @@
+---
+import '../styles/info.css';
+import Base from './Base.astro';
+import AppButton from '../components/AppButton.astro';
+import Finale from '../components/Finale.astro';
+import GetDialog from '../components/GetDialog.astro';
+import Header from '../components/Header.astro';
+import Blocks from '../components/info/Blocks.astro';
+import Closing from '../components/info/Closing.astro';
+import Figure from '../components/info/Figure.astro';
+import Next from '../components/info/Next.astro';
+import Opening from '../components/info/Opening.astro';
+import Rich from '../components/info/Rich.astro';
+import { localize, type Lang } from '../i18n/lang';
+import { ALT } from '../info/alt';
+import { FEATURES, GUIDES } from '../info';
+import { LABELS } from '../info/labels';
+import { longDate, plain, slug, typeset } from '../info/text';
+import type { InfoPage } from '../info/types';
+import { absolute, app, faqPage } from '../lib/schema';
+
+interface Props { page: InfoPage; lang: Lang }
+const { page, lang } = Astro.props;
+const copy = page.copy[lang], t = LABELS[lang];
+const guide = GUIDES.includes(page), about = page.path === '/about';
+// The next ones on the list, going round, so every page is linked from others. The about page introduces them all.
+const siblings = guide ? GUIDES : FEATURES, at = siblings.indexOf(page);
+const related = at < 0 ? siblings : [1, 2, 3].map((k) => siblings[(at + k) % siblings.length]);
+// A line of looks and a guide's items take the page's width. The app's pages have their picture beside the words.
+const picture = guide || 'looks' in page.figure ? 'across' : 'beside';
+const words = (text: string) => plain(text, lang);
+---
+<Base
+  light lang={lang} path={page.path} title={words(copy.title)} description={words(copy.description)} heading={words(copy.h1)}
+  type={about ? 'AboutPage' : 'WebPage'} article={guide} published={page.published} updated={page.updated}
+  trail={guide ? [[t.index.h1, '/guides']] : []} feed={guide ? '/guides/feed.xml' : undefined}
+  share={{ file: `/og/${slug(page.path)}.jpg`, alt: page.share.map((id) => ALT[id][lang]).join(', ') }}
+  nodes={[...(guide ? [] : [app(lang)]), faqPage(absolute(lang, page.path), copy.faq.map(([q, a]) => [words(q), words(a)]))]}
+>
+  <Header lang={lang} light />
+  <main id="main" class="info">
+    <Opening title={copy.h1} lang={lang} picture={picture}>
+      {guide && <a slot="up" class="up" href={localize(lang, '/guides')}><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="m15 18-6-6 6-6" /></svg>{t.guides}</a>}
+      <p><Rich text={copy.answer} lang={lang} /></p>
+      {!guide && <AppButton lang={lang} ink first />}
+      <p class="date">{t.updated} <time datetime={page.updated}>{longDate(page.updated, lang)}</time></p>
+      <Figure slot="picture" figure={page.figure} captions={copy.captions} lang={lang} />
+    </Opening>
+    <article class="body">
+      {copy.sections.map(({ h, body }) => {
+        const across = body.some((block) => typeof block === 'object' && 'steps' in block);
+        return <section class:list={[across ? 'across' : 'halves']}><h2 id={slug(h)}>{typeset(h, lang)}</h2><div><Blocks blocks={body} lang={lang} shots={across ? page.steps : undefined} /></div></section>;
+      })}
+      <section class="halves">
+        <h2 id="questions">{t.questions}</h2>
+        <div class="faq">{copy.faq.map(([question, answer]) => <div><h3><Rich text={question} lang={lang} /></h3><p><Rich text={answer} lang={lang} /></p></div>)}</div>
+      </section>
+    </article>
+    <Next pages={related} lang={lang} title={guide ? t.moreGuides : t.moreFeatures} all={guide ? { href: localize(lang, '/guides'), label: t.all } : undefined} />
+    <Closing lang={lang} />
+  </main>
+  <Finale lang={lang} path={page.path} />
+  <GetDialog lang={lang} />
+</Base>
+
+<script>
+  import { startChrome } from '../scripts/chrome';
+  startChrome();
+</script>
+
+<style>
+  .up { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -4px; color: rgba(10,10,11,.7); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+  .up svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { .up:hover { color: var(--ink); } }
+
+  .across { --between: var(--gap); }
+  .across h2 { margin-bottom: var(--under); }
+  .faq > div { padding: 18px 0; border-top: var(--line); }
+  .faq > div:first-child { padding-top: 0; border-top: 0; }
+  .faq > div:last-child { padding-bottom: 0; }
+  .faq h3 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.45; }
+  .faq p { margin: 0; max-width: 44rem; color: rgba(10,10,11,.76); }
+</style>

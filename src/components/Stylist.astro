@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import StylistChecks from './StylistChecks.astro';
 import { HOW, STYLIST } from '../data/site';
-import { image } from '../lib/image';
+import { QUALITY, image } from '../lib/image';
 import { COPY } from '../i18n/copy';
 import type { Lang } from '../i18n/lang';
 
@@ -62,7 +62,7 @@ const TABS = (['opinion', 'day', 'item', 'look', 'event'] as const).map((icon, k
             </div>
           </div>
           <div class="sg" data-q={t.look.q}>
-            <div class="sq"><span class="sq-item"><span class="piece mini"><Picture class="worn" src={image(STYLIST.look)} formats={['avif', 'webp']} widths={[80, 160]} sizes="44px" alt="" loading="lazy" /></span><span class="sq-meta"><b>{t.look.item}</b><span>{t.look.worn}</span></span></span>{t.look.q}</div>
+            <div class="sq"><span class="sq-item"><span class="piece mini"><Picture class="worn" src={image(STYLIST.look)} formats={['avif', 'webp']} quality={QUALITY} widths={[80, 160]} sizes="44px" alt="" loading="lazy" /></span><span class="sq-meta"><b>{t.look.item}</b><span>{t.look.worn}</span></span></span>{t.look.q}</div>
             <div class="sa">
               <StylistChecks title={t.checked} checks={t.look.checks} />
               <p class="sin sbub">{t.look.a}</p>

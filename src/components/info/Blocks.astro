@@ -1,0 +1,89 @@
+---
+import Rich from './Rich.astro';
+import Shot from './Shot.astro';
+import type { ImageId } from '../../data/site';
+import type { Lang } from '../../i18n/lang';
+import { typeset } from '../../info/text';
+import type { Block } from '../../info/types';
+
+// `shots`: what each step shows, where the page has pictures for them.
+interface Props { blocks: Block[]; lang: Lang; shots?: ImageId[][] }
+const { blocks, lang, shots } = Astro.props;
+---
+{blocks.map((block) => {
+  if (typeof block === 'string') return <p><Rich text={block} lang={lang} /></p>;
+  if ('list' in block) return <ul class="list">{block.list.map((item) => <li><Rich text={item} lang={lang} /></li>)}</ul>;
+  if ('steps' in block) return (
+    <ol class:list={['steps', { shown: shots }]}>{block.steps.map(([title, text], i) => (
+      <li>{shots && <Shot ids={shots[i]} lang={lang} span={[30, 44, 22.5]} />}<div><h3>{typeset(title, lang)}</h3><p><Rich text={text} lang={lang} /></p></div></li>
+    ))}</ol>
+  );
+  if ('facts' in block) return <dl class="facts">{block.facts.map(([label, value]) => <div><dt>{typeset(label, lang)}</dt><dd><Rich text={value} lang={lang} /></dd></div>)}</dl>;
+  // The roles say again what the elements already mean: phones lay a stacked table out as blocks, and browsers then stop
+  // telling a screen reader it is a table.
+  const { caption, head, rows, stack } = block.table;
+  return (
+    <div class:list={['table', { stack, 'many-columns': head.length > 2 }]}>
+      <table role="table">
+        <caption>{typeset(caption, lang)}</caption>
+        <thead role="rowgroup"><tr role="row">{head.map((cell) => <th role="columnheader" scope="col">{typeset(cell, lang)}</th>)}</tr></thead>
+        <tbody role="rowgroup">{rows.map(([first, ...rest]) => (
+          <tr role="row"><th role="rowheader" scope="row"><Rich text={first} lang={lang} /></th>{rest.map((cell, i) => <td role="cell" data-label={typeset(head[i + 1], lang)}><Rich text={cell} lang={lang} /></td>)}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+})}
+
+<style>
+  p, .list, .facts, .steps, .table { margin: 0 0 20px; }
+  :is(p, .list, .facts, .steps, .table):last-child { margin-bottom: 0; }
+  p, .list { max-width: 44rem; }
+  p, .list, dd, td { color: rgba(10,10,11,.76); }
+  .list { padding: 0; list-style: none; }
+  .list li { position: relative; padding-left: 22px; }
+  .list li + li { margin-top: 14px; }
+  .list li::before { content: ''; position: absolute; left: 2px; top: calc(.5lh - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+  /* The steps go across the page, four in a row, each under its picture when it has one. The browser numbers them. */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); padding: 0; list-style: none; counter-reset: step; }
+  .steps li { display: grid; align-content: start; gap: 18px; counter-increment: step; }
+  .steps h3 { margin: 0 0 6px; font-size: 1.125rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; }
+  .steps h3::before { content: counter(step) '. '; }
+  .steps p { margin: 0; }
+  @media (max-width: 899.98px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599.98px) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps.shown li { grid-template-columns: 116px minmax(0, 1fr); gap: 16px; }
+  }
+
+  .facts > div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: var(--line); }
+  .facts > div:first-child { padding-top: 0; border-top: 0; }
+  dt { font-weight: 700; letter-spacing: -.01em; }
+  dd { margin: 0; }
+
+  /* A wide table scrolls in its own box, never the page. */
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; line-height: 1.45; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  th, td { padding: 14px 24px 14px 0; border-top: var(--line); text-align: left; vertical-align: top; }
+  thead th { padding-block: 0 10px; border: 0; color: rgba(10,10,11,.6); font-size: .875rem; font-weight: 600; }
+  tbody th { font-weight: 700; letter-spacing: -.01em; }
+  @media (min-width: 600px) { .stack tbody th { width: 9rem; } }
+  @media (min-width: 1200px) { .stack tbody th { width: 14.5rem; } }
+  .table:not(.stack) :is(th, td) { white-space: nowrap; }
+  :is(th, td):last-child { padding-right: 0; }
+
+  @media (max-width: 599.98px) {
+    .facts > div { grid-template-columns: minmax(0, 1fr); }
+    .table:not(.stack) :is(th, td) { padding-right: 16px; }
+    .stack :is(table, tbody, tr, th, td) { display: block; width: auto; }
+    .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .stack tr { padding: 14px 0; border-top: var(--line); }
+    .stack tbody tr:first-child { padding-top: 0; border-top: 0; }
+    .stack :is(tbody th, td) { padding: 0; border: 0; }
+    .stack td { margin-top: 4px; }
+    /* The first cell reads on from the row's heading. Any other says what it is. */
+    .stack td:nth-child(n + 3)::before { content: attr(data-label) ' '; display: block; margin-top: 8px; color: rgba(10,10,11,.6); font-size: .8125rem; font-weight: 600; }
+  }
+</style>

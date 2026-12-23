@@ -1,0 +1,40 @@
+---
+import { typeset } from '../../info/text';
+import type { Lang } from '../../i18n/lang';
+
+// The first screen of an information page: its title, what it answers, and its picture if it has one. The picture stands
+// beside the words, or goes across the page under them and takes the height the screen has left. A list of cards has its
+// own height.
+interface Props { title: string; lang: Lang; picture?: 'beside' | 'across' | 'list' }
+const { title, lang, picture } = Astro.props;
+---
+<section class:list={['opening halves', picture]}>
+  <slot name="up" />
+  <h1>{typeset(title, lang)}</h1>
+  <div class="lead"><slot /></div>
+  {picture && <div class="picture"><slot name="picture" /></div>}
+</section>
+
+<style>
+  .opening { padding-top: calc(var(--header-clear) + clamp(8px, 2vw, 24px)); }
+  h1 { margin: 0; font-size: clamp(2.375rem, 4.2vw, 4.5rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.03; }
+  .lead { margin-top: 20px; }
+  .lead :global(:is(p, pre)) { margin: 0; max-width: 36em; color: rgba(10,10,11,.76); font-size: clamp(1.0625rem, 1.25vw, 1.25rem); font-weight: 500; line-height: 1.55; }
+  .lead :global(.dock-app) { margin-top: 28px; }
+  .lead :global(p.date) { margin-top: 20px; color: rgba(10,10,11,.6); font-size: .875rem; }
+  .picture { margin-top: clamp(28px, 3vw, 44px); }
+  @media (min-width: 900px) {
+    .opening:not(.beside) { grid-template-rows: auto auto 1fr; }
+    .opening:not(.beside) > :global(.up) { grid-area: 1 / 1 / auto / -1; justify-self: start; }
+    .opening:not(.beside) h1 { grid-area: 2 / 1; }
+    .opening:not(.beside) .lead { grid-area: 2 / 2; margin-top: .5em; }
+    .opening:not(.beside) .picture { grid-area: 3 / 1 / auto / -1; }
+    /* The words sit at mid-height of the picture, which ends with the screen. */
+    .beside { grid-template-rows: 1fr auto auto 1fr; padding-top: var(--header-clear); }
+    .beside h1 { grid-area: 2 / 1; }
+    .beside .lead { grid-area: 3 / 1; margin-top: clamp(20px, 2vw, 32px); }
+    .beside .picture { grid-area: 1 / 2 / -1; margin-top: 0; }
+  }
+  /* On a landscape screen the picture ends with it (Figure.astro has the other half of this). */
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) { .across { grid-template-rows: auto auto minmax(340px, 1fr); min-height: min(100 * var(--svh) - 12px, 1240px); } }
+</style>

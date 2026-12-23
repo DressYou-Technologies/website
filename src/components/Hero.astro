@@ -13,15 +13,17 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = COPY[lang];
 const columns = cylinder(WALL.length);
+// A phone shows five columns: the outer two on each side are not drawn there, and lazy, so they are not loaded either.
+const onPhone = (i: number) => i >= 2 && i < WALL.length - 2;
 ---
 <section class="hero">
   <div class="band" data-tone="dark">
     <div class="stack" aria-hidden="true">
       <div class="wall">
         {WALL.map((tiles, i) => (
-          <div class="col" style={`--x:${columns[i].x}; --z:${columns[i].z}; --ry:${columns[i].rotateY}deg; --o:${columns[i].opacity.toFixed(2)}`}>
+          <div class:list={['col', { wide: !onPhone(i) }]} style={`--x:${columns[i].x}; --z:${columns[i].z}; --ry:${columns[i].rotateY}deg; --o:${columns[i].opacity.toFixed(2)}`}>
             <div class="lift"><div class="track">
-              {tiles.map((id) => <Picture src={image(id)} formats={['avif', 'webp']} widths={[220, 320, 440]} sizes="clamp(132px, 12vw, 196px)" alt="" loading="eager" decoding="async" />)}
+              {tiles.map((id) => <Picture src={image(id)} formats={['avif', 'webp']} quality={65} widths={[220, 280, 360, 440]} sizes="(max-width: 599.98px) 117px, clamp(132px, 12vw, 196px)" alt="" loading={onPhone(i) ? 'eager' : 'lazy'} decoding="async" />)}
             </div></div>
           </div>
         ))}
@@ -64,5 +66,5 @@ const columns = cylinder(WALL.length);
   /* On phones the headline shows at once: a slow one runs the script seconds after the first paint (founder, 2026-12-22). */
   @media (min-width: 600px) { :global(html.intro) .line > span { opacity: 0; } }
   /* Below 600 px the extension button folds away (the export's clamp); out of the tab order too. After the rule above. */
-  @media (max-width: 599.98px) { .dock :global(.dock-ext) { display: none; } }
+  @media (max-width: 599.98px) { .dock :global(.dock-ext), .col.wide { display: none; } }
 </style>

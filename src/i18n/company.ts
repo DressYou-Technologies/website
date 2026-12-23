@@ -138,7 +138,7 @@ export const TEAM_PATHS = TEAM_ONLINE ? ['/team', ...ROLE_PATHS] : [];
 // mission and the two pictures. Document pages keep their capitals.
 export type Line = string | { mission: [string, string] } | { picture: 'item' | 'app'; alt: string };
 export interface ManifestoCopy {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; share: string };
   name: string; title: string; lines: Line[];
 }
 // The return rate the manifesto quotes.
@@ -146,7 +146,7 @@ export const RETURNS_SOURCE = 'https://www.eea.europa.eu/en/analysis/publication
 
 export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
   en: {
-    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. DressYou’s mission is to let you see them on you before you buy them.' },
+    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. DressYou’s mission is to let you see them on you before you buy them.', share: 'a light grey cashmere jumper on its own, beside the DressYou app, where a man’s digital twin wears it' },
     name: 'Manifesto', title: 'The internet wasn’t made for clothes.',
     lines: [
       'It was made for text. A page, a link, another page. Shops came later and borrowed the same shape: a photo, a price, a button.',
@@ -164,7 +164,7 @@ export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
     ],
   },
   fr: {
-    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: `Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. La mission de DressYou${S}: que tu les voies sur toi avant de les acheter.` },
+    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: `Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. La mission de DressYou${S}: que tu les voies sur toi avant de les acheter.`, share: 'un pull en cachemire gris clair seul, à côté de l’app DressYou, où le jumeau numérique d’un homme le porte' },
     name: 'Manifeste', title: 'Internet n’a pas été fait pour les vêtements.',
     lines: [
       `Il a été fait pour le texte. Une page, un lien, une autre page. Les boutiques sont arrivées ensuite et ont repris la même forme${S}: une photo, un prix, un bouton.`,

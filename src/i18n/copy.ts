@@ -51,35 +51,31 @@ const en = {
       menu: ['Translate Website…', 'Share', 'Add to Bookmarks', 'Add Bookmark to…', 'Find on Page', 'Page Zoom'],
       options: 'Options', more: 'More', actions: ['Copy', 'Add to Bookmarks', 'Add to Reading List', 'View More'],
     },
-    // The app's own words, lowercase as the app kit writes them.
-    // The wardrobe (view C), a piece's page and the outfit maker, as the app words them; `pieces` names the room's pieces
-    // in data/site.ts's HOW.wardrobe.pieces order.
+    // The app's own words, as its string catalogue has them (2026-12-21).
     wardrobe: {
-      title: 'wardrobe', search: 'search', select: 'select', tabs: ['items', 'outfits', 'wish list'],
-      complete: '3 items to complete', fillIn: 'fill in',
-      kinds: { all: 'all', outerwear: 'outerwear', tops: 'tops', bottoms: 'bottoms', shoes: 'shoes', accessories: 'accessories' },
-      piece: { name: 'black knit polo', inOutfits: 'in 3 outfits', wearWith: 'wear it with…' }, see: 'see it on me',
+      title: 'wardrobe', search: 'search', select: 'select', tabs: ['items', 'outfits', 'shop'],
+      kinds: { all: 'all', favourites: 'favourites', outerwear: 'outerwear', tops: 'tops' },
+      inOutfits: 'in 3 outfits', wearWith: 'wear it with…',
     },
+    builder: { clear: 'clear', slots: { top: 'top', bottom: 'bottom', shoes: 'shoes', accessories: 'accessories' }, try: 'try' },
     // Explore's post view (data/site.ts, HOW.feed.posts): each post's caption, and its pieces' count where it has a "try".
-    feed: { search: 'search', follow: 'follow', try: 'try', posts: [{ caption: 'sunday at the flower market', items: '4 items' }, { caption: 'last light on the seine' }, { caption: 'white shirt, black skirt, done.', items: '2 items' }] },
-    // The try-on room as the app words it. Per scene, its pieces (data/site.ts, HOW.*.pieces): its shop, size and price,
-    // or "yours" and its size for a piece already owned. A piece bought from a post names who posted it.
+    feed: { title: 'explore', search: 'search', try: 'try', posts: [{ caption: 'sunday at the flower market', items: '4 items' }, { caption: 'last light on the seine' }, { caption: 'white shirt, black skirt, done.', items: '2 items' }] },
+    // The try-on room. Per scene, its pieces' names, in the order data/site.ts lists them.
     tryOn: {
-      change: 'change', save: 'save', ask: 'ask', friends: 'ask your friends', buyAt: 'buy at',
-      making: 'making your picture', makingLine: 'it keeps going. you get a notification when it is ready.', keep: 'keep browsing', yours: 'yours',
+      change: 'change', ask: 'ask', discuss: 'discuss', buyAt: 'buy at', making: 'making your picture', yours: 'yours',
       rooms: [
-        [{ name: 'midi wool blend coat', from: 'Zara', size: 'M', price: '149 €' }, { name: 'black wide trousers', size: 'M' }],
-        [{ name: 'black knit polo', size: 'L' }, { name: 'ecru wide trousers', size: '32' }, { name: 'brown loafers', size: '43' }],
-        [{ name: 'black satin midi skirt', from: 'Arket', size: 'S', price: '59 €' }, { name: 'white oxford shirt', size: 'S' }],
+        ['midi wool blend coat', 'black wide trousers'],
+        ['black knit polo', 'ecru wide trousers', 'brown loafers'],
+        ['black satin maxi skirt', 'white oxford shirt'],
       ],
     },
     // Per scene: the card beside the phone, then the question. A piece from a shop or the feed gets its size the way the app
     // shows it: the one that fits (ruler) and the one to the person's taste (heart). Clothes already owned need no size.
-    sizeCard: { label: 'recommended size', fit: 'fits you', style: 'as you like it' },
+    sizeCard: { label: 'your size', recommended: 'recommended' },
     scenes: [
-      { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'what goes with it?', a: 'Great pick! It goes with your black trousers and turtleneck. Here are 3 outfits.' },
+      { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', q: 'what goes with it?', a: 'Great pick! It goes with your black trousers and turtleneck. Here are 3 outfits.' },
       { kind: 'facts' as const, label: 'your friday', rows: [['18°', 'weather', 'dry all evening'], ['3', 'outfits', 'with this polo']], q: 'good for friday’s dinner?', a: 'Yes, perfect for dinner. It will be 18° and dry, so no jacket needed.' },
-      { kind: 'size' as const, sizes: ['XS', 'S', 'M', 'L'], fit: 'S', style: 'M', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
+      { kind: 'size' as const, sizes: ['6', '8', '10', '12'], fit: '8', q: 'do i own something similar?', a: 'Yes, your white oxford is very close. Only the skirt would be new.' },
     ],
   },
   more: {
@@ -127,12 +123,27 @@ const en = {
     },
     ask: 'ask your stylist',
   },
+  // What people and assistants ask first. Every answer is a fact of the app's first release, and a longer one is a page of
+  // src/info. A link is written [words](/path).
+  faq: {
+    title: 'your questions.',
+    items: [
+      ['what is DressYou?', 'a social fashion app from Paris, with virtual try-on and an AI stylist. you see clothes from online shops on your digital twin before you buy, you keep your wardrobe in one place, and friends vote on your looks. [more about DressYou](/about).'],
+      ['how does the try-on work?', 'one photo makes your digital twin. then paste a shop link, or share a page from Safari, and you see the item on you in a whole outfit. [see each step](/virtual-try-on).'],
+      ['which shops does it work with?', 'any online shop with a product page. you bring the link, and you buy on the shop’s own page.'],
+      ['does it tell me my size?', 'yes, apart from the picture. the size comes from the shop’s size chart and the clothes you own that fit, never from a photo. [how the size works](/size-recommendation).'],
+      ['what happens to my photo?', 'it is checked, then it makes your digital twin and your outfit pictures, nothing else. the app asks you before an AI provider receives it. it is never sold and never used for ads, and you can delete it. [read the app’s privacy notice](/legal/privacy).'],
+      ['is it free?', 'DressYou is free.'],
+      ['when is it out?', 'it is not out yet. it comes to iPhone first, in French and English. join the waitlist and you get one email when it is.'],
+    ],
+  },
   finale: {
     // Only what exists (founder, 2026-11-16): the home page's sections first, under "product" (founder, 2026-11-17), then
     // the pages. The contact address follows as its own column.
     columns: [
       { label: 'product', links: [['try-on', '/#how'], ['wardrobe and feed', '/#more'], ['AI stylist', '/#stylist']] },
-      { label: 'company', links: [['manifesto', '/manifesto'], ...(TEAM_ONLINE ? [['team', '/team']] : []), ['support', '/support']] },
+      { label: 'guides', links: [['how virtual try-on works', '/virtual-try-on'], ['find your size online', '/size-recommendation'], ['build a digital wardrobe', '/digital-wardrobe'], ['what to ask an AI stylist', '/ai-stylist'], ['what to wear and when', '/guides']] },
+      { label: 'company', links: [['about', '/about'], ['manifesto', '/manifesto'], ...(TEAM_ONLINE ? [['team', '/team']] : []), ['support', '/support']] },
       { label: 'legal', links: [['legal notice', '/legal'], ['privacy', '/privacy'], ['terms of use', '/legal/terms'], ['app privacy', '/legal/privacy']] },
     ],
     contact: 'contact',
@@ -146,7 +157,7 @@ const en = {
     says: { ok: 'check your inbox to confirm.', email: 'this email looks invalid.', closed: 'sign-ups open soon.', failed: 'something went wrong. try again.' },
     appReady: 'get the app.',
   },
-  doc: { updated: 'Last updated' },
+  doc: { updated: 'Last updated', contents: 'Contents' },
   skip: 'skip to content',
   notFound: { title: 'This page does not exist.', text: 'The link may be old.', home: 'Go to the home page' },
   // Where the verification mail lands (src/lib/auth.ts). In the app's words where it has them
@@ -196,26 +207,25 @@ const fr: Copy = {
       options: 'Options', more: 'Plus', actions: ['Copier', 'Ajouter aux signets', 'Ajouter à la liste de lecture', 'Afficher plus'],
     },
     wardrobe: {
-      title: 'dressing', search: 'rechercher', select: 'choisir', tabs: ['vêtements', 'tenues', 'favoris'],
-      complete: '3 articles à compléter', fillIn: 'compléter',
-      kinds: { all: 'tout', outerwear: 'vestes et manteaux', tops: 'hauts', bottoms: 'bas', shoes: 'chaussures', accessories: 'accessoires' },
-      piece: { name: 'polo en maille noir', inOutfits: 'dans 3 tenues', wearWith: 'porter avec…' }, see: 'voir sur moi',
+      title: 'dressing', search: 'chercher', select: 'choisir', tabs: ['articles', 'tenues', 'boutique'],
+      kinds: { all: 'tout', favourites: 'favoris', outerwear: 'vestes et manteaux', tops: 'hauts' },
+      inOutfits: 'dans 3 tenues', wearWith: 'porter avec…',
     },
-    feed: { search: 'rechercher', follow: 'suivre', try: 'essayer', posts: [{ caption: 'dimanche au marché aux fleurs', items: '4 vêtements' }, { caption: 'dernière lumière sur la seine' }, { caption: 'chemise blanche, jupe noire, c’est tout.', items: '2 vêtements' }] },
+    builder: { clear: 'effacer', slots: { top: 'haut', bottom: 'bas', shoes: 'chaussures', accessories: 'accessoires' }, try: 'essayer' },
+    feed: { title: 'explorer', search: 'rechercher', try: 'essayer', posts: [{ caption: 'dimanche au marché aux fleurs', items: '4 articles' }, { caption: 'dernière lumière sur la seine' }, { caption: 'chemise blanche, jupe noire, c’est tout.', items: '2 articles' }] },
     tryOn: {
-      change: 'changer', save: 'enregistrer', ask: 'demander', friends: 'demande à tes amis', buyAt: 'acheter sur',
-      making: 'ton image arrive', makingLine: 'ça continue. tu reçois une notification quand elle est prête.', keep: 'continuer à explorer', yours: 'à toi',
+      change: 'changer', ask: 'demander', discuss: 'discuter', buyAt: 'acheter sur', making: 'ton image arrive', yours: 'à toi',
       rooms: [
-        [{ name: 'manteau mi-long en laine', from: 'Zara', size: 'M', price: '149 €' }, { name: 'pantalon large noir', size: 'M' }],
-        [{ name: 'polo en maille noir', size: 'L' }, { name: 'pantalon large écru', size: '32' }, { name: 'mocassins marron', size: '43' }],
-        [{ name: 'jupe midi en satin noire', from: 'Arket', size: 'S', price: '59 €' }, { name: 'chemise oxford blanche', size: 'S' }],
+        ['manteau mi-long en laine', 'pantalon large noir'],
+        ['polo en maille noir', 'pantalon large écru', 'mocassins marron'],
+        ['jupe longue noire en satin', 'chemise oxford blanche'],
       ],
     },
-    sizeCard: { label: 'taille recommandée', fit: 'ta taille', style: 'comme tu l’aimes' },
+    sizeCard: { label: 'ta taille', recommended: 'recommandée' },
     scenes: [
-      { kind: 'size', sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', style: 'L', q: 'ça va avec quoi ?', a: 'Beau choix ! Ton pantalon noir et ton col roulé vont très bien avec. Voici 3 tenues.' },
+      { kind: 'size', sizes: ['XS', 'S', 'M', 'L', 'XL'], fit: 'M', q: 'ça va avec quoi ?', a: 'Beau choix ! Ton pantalon noir et ton col roulé vont très bien avec. Voici 3 tenues.' },
       { kind: 'facts', label: 'ton vendredi', rows: [['18°', 'météo', 'sec toute la soirée'], ['3', 'tenues', 'avec ce polo']], q: 'pour le dîner de vendredi ?', a: 'Oui, parfait pour ce dîner. Il fera 18° et sec, pas besoin de veste.' },
-      { kind: 'size', sizes: ['XS', 'S', 'M', 'L'], fit: 'S', style: 'M', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
+      { kind: 'size', sizes: ['6', '8', '10', '12'], fit: '8', q: 'j’ai quelque chose de proche ?', a: 'Oui, ta chemise oxford blanche est très proche. Seule la jupe serait nouvelle.' },
     ],
   },
   more: {
@@ -260,10 +270,23 @@ const fr: Copy = {
     },
     ask: 'demande à ton styliste',
   },
+  faq: {
+    title: 'tes questions.',
+    items: [
+      ['c’est quoi, DressYou ?', 'une app mode sociale conçue à Paris, avec essayage virtuel et styliste IA. tu vois les vêtements des boutiques en ligne sur ton jumeau numérique avant d’acheter, tu gardes ton dressing au même endroit, et tes amis votent pour tes looks. [en savoir plus sur DressYou](/about).'],
+      ['comment marche l’essayage ?', 'une photo crée ton jumeau numérique. ensuite, colle le lien d’une boutique ou partage une page depuis Safari, et tu vois l’article sur toi dans une tenue complète. [voir chaque étape](/virtual-try-on).'],
+      ['avec quelles boutiques ça marche ?', 'avec toute boutique en ligne qui a une page produit. tu apportes le lien, et tu achètes sur la page de la boutique.'],
+      ['est-ce que ça me donne ma taille ?', 'oui, à part de l’image. la taille vient du guide des tailles de la boutique et des vêtements que tu as et qui te vont, jamais d’une photo. [comment marche la taille](/size-recommendation).'],
+      ['que devient ma photo ?', 'elle est vérifiée, puis elle sert à créer ton jumeau numérique et tes images de tenues, et à rien d’autre. l’app te demande ton accord avant qu’un fournisseur d’IA la reçoive. elle n’est jamais vendue ni utilisée pour de la publicité, et tu peux la supprimer. [lire la notice de confidentialité de l’app](/legal/privacy).'],
+      ['c’est gratuit ?', 'DressYou est gratuit.'],
+      ['ça sort quand ?', 'l’app n’est pas encore sortie. elle arrive d’abord sur iPhone, en français et en anglais. rejoins la liste d’attente et tu reçois un e-mail à sa sortie.'],
+    ],
+  },
   finale: {
     columns: [
       { label: 'produit', links: [['essayage', '/#how'], ['dressing et fil', '/#more'], ['styliste IA', '/#stylist']] },
-      { label: 'entreprise', links: [['manifeste', '/manifesto'], ...(TEAM_ONLINE ? [['équipe', '/team']] : []), ['assistance', '/support']] },
+      { label: 'guides', links: [['comment marche l’essayage virtuel', '/virtual-try-on'], ['trouver ta taille en ligne', '/size-recommendation'], ['créer un dressing virtuel', '/digital-wardrobe'], ['quoi demander à un styliste IA', '/ai-stylist'], ['quoi porter et quand', '/guides']] },
+      { label: 'entreprise', links: [['à propos', '/about'], ['manifeste', '/manifesto'], ...(TEAM_ONLINE ? [['équipe', '/team']] : []), ['assistance', '/support']] },
       { label: 'légal', links: [['mentions légales', '/legal'], ['confidentialité', '/privacy'], ['conditions d’utilisation', '/legal/terms'], ['confidentialité de l’app', '/legal/privacy']] },
     ],
     contact: 'contact',
@@ -277,7 +300,7 @@ const fr: Copy = {
     says: { ok: 'confirme depuis ta boîte mail.', email: 'adresse e-mail invalide.', closed: 'les inscriptions ouvrent bientôt.', failed: 'une erreur est survenue. réessaie.' },
     appReady: 'télécharger l’app.',
   },
-  doc: { updated: 'Mis à jour le' },
+  doc: { updated: 'Mis à jour le', contents: 'Sommaire' },
   skip: 'aller au contenu',
   notFound: { title: 'Cette page n’existe pas.', text: 'Le lien est peut-être ancien.', home: 'Aller à l’accueil' },
   verified: {

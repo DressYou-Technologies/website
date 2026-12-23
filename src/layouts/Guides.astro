@@ -1,0 +1,42 @@
+---
+import '../styles/info.css';
+import Base from './Base.astro';
+import Finale from '../components/Finale.astro';
+import GetDialog from '../components/GetDialog.astro';
+import Header from '../components/Header.astro';
+import Cards from '../components/info/Cards.astro';
+import Closing from '../components/info/Closing.astro';
+import Opening from '../components/info/Opening.astro';
+import type { Lang } from '../i18n/lang';
+import { ALT } from '../info/alt';
+import { GUIDES } from '../info';
+import { LABELS } from '../info/labels';
+import { absolute } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = LABELS[lang].index;
+const list = {
+  '@type': 'ItemList',
+  itemListElement: GUIDES.map((page, i) => ({ '@type': 'ListItem', position: i + 1, name: page.copy[lang].h1, url: absolute(lang, page.path) })),
+};
+---
+<Base light lang={lang} path="/guides" title={t.title} description={t.description} heading={t.h1} type="CollectionPage" trail={[]} feed="/guides/feed.xml" nodes={[list]}
+  share={{ file: '/og/guides.jpg', alt: GUIDES.map((page) => ALT[page.picture][lang]).join(', ') }}>
+  <Header lang={lang} light />
+  <main id="main" class="info">
+    <Opening title={t.h1} lang={lang} picture="list"><p>{t.lede}</p><Cards slot="picture" pages={GUIDES} lang={lang} heading="h2" wide /></Opening>
+    <Closing lang={lang} />
+  </main>
+  <Finale lang={lang} path="/guides" />
+  <GetDialog lang={lang} />
+</Base>
+
+<script>
+  import { startChrome } from '../scripts/chrome';
+  startChrome();
+</script>
+
+<style>
+  main :global(.closing) { margin-top: clamp(56px, 7vw, 112px); }
+</style>

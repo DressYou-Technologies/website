@@ -2,7 +2,7 @@
 
 python3 -I generate.py <jobs.json> <outDir> [id ...]
 Each job: {"id", "prompt", "size", "quality", optional "refs": ids of earlier outputs to edit from,
-optional "background": "transparent" for a cutout, saved as .png}.
+optional "background": "transparent" for a cutout, optional "format": "png" for no compression at all, optional "model"}.
 """
 import base64
 import concurrent.futures
@@ -15,7 +15,7 @@ import uuid
 MODEL = "gpt-image-2.5-sunburst"
 HOST = "https://api.openai.com/v1/images"
 PARALLEL = 4
-TIMEOUT_SECONDS = 300
+TIMEOUT_SECONDS = 420   # quality "max" takes over a minute, more at busy hours
 KEY_FILE = pathlib.Path.home() / "Startup/DressYou/api/.env"
 
 
@@ -34,7 +34,7 @@ def post(path, body, content_type, key):
 
 
 def ext(job):
-    return "png" if job.get("background") == "transparent" else "jpg"
+    return "png" if job.get("background") == "transparent" else job.get("format", "jpg")
 
 
 def ref_file(out, ref):
@@ -42,9 +42,11 @@ def ref_file(out, ref):
 
 
 def run(job, out, key):
-    fields = {"model": MODEL, "prompt": job["prompt"], "size": job["size"], "quality": job["quality"], "n": 1}
-    fields.update({"background": "transparent", "output_format": "png"} if ext(job) == "png"
-                  else {"output_format": "jpeg", "output_compression": 95})
+    model = job.get("model", MODEL)
+    fields = {"model": model, "prompt": job["prompt"], "size": job["size"], "quality": job["quality"], "n": 1}
+    fields.update({"output_format": "png"} if ext(job) == "png" else {"output_format": "jpeg", "output_compression": 95})
+    if job.get("background"):
+        fields["background"] = job["background"]
     if "refs" not in job:
         data = post("generations", json.dumps(fields).encode(), "application/json", key)
     else:
@@ -59,7 +61,7 @@ def run(job, out, key):
         parts.append(f"--{boundary}--\r\n".encode())
         data = post("edits", b"".join(parts), f"multipart/form-data; boundary={boundary}", key)
     (out / f"{job['id']}.{ext(job)}").write_bytes(base64.b64decode(data["data"][0]["b64_json"]))
-    return {"id": job["id"], "model": MODEL, "usage": data.get("usage"), **{k: job[k] for k in ("prompt", "size", "quality")},
+    return {"id": job["id"], "model": model, "usage": data.get("usage"), **{k: job[k] for k in ("prompt", "size", "quality")},
             **({"refs": job["refs"]} if "refs" in job else {})}
 
 
@@ -72,8 +74,11 @@ def main():
     todo = [j for j in json.loads(jobs_file.read_text())
             if (not only or j["id"] in only) and not (out / f"{j['id']}.{ext(j)}").exists()]
     key = api_key()
-    # Edits read their reference from disk, so they wait for every plain generation first.
-    for wave in ([j for j in todo if "refs" not in j], [j for j in todo if "refs" in j]):
+    # Edits read their references from disk, so a job waits for the ones of this run it is made from.
+    while todo:
+        waiting = {j["id"] for j in todo}
+        wave = [j for j in todo if not waiting & set(j.get("refs", []))]
+        todo = [j for j in todo if j not in wave]
         with concurrent.futures.ThreadPoolExecutor(PARALLEL) as pool:
             for job, fut in [(j, pool.submit(run, j, out, key)) for j in wave]:
                 try:

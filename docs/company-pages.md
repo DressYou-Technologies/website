@@ -3,7 +3,8 @@
 `/team`, `/manifesto` and one page per open role, `/team/<role>` (and `/fr/...`), from the founder's sessions of 19–20 Dec 2026.
 
 **The team page is off for now** (founder, 2026-12-22): it is not built, and nothing links or lists it. `TEAM_ONLINE` in
-`src/i18n/company.ts` brings it back whole: the page, its open roles, its link in the footer, the sitemap.
+`src/i18n/company.ts` brings it back whole: the page, its open roles, its links in the footer and the about page, the sitemap
+and llms.txt.
 
 - Words: `src/i18n/company.ts` (English and French together). The team stays anonymous; open roles are as few as possible.
 - Pages: `src/components/company/`, `src/pages/{,fr/}manifesto.astro`, `src/pages/{,fr/}team/`. They have the site's header,

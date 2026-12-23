@@ -1,0 +1,19 @@
+---
+import AppButton from '../AppButton.astro';
+import type { Lang } from '../../i18n/lang';
+import { LABELS } from '../../info/labels';
+
+// The end of an information page: the site's line and its button, right above the footer.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="closing halves">
+  <h2>{LABELS[lang].closing}</h2>
+  <AppButton lang={lang} ink />
+</section>
+
+<style>
+  .closing { padding-block: clamp(48px, 6vw, 96px) clamp(64px, 8vw, 128px); border-top: var(--line); align-items: center; justify-items: start; }
+  .closing h2 { margin: 0 0 28px; max-width: 12ch; font-size: clamp(2.375rem, 4.2vw, 4.5rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.03; }
+  @media (min-width: 900px) { .closing h2 { margin-bottom: 0; } }
+</style>

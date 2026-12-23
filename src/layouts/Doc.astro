@@ -1,20 +1,37 @@
 ---
+import '../styles/info.css';
 import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Finale from '../components/Finale.astro';
 import GetDialog from '../components/GetDialog.astro';
+import Opening from '../components/info/Opening.astro';
 import { COPY } from '../i18n/copy';
 import type { Lang } from '../i18n/lang';
 
+// The pages of plain words, laid out as the information pages are: support, the legal texts, the answer to a link in an
+// email, a path that does not exist. What comes before the first title opens the page, then each title has its words beside it.
 interface Props { lang: Lang; title: string; path: string; description?: string; updated?: string; noindex?: boolean; nofollow?: boolean }
 const { lang, title, path, description, updated, noindex = false, nofollow = false } = Astro.props;
 const t = COPY[lang].doc;
+const parts = (await Astro.slots.render('default')).trim().split(/(?=<h2[\s>])/);
+const opening = parts[0].startsWith('<h2') ? '' : parts.shift();
+const sections = parts.map((part) => part.split(/(?<=<\/h2>)/));
+// A long text lists its sections first.
+const LONG = 6;
+const contents = sections.flatMap(([h2]) => { const id = h2.match(/\sid="([^"]+)"/)?.[1]; return id ? [{ id, name: h2.replace(/<[^>]+>/g, '') }] : []; });
 ---
-<Base lang={lang} path={path} title={`${title} · DressYou`} description={description} noindex={noindex} nofollow={nofollow}>
-  <Header lang={lang} />
-  <main id="main">
-    <section class="band" data-tone="dark"><h1>{title}</h1>{updated && <p>{t.updated} {updated}</p>}</section>
-    <article class="doc"><slot /></article>
+<Base light lang={lang} path={path} title={`${title} · DressYou`} description={description} noindex={noindex} nofollow={nofollow}>
+  <Header lang={lang} light />
+  <main id="main" class="info">
+    <article class="doc">
+      <Opening title={title} lang={lang}>
+        <Fragment set:html={opening} />
+        {updated && <p class="date">{t.updated} {updated}</p>}
+        {contents.length > LONG && <nav aria-label={t.contents}><ul>{contents.map(({ id, name }) => <li><a href={`#${id}`} set:html={name} /></li>)}</ul></nav>}
+      </Opening>
+      {sections.length > 0 && <div class="body">{sections.map(([h2, words]) => <section class="halves"><Fragment set:html={h2} /><div class="words" set:html={words} /></section>)}</div>}
+    </article>
+    <slot name="after" />
   </main>
   <Finale lang={lang} path={path} />
   <GetDialog lang={lang} />
@@ -26,19 +43,28 @@ const t = COPY[lang].doc;
 </script>
 
 <style>
-  /* The header is white, so the page opens on the site's dark band, as the home page does. */
-  .band { margin: 12px; padding: clamp(120px, 16vw, 180px) clamp(20px, 4vw, 56px) clamp(40px, 6vw, 72px); border-radius: 28px; background: radial-gradient(120% 90% at 50% 0%, #2a2a2a 0%, #0b0b0b 55%, #000 100%); color: #fff; }
-  h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1; }
-  .band p { margin: 16px 0 0; color: #a1a1a1; font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
-  .doc { max-width: 720px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(20px, 4vw, 32px) clamp(56px, 8vw, 96px); font-size: 1.0625rem; line-height: 1.6; }
-  .doc :global(h2) { margin: 40px 0 8px; font-size: 1.375rem; font-weight: 700; letter-spacing: -.03em; }
-  .doc :global(p), .doc :global(ul) { margin: 0 0 12px; color: rgba(10,10,11,.8); }
-  .doc :global(a) { text-decoration-color: rgba(10,10,11,.28); }
-  .doc :global(h3) { margin: 28px 0 6px; font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
+  .doc:last-child { padding-bottom: clamp(56px, 7vw, 112px); }
+  .doc :global(.lead > :is(p, pre) + :is(p, pre)) { margin-top: 12px; }
+  .doc :global(.lead a) { text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
+  .doc :global(p.address) { font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
+  .doc :global(p.address a) { color: var(--ink); }
+  nav { margin-top: clamp(24px, 2.4vw, 36px); padding-top: 14px; border-top: var(--line); }
+  nav ul { margin: 0; padding: 0; list-style: none; column-gap: var(--gap); }
+  nav li { break-inside: avoid; }
+  nav a { display: block; padding-block: 6px; color: rgba(10,10,11,.76); font-size: .9375rem; line-height: 1.45; text-decoration: none; }
+  @media (hover: hover) { nav a:hover { color: var(--ink); text-decoration: underline; } }
+  /* The title stays beside its words while they are read. */
+  @media (min-width: 900px) { section > :global(h2) { position: sticky; top: calc(var(--header-clear) + 8px); align-self: start; } }
+  @media (min-width: 1200px) { nav ul { columns: 2; } }
+  .words { min-width: 0; max-width: 46rem; }
+  .words :global(p), .words :global(ul), .words :global(ol) { margin: 0 0 12px; color: rgba(10,10,11,.8); }
+  .words > :global(:last-child) { margin-bottom: 0; }
+  .words :global(h3) { margin: 36px 0 6px; font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
+  .words > :global(h3:first-child) { margin-top: 0; }
   /* Wide tables scroll inside their own box, never the page. */
-  .doc :global(table) { display: block; overflow-x: auto; margin: 0 0 16px; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
-  .doc :global(th), .doc :global(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(10,10,11,.1); text-align: left; vertical-align: top; }
+  .words :global(table) { display: block; overflow-x: auto; margin: 0 0 16px; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
+  .words :global(th), .words :global(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(10,10,11,.1); text-align: left; vertical-align: top; }
   /* A point the draft leaves open: highlighted wherever it sits, wrapped lines included. */
   .doc :global(mark.open) { padding: 1px 4px; border-radius: 4px; background: #fff1bf; color: #0a0a0a; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .doc :global(.draft) { padding: 12px 16px; border-radius: 12px; background: #fff1bf; color: #0a0a0a; }
+  .doc :global(p.draft) { padding: 12px 16px; border-radius: 12px; background: #fff1bf; color: #0a0a0a; font-size: 1rem; }
 </style>

@@ -54,6 +54,13 @@ export const app = (lang: Lang): Node => ({
   ...(LINKS.appUrl && { installUrl: LINKS.appUrl }),
 });
 
+export const faqPage = (url: string, faq: (readonly [question: string, answer: string])[]): Node => ({
+  '@type': 'FAQPage',
+  '@id': `${url}#questions`,
+  isPartOf: { '@id': `${url}#webpage` },
+  mainEntity: faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+});
+
 export interface PageFacts {
   lang: Lang; path: string; title: string; description: string; image: string;
   type?: 'WebPage' | 'AboutPage' | 'CollectionPage'; heading?: string; published?: string; updated?: string;

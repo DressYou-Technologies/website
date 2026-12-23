@@ -18,7 +18,8 @@ const { lang } = Astro.props;
 const t = MANIFESTO_COPY[lang], path = '/manifesto', LATIN = 'texere';
 const PICTURES = { item: { id: MANIFESTO.item, width: 240 }, app: { id: MANIFESTO.app[lang], width: 300 } };
 ---
-<Base light lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
+<Base light lang={lang} path={path} title={t.meta.title} description={t.meta.description} heading={t.title} trail={[]} article
+  share={{ file: '/og/manifesto.jpg', alt: t.meta.share }}>
   <Header lang={lang} light />
   <main id="main">
     <article class="manifesto">

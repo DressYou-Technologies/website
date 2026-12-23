@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
+import sharp from 'sharp';
 import { MANIFESTO_COPY, OPEN, RETURNS_SOURCE, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
@@ -98,6 +99,18 @@ test('the manifesto has every line in order, two pictures, a source for its numb
     assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
     assert.match(main.slice(main.lastIndexOf('</p>')), /class="dock-app/, `${lang}: nothing to do at the end`);
     assert.match(page, /name="theme-color" content="#ffffff"/, `${lang}: the browser's bar is not white`);
+  }
+});
+
+test('the manifesto is an article without a date, since it shows none, with a share image of its own', async () => {
+  for (const lang of LANGS) {
+    const page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8'), file = 'og/manifesto.jpg';
+    const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((node) => node['@type'] === 'Article');
+    assert.equal(article?.headline, MANIFESTO_COPY[lang].title, lang);
+    assert.doesNotMatch(page, /datePublished|dateModified|article:published_time/, lang);
+    assert.match(page, new RegExp(`<meta property="og:image" content="[^"]*/${file}"`), lang);
+    const { width, height } = await sharp(new URL(file, DIST).pathname).metadata().catch(() => assert.fail(`${lang}: no share image, run scripts/og-image.mjs`));
+    assert.deepEqual([width, height], [1200, 630], lang);
   }
 });
 

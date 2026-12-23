@@ -5,6 +5,7 @@ import { SITE } from '../src/data/site.ts';
 import { TEAM_ONLINE, TEAM_PATHS } from '../src/i18n/company.ts';
 import { COPY } from '../src/i18n/copy.ts';
 import { LANGS, LANG_NAMES, chosen, localize } from '../src/i18n/lang.ts';
+import { PAGES } from '../src/info/index.ts';
 import { FULL_MENU_QUERY, SHORT_QUERY, WIDE_QUERY } from '../src/lib/constants.ts';
 
 // Runs over the built site: `npm run build` first.
@@ -18,7 +19,7 @@ const html = home.fr;
 const metaIn = (page, attr, key) => page.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]*)"`))?.[1];
 // &amp; last, so an escaped entity such as &amp;quot; is decoded once, not twice.
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-const INDEXED = ['/', '/bot', '/legal', '/privacy', '/support', '/manifesto', ...TEAM_PATHS];
+const INDEXED = ['/', '/bot', '/legal', '/privacy', '/support', '/manifesto', '/guides', ...PAGES.map((page) => page.path), ...TEAM_PATHS];
 // The pages that had no content yet are gone until they have some (founder, 2026-11-16).
 const REMOVED = ['/journal', '/terms', ...(TEAM_ONLINE ? [] : ['/team'])];
 
@@ -102,8 +103,8 @@ const THEIR_WORDS = /^how\.(shops|safari)\b/;
 
 // Everything but the stylist's lines is lowercase like the app, names apart (founder, 2026-11-17). Search titles, size
 // letters and the document pages keep their capitals.
-const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit|style)\b|^how\.tryOn\.rooms\.\d+\.\d+\.size\b/;
-const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Arket|QR|English|French|Paris|Safari|iPhone)\b/g;
+const OWN_CASE = /^(meta|doc|notFound|verified)\b|^how\.scenes\.\d+\.(sizes|fit)\b/;
+const NAMES = /\b(DressYou|AI|IA|Chrome|Les Deux|Benetton|Zara|Sebago|Omnes|QR|English|French|Paris|Safari|iPhone)\b/g;
 test('the site writes in lowercase like the app, apart from what the stylist says', () => {
   for (const lang of LANGS) {
     const said = new Set(stylistLines(lang));
@@ -240,16 +241,16 @@ test('without store links the app button offers the waitlist and the extension w
 
 // On phones the header has no room for the French label, so its button carries a short one too (founder, 2026-12-22); the
 // home page repeats the button halfway, as the header leaves on the way down.
-test("the waitlist button is on the page's first screen, in the header and halfway down, in each language", () => {
+test("the waitlist button is on the page's first screen, in the header, halfway down and at the end, in each language", () => {
   for (const lang of LANGS) {
     const { get } = COPY[lang], header = home[lang].match(/<header[\s\S]*?<\/header>/)[0];
     const button = header.match(/<span class="hdr-app"[\s\S]*?<\/button>/)?.[0] ?? '';
     assert.deepEqual([...button.matchAll(/<span class="(long|short)"[^>]*>([^<]*)</g)].map(([, kind, label]) => [kind, decode(label)]), [['long', get.waitlist], ['short', get.waitlistShort]], lang);
     assert.ok(get.waitlistShort.length <= 17, `${lang}: "${get.waitlistShort}" is too long for a phone's header`);
     const at = [...home[lang].matchAll(/<button[^>]*class="dock-app[^"]*"[^>]*>/g)];
-    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false], `${lang}: the first one only is marked as the page's first`);
-    const [hero, bento] = ['hero', 'more'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
-    for (const section of [hero, bento]) assert.match(section, /class="dock-app/, lang);
+    assert.deepEqual(at.map(([tag]) => /\sdata-first/.test(tag)), [true, false, false], `${lang}: the first one only is marked as the page's first`);
+    const [hero, bento, faq] = ['hero', 'more', 'faq'].map((name) => home[lang].match(new RegExp(`<section class="${name}"[\\s\\S]*?</section>`))[0]);
+    for (const section of [hero, bento, faq]) assert.match(section, /class="dock-app/, lang);
   }
 });
 
@@ -343,20 +344,17 @@ test('the shop demo browses Uniqlo, Arc\'teryx and Zara in their own words, then
   }
 });
 
-test('a size card shows the sizes, the one that fits marked with a ruler and the one to taste with a heart, as the app does', () => {
+test('a size card shows every size and marks the one recommended, as the app does', () => {
   for (const lang of LANGS) {
     const t = COPY[lang].how, cards = home[lang].match(/<div class="hsz size[\s\S]*?<\/div>/g) ?? [];
     const sized = t.scenes.filter((scene) => scene.kind === 'size');
     assert.ok(sized.length >= 2, `${lang}: the shop and feed scenes give a size`);
     assert.equal(cards.length, sized.length, `${lang}: one card per size scene`);
     cards.forEach((card, k) => {
-      const { sizes, fit, style } = sized[k];
+      const { sizes, fit } = sized[k];
       assert.deepEqual([...card.matchAll(/class="szc[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]), sizes, `${lang} card ${k}: the sizes`);
-      assert.match(card, new RegExp(`class="szc fit"[^>]*>${fit}<`), `${lang} card ${k}: ${fit} is the fit`);
-      assert.match(card, new RegExp(`class="szc style"[^>]*>${style}<`), `${lang} card ${k}: ${style} is to taste`);
-      assert.ok(text(card).includes(`${fit} ${t.sizeCard.fit}`) && text(card).includes(`${style} ${t.sizeCard.style}`), `${lang} card ${k}: the two lines`);
-      assert.match(card, /class="sztag fit[\s\S]*?<svg/, `${lang} card ${k}: the ruler`);
-      assert.match(card, /class="sztag style[\s\S]*?<svg/, `${lang} card ${k}: the heart`);
+      assert.deepEqual([...card.matchAll(/class="szc fit"[^>]*>([^<]+)<i[^>]*>([^<]+)</g)].map(([, size, word]) => [size, word]), [[fit, t.sizeCard.recommended]], `${lang} card ${k}: ${fit} alone is recommended`);
+      assert.ok(text(card).includes(t.sizeCard.label), `${lang} card ${k}: what it is`);
     });
   }
 });
@@ -517,7 +515,15 @@ test('every dark section says so, for the phone header to take colours that read
     }
     // The bento's cards stay dark while the ground around them turns white (motion/more.ts).
     assert.equal((home[lang].match(/<article class="card [^>]*data-tone="dark"/g) ?? []).length, 3, `${lang}: the bento's cards`);
-    assert.match(await read(fileOf(lang, '/legal')), /<section class="band"[^>]*data-tone="dark"/, `${lang}: the legal page's band`);
+  }
+});
+
+// Founder, 2026-12-22: "the support would need modification too. especially the huge block".
+test('the support and legal pages are white from the header to the footer', async () => {
+  for (const lang of LANGS) for (const path of ['/support', '/legal', '/privacy', '/legal/privacy', '/legal/terms']) {
+    const main = (await read(fileOf(lang, path))).match(/<main[\s\S]*<\/main>/)[0];
+    assert.doesNotMatch(main, /data-tone="dark"/, `${lang} ${path}: a dark block`);
+    assert.match(main, /<h1[^>]*>/, `${lang} ${path}: no title`);
   }
 });
 
@@ -653,10 +659,10 @@ test('vercel.json hardens every response and caches the hashed files for good', 
   // elsewhere. Each path gets one of the two, never both.
   const policy = (path) => config.headers.filter((rule) => new RegExp(`^${rule.source}$`).test(path))
     .flatMap((rule) => rule.headers).filter((h) => h.key === 'Cross-Origin-Resource-Policy').map((h) => h.value);
-  for (const path of ['/', '/fr', '/legal/privacy', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
+  for (const path of ['/', '/fr', '/legal/privacy', '/guides/feed.xml', '/_astro/index.hash.css', '/_astro/index.hash.js', '/fonts/Manrope-200-800-latin.woff2', '/llms.txt']) {
     assert.deepEqual(policy(path), ['same-site'], path);
   }
-  for (const path of ['/og-image.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-red.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
+  for (const path of ['/og-image.jpg', '/og/about.jpg', '/icon-512.png', '/favicon.ico', '/email/models.jpg', '/_astro/wall-w-cricketvest.hash.avif', '/_astro/render-w-trench.hash.jpeg', '/media/company/e4.webp']) {
     assert.deepEqual(policy(path), ['cross-origin'], path);
   }
   assert.match(all['permissions-policy'] ?? '', /camera=\(\)/);

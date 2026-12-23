@@ -1,0 +1,13 @@
+---
+import { LANGS, localize, type Lang } from '../i18n/lang';
+import { PAGES } from '../info';
+import type { InfoPage } from '../info/types';
+import Info from '../layouts/Info.astro';
+
+// Every information page of src/info, in each language, at its own address.
+export function getStaticPaths() {
+  return PAGES.flatMap((page) => LANGS.map((lang) => ({ params: { slug: localize(lang, page.path).slice(1) }, props: { page, lang } })));
+}
+interface Props { page: InfoPage; lang: Lang }
+---
+<Info {...Astro.props} />

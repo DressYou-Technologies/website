@@ -1,0 +1,22 @@
+---
+import Cards from './Cards.astro';
+import type { Lang } from '../../i18n/lang';
+import type { InfoPage } from '../../info/types';
+
+// The pages to read after this one: three beside their title, more of them under it across the page.
+interface Props { pages: InfoPage[]; lang: Lang; title: string; all?: { href: string; label: string } }
+const { pages, lang, title, all } = Astro.props;
+---
+<section class:list={['next', pages.length > 3 ? 'across' : 'halves']}>
+  <div><h2>{title}</h2>{all && <a href={all.href}>{all.label}</a>}</div>
+  <Cards pages={pages} lang={lang} heading="h3" />
+</section>
+
+<style>
+  .next { padding-block: var(--above) var(--below); border-top: var(--line); }
+  .next h2 { margin-bottom: 20px; }
+  @media (min-width: 900px) { .next h2 { margin-bottom: 0; } }
+  .next.across { --between: var(--gap); }
+  .next.across h2 { margin-bottom: var(--under); }
+  a { display: inline-block; padding-block: 10px; font-weight: 600; text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .18em; }
+</style>

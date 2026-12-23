@@ -1,0 +1,88 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageId } from '../../data/site';
+import type { Lang } from '../../i18n/lang';
+import { image, served, shareOf, type Span } from '../../lib/image';
+import { ALT } from '../../info/alt';
+import { LABELS } from '../../info/labels';
+import { typeset } from '../../info/text';
+import type { Figure } from '../../info/types';
+
+// The page's picture. Its people are all the same height on one flat ground, the panel's own (tools/imagery/frame.py), so
+// they stand in it freely, with no frame around each.
+interface Props { figure: Figure; captions?: string[]; lang: Lang }
+const { figure, captions = [], lang } = Astro.props;
+const caption = (i: number) => captions[i] && typeset(captions[i], lang);
+const person = (id: ImageId, span: Span) => ({ ...served(id, span), alt: ALT[id][lang] });
+// The first pictures are on screen when the page opens.
+const EAGER = 2, MANY = 6;
+const loading = (i: number) => (i < EAGER ? 'eager' as const : 'lazy' as const);
+const item = (id: ImageId, span: Span, share: number) => ({ ...served(id, span, share), alt: ALT[id][lang] });
+const small = (id: ImageId) => shareOf(id) < .7;
+// An item fills its square of the grid by its longer side.
+const fill = (id: ImageId) => Math.min(small(id) ? shareOf(id) : 1, image(id).width / image(id).height);
+const row = (id: ImageId) => `minmax(0,${(shareOf(id) * image(id).height / image(id).width).toFixed(2)}fr)`;
+---
+{'looks' in figure ? (
+  <div class="stage people" style={`--n:${figure.looks.length}`} role="region" tabindex="0" aria-label={LABELS[lang].looks}>
+    {figure.looks.map((id, i) => <figure><Picture {...person(id, [57, 36, 22])} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
+  </div>
+) : 'look' in figure ? (
+  <div class="stage room"><div class="set">
+    <div class="stack" style={`grid-template-rows:${figure.items.map(row).join(' ')}`}>{figure.items.map((id) => <Picture {...item(id, [18, 18, 9], shareOf(id))} loading="eager" />)}</div>
+    <Picture {...person(figure.look, [72, 72, 36])} loading="eager" fetchpriority="high" />
+  </div></div>
+) : (
+  <div class:list={['stage', 'items', { many: figure.items.length > MANY }]}>
+    {figure.items.map((id, i) => <figure><Picture {...item(id, [24, figure.items.length > MANY ? 19 : 28, 14], fill(id))} class:list={{ small: small(id) }} loading={loading(i)} />{caption(i) && <figcaption>{caption(i)}</figcaption>}</figure>)}
+  </div>
+)}
+
+<style>
+  .stage { overflow: hidden; border-radius: 28px; background: var(--studio); }
+  figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; min-width: 0; min-height: 0; }
+  :is(figure, .set) :global(picture) { position: relative; min-height: 0; }
+  :is(figure, .set) :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; margin-inline: auto; }
+  figcaption { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; text-align: center; text-wrap: balance; }
+
+  /* People side by side, all as tall as each other: the longest caption sets the room of every one. A picture goes by its
+     height, so its sides may be cut but never a head or a foot, and the row is no taller than lets people stand apart.
+     Phones show two and a half people and scroll sideways: the half says there are more. */
+  .people { --tall: clamp(300px, (100vw - 2 * var(--edge)) / (var(--n) * .42), 860px); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: var(--tall) auto; padding: 0 clamp(0px, 2vw, 40px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .people::-webkit-scrollbar { display: none; }
+  .people:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .people figure { grid-row: span 2; grid-template-rows: subgrid; scroll-snap-align: center; }
+  .people :global(picture) { overflow: hidden; }
+  .people :global(img) { inset: 0 auto 0 50%; width: auto; max-width: none; transform: translateX(-50%); }
+  .people figcaption { padding: 0 10px 24px; }
+
+  /* The items beside the look they make, from the height of its head to its feet. */
+  .room { container-type: size; }
+  .set { display: grid; grid-template-columns: 25cqh 28cqh; justify-content: space-evenly; align-items: center; height: 100%; }
+  .room, .items:not(.many) { aspect-ratio: 5 / 6; max-height: calc(100 * var(--svh) - var(--header-clear) - 32px); min-height: 400px; width: 100%; }
+  .stack { display: grid; gap: 3cqh; height: 80cqh; }
+  .stack :global(img) { object-fit: contain; }
+  .stack :global(picture:first-child img) { object-position: top; }
+  .stack :global(picture:last-child img) { object-position: bottom; }
+  /* Wider than its column, so the shadow at the feet fades out before the picture ends. */
+  .set > :global(picture) { height: 100cqh; margin-inline: -5cqh; }
+  .set > :global(picture img) { object-fit: cover; }
+
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(16px, 2.4vw, 36px); padding: clamp(24px, 3.4vw, 56px); }
+  .items figure { gap: 10px; }
+  .items :global(img) { object-fit: contain; }
+  .items :global(img.small) { width: 62%; }
+  .many { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 15vw; }
+  @media (max-width: 899.98px) { .many { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 20vw; } }
+  /* The first screen has a height to fill: Opening.astro gives the row what the words leave. */
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    .people { grid-template-rows: minmax(0, 1fr) auto; height: 100%; max-height: calc(var(--tall) + 52px); }
+    .many { grid-auto-rows: minmax(0, 1fr); height: 100%; }
+  }
+  @media (max-width: 599.98px) {
+    .stage { border-radius: 24px; }
+    .people { --tall: calc(.95 * (100vw - 2 * var(--edge))); grid-auto-columns: 40%; padding: 0; }
+    .items:not(.many) { aspect-ratio: 4 / 5; }
+    .many { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 27vw; }
+  }
+</style>

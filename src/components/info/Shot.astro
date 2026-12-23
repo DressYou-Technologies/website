@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageId } from '../../data/site';
+import type { Lang } from '../../i18n/lang';
+import { ALT } from '../../info/alt';
+import { served, shareOf, type Span } from '../../lib/image';
+
+// A small picture on the studio ground: people standing side by side, or items laid out in columns of two. `named` is false
+// where the words beside it already say what it shows, `span` its own width.
+interface Props { ids: ImageId[]; lang: Lang; span: Span; named?: boolean }
+const { ids, lang, span, named = true } = Astro.props;
+const PAIR = 2, people = !ids[0].startsWith('g-');
+const columns = Array.from({ length: Math.ceil(ids.length / PAIR) }, (_, i) => ids.slice(i * PAIR, (i + 1) * PAIR));
+// How much of the ground's width a person takes, alone or beside others, and an item, in one column, two or three.
+const PERSON = [.84, .54], COLUMN = [.8, .37, .21];
+const share = (id: ImageId) => (people ? PERSON[Math.min(ids.length, PAIR) - 1] : COLUMN[columns.length - 1] * shareOf(id));
+const picture = (id: ImageId) => ({ ...served(id, span, share(id)), alt: named ? ALT[id][lang] : '', loading: 'lazy' as const });
+---
+{people ? (
+  <div class="shot people">{ids.map((id) => <Picture {...picture(id)} />)}</div>
+) : (
+  <div class:list={['shot', 'laid', { many: columns.length > PAIR }]}>
+    {columns.map((column) => <div class="column">{column.map((id) => <Picture {...picture(id)} style={`width:${shareOf(id) * 100}%`} />)}</div>)}
+  </div>
+)}
+
+<style>
+  .shot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); aspect-ratio: var(--shot, 4 / 5); overflow: hidden; border-radius: 20px; background: var(--studio); }
+  .people :global(picture) { position: relative; min-height: 0; }
+  .people :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .people :global(picture:only-child img) { object-fit: contain; }
+  /* The columns start and end together: the tallest one sets the height, the others spread out in it. */
+  .laid { align-content: center; column-gap: 8%; padding-inline: 10%; }
+  .many { padding-inline: 14%; }
+  .column { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(6px, 1vw, 14px); }
+  .column :global(img) { display: block; height: auto; margin-inline: auto; }
+</style>

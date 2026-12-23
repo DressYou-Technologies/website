@@ -1,0 +1,19 @@
+# After each production deployment, tells the IndexNow search engines which pages changed (scripts/indexnow.mjs). Run it by
+# hand with "every page" after a change the pages carry no date for.
+name: indexnow
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all: { description: every page, type: boolean, default: true }
+permissions:
+  contents: read
+jobs:
+  send:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
