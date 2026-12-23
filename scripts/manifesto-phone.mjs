@@ -45,7 +45,7 @@ try {
   for (let i = 0; i < 50 && !tabs; i++) { await sleep(100); tabs = await fetch(`http://127.0.0.1:${PORT}/json/list`).then((r) => r.json()).catch(() => null); }
   const ws = new WebSocket(tabs.find((tab) => tab.type === 'page').webSocketDebuggerUrl), pending = new Map();
   await new Promise((open) => ws.addEventListener('open', open, { once: true }));
-  ws.addEventListener('message', ({ data }) => { const { id, result, error } = JSON.parse(data); pending.get(id)?.(error ? Promise.reject(new Error(error.message)) : result); pending.delete(id); });
+  ws.addEventListener('message', ({ data }) => { const { id, result, error } = JSON.parse(data), answer = pending.get(id); if (typeof answer === 'function') answer(error ? Promise.reject(new Error(error.message)) : result); pending.delete(id); });
   let id = 0;
   const send = (method, params = {}) => new Promise((answer) => { pending.set(++id, answer); ws.send(JSON.stringify({ id, method, params })); });
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, mobile: false, deviceScaleFactor: DENSITY });
