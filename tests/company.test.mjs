@@ -78,17 +78,20 @@ test('only the roles listed as open are online', async () => {
   if (TEAM_ONLINE) for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
 });
 
+// Words alone: a line reads the same whatever word in it is linked or Latin.
+const bare = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, '');
+
 // The manifesto is a letter that says the mission (founder, 2026-12-23): nothing in it waits for a script, and it stays simple.
 test('the manifesto is a letter: every line in order, two pictures, a source for its number, then the waitlist', async () => {
   for (const lang of LANGS) {
     const t = MANIFESTO_COPY[lang], page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8');
-    const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = main.replace(/<[^>]*>/g, '');
+    const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = bare(main);
     const lines = t.letter.flatMap((line) => (typeof line === 'string' ? line.replace(/[[\]]/g, '') : line.mission ?? []));
     let at = 0;
     for (const line of [t.date, t.dear, t.title, ...lines, t.bye, t.sign]) {
-      const found = words.indexOf(line, at);
+      const found = words.indexOf(bare(line), at);
       assert.ok(found >= 0, `${lang}: "${line}" is missing, or not in its place`);
-      at = found + line.length;
+      at = found + bare(line).length;
     }
     assert.equal(main.match(/<h1/g)?.length, 1, `${lang}: one title`);
     assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.letter.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
