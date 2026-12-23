@@ -134,75 +134,86 @@ export const rolePath = (role: Role) => `/team/${role.slug}`;
 export const ROLE_PATHS = rolesOf('en').map(({ role }) => rolePath(role));
 export const TEAM_PATHS = TEAM_ONLINE ? ['/team', ...ROLE_PATHS] : [];
 
-// The manifesto: an article in chapters. Document pages keep their capitals.
-export interface Chapter { id: string; title: string; kicker: string; lead: string; body: string[] }
+// The manifesto: one jacket, in the words of its product page, as cloth, then worn, and what that changes. Document pages
+// keep their capitals.
+export type ChapterId = 'blogs' | 'intelligence' | 'less' | 'ocean' | 'people' | 'identity';
 export interface ManifestoCopy {
   meta: { title: string; description: string };
-  eyebrow: [string, string, string]; title: string; stand: string; byline: string; cue: string;
-  contents: string; time: string; chapters: Chapter[];
-  pulls: { after: string; text: string; cite: string }[];
-  plates: { after: string; fx: 'thread' | 'glyphs' | 'strings'; label: string; caption: string }[];
-  silk: string; you: string;
-  closing: { eyebrow: string; title: string; lines: string[]; sign: string; join: string };
+  title: string; stand: string; byline: string;
+  // `page` is what the jacket is written with. The script sets it, so nobody and nothing reads it as the page's own words.
+  jacket: { page: string; written: string; cloth: string; clothAlt: string; worn: string; wornAlt: string };
+  chapters: { id: ChapterId; title: string; lead: string; body: string[]; picture?: string }[];
+  source: string;
+  closing: { title: string; root: string; body: string; picture: string; join: string };
 }
+// The return rate the manifesto quotes.
+export const RETURNS_SOURCE = 'https://www.eea.europa.eu/en/analysis/publications/the-destruction-of-returned-and-unsold-textiles-in-europes-circular-economy';
 
 export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
   en: {
-    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'Why we are building DressYou: we still shop for clothes as if we were reading about them. Six short chapters on returns, taste, people and style.' },
-    eyebrow: ['manifesto', '6 chapters', '4 min read'],
+    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. Why we are building DressYou, in two minutes.' },
     title: 'The internet wasn’t made for clothes.',
-    stand: 'It was made for pages of text. We still shop for clothes as if we were reading about them. This is why we’re building DressYou.',
-    byline: 'The DressYou team · December 2026', cue: 'read ↓', contents: 'contents', time: '4 min read',
+    stand: 'It was made for text. We still choose clothes by reading about them.',
+    byline: 'The DressYou team · December 2026 · 2 min read',
+    jacket: {
+      page: 'Overshirt in cotton twill. Navy blue. Regular fit. Point collar. Long sleeves with buttoned cuffs. Buttoned front. One chest pocket, two patch pockets at the hem. True to size. The model is 1.88 m tall and wears a size M. Machine wash at 30 degrees. Do not tumble dry. Available in S, M, L, XL. If between two sizes, take the larger one. Colours may look different on your screen. Free returns within 30 days.',
+      written: 'a jacket drawn with the words of its product page',
+      cloth: 'This is the same jacket.', clothAlt: 'the jacket itself, a navy overshirt with three pockets',
+      worn: 'This is what you wanted to know.', wornAlt: 'the same jacket worn open over a grey jumper and black trousers',
+    },
     chapters: [
-      { id: 'blogs', title: 'Made for blogs', kicker: 'the problem', lead: 'The web grew up around text. A page, a link, another page. Shops came later and borrowed the same shape: a grid of photos, a price, a button.',
-        body: ['That works for a book. It doesn’t work for a jacket. You can’t feel the fabric. You can’t see how it falls on you. And the model in the photo isn’t built like you.', 'So we guess. We order two sizes and send one back. Sometimes both. Plenty of us have a return parcel waiting by the door right now.', 'That isn’t a shopping habit. It’s a design problem, and the whole industry learned to live with it.'] },
-      { id: 'intelligence', title: 'Shop with intelligence', kicker: 'the idea', lead: 'You should know how an item looks on you before you pay for it. Not on a model. On you.',
-        body: ['DressYou makes your digital twin from one photo. Bring an item from any online shop and you see it on you: its style, its colour next to your skin, the whole outfit.'] },
-      { id: 'less', title: 'Less, but loved', kicker: 'the planet', lead: 'Every return travels twice. A lot of them never make it back to a shelf.',
-        body: ['We’d rather you bought fewer things and kept all of them. It’s better for your wardrobe, for your money and for the planet.', 'Buying right the first time is the simplest way to waste less. You don’t have to change how you live. You just stop guessing.'] },
-      { id: 'ocean', title: 'An ocean of clothes', kicker: 'the search', lead: 'There are millions of items online. You need maybe twenty.',
+      { id: 'blogs', title: 'Made for reading', lead: 'The web grew up around text. A page, a link, another page. Shops came later and borrowed the same shape: a photo, a price, a button.',
+        body: ['That works for a book. It doesn’t work for a jacket. You can’t feel it, you can’t see it on you, and the model in the photo isn’t built like you.', 'So we guess. We order two sizes and send one back. Sometimes both. That’s a design problem, and the whole industry learned to live with it.'] },
+      { id: 'intelligence', title: 'See it on you first', lead: 'You should know how an item looks on you before you pay for it. Not on a model. On you.',
+        body: ['DressYou makes your digital twin from one photo. Bring an item from any online shop and see it on you: its style, its colour next to your skin, the whole outfit.'] },
+      { id: 'less', title: 'Less, but loved', lead: 'In Europe, one in five items of clothing bought online goes back.', picture: 'five items in a row, the last one leaving',
+        body: ['Every return travels twice, and many never make it back to a shelf.', 'We’d rather you bought fewer things and kept all of them. It’s better for your wardrobe, for your money and for the planet. Buying right the first time is the simplest way to waste less.'] },
+      { id: 'ocean', title: 'An ocean of clothes', lead: 'There are millions of items online. You need maybe twenty.', picture: 'a sea of pale clothes, and a few in colour',
         body: ['Search only helps when you already know what you want, and most of the time you don’t. You know it when you see it.', 'We want DressYou to learn your taste from what you try, keep and skip. Then bring you the few items that feel like you, and leave the rest of the ocean where it is.'] },
-      { id: 'people', title: 'Inspired by people', kicker: 'the people', lead: 'We find it in friends, in the street, in someone we follow, in a photo we saved three years ago and still think about.',
-        body: ['That’s why DressYou feels more like a social app than a shop. You see what people like you wear, you try it on yourself, and you share what you find.'] },
-      { id: 'identity', title: 'Style is identity', kicker: 'the point', lead: 'What you wear says who you are before you say a word.',
+      { id: 'people', title: 'Nobody finds their style alone', lead: 'We find it in friends, in the street, in someone we follow, in a photo we saved three years ago and still think about.', picture: 'looks people wear, in the street and at home',
+        body: ['That’s why DressYou feels more like a social app than a shop. You see what people with your taste wear, you try it on yourself, and you share what you find.'] },
+      { id: 'identity', title: 'Style is identity', lead: 'What you wear says who you are before you say a word.', picture: 'the same person in six outfits',
         body: ['It works like music. It’s personal, it changes with you, and it’s how you recognise your people from across a room.', 'We want DressYou to help you understand your style, then find the people who share it.'] },
     ],
-    pulls: [{ after: 'intelligence', text: 'When you buy, you buy what you saw.', cite: 'chapter 02' }, { after: 'ocean', text: 'Nobody finds their style alone.', cite: 'chapter 05' }],
-    plates: [
-      { after: 'blogs', fx: 'thread', label: 'a thread crosses the dark and comes back', caption: 'every return travels twice.' },
-      { after: 'ocean', fx: 'glyphs', label: 'a sea of sizes rolling like waves, one word lit: you', caption: 'millions of items. one that feels like you.' },
-      { after: 'identity', fx: 'strings', label: 'strings that ring as the pointer crosses them', caption: 'style works like music. run your pointer across.' },
-    ],
-    silk: 'black silk in long folds under a moving light', you: 'you',
-    closing: { eyebrow: 'in short', title: 'This is DressYou.', lines: ['A place where you see before you buy, buy less and better, and find your style and your people along the way.', `If it sounds like something that should exist, ${TEAM_ONLINE ? 'come build it with us' : 'join the waitlist'}.`], sign: 'The DressYou team', join: HIRING ? 'join the team →' : 'meet the team →' },
+    source: 'European Environment Agency, 2024',
+    closing: {
+      title: 'This is DressYou.',
+      root: 'Text and textile come from the same Latin word, texere, to weave. The web took the first. We’re building for the second.',
+      body: 'A place where you see before you buy, buy less and better, and find your style and your people along the way.',
+      picture: 'black silk in long folds under a moving light', join: HIRING ? 'join the team →' : 'meet the team →',
+    },
   },
   fr: {
-    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: `Pourquoi on construit DressYou${S}: on achète encore des vêtements comme si on lisait à leur sujet. Six courts chapitres sur les retours, le goût, les gens et le style.` },
-    eyebrow: ['manifeste', '6 chapitres', '4 min de lecture'],
+    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: 'Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. Pourquoi on construit DressYou, en deux minutes.' },
     title: 'Internet n’a pas été fait pour les vêtements.',
-    stand: 'Il a été fait pour des pages de texte. On achète encore des vêtements comme si on lisait à leur sujet. Voilà pourquoi on construit DressYou.',
-    byline: 'L’équipe DressYou · décembre 2026', cue: 'lire ↓', contents: 'sommaire', time: '4 min de lecture',
+    stand: 'Il a été fait pour le texte. On choisit encore nos vêtements en lisant leur fiche.',
+    byline: 'L’équipe DressYou · décembre 2026 · 2 min',
+    jacket: {
+      page: 'Surchemise en sergé de coton. Bleu marine. Coupe droite. Col pointe. Manches longues à poignets boutonnés. Fermeture boutonnée. Une poche poitrine, deux poches plaquées en bas. Taille normalement. Le mannequin mesure 1,88 m et porte une taille M. Lavage en machine à 30 degrés. Pas de sèche-linge. Disponible en S, M, L, XL. Entre deux tailles, prends la plus grande. Les couleurs peuvent varier selon l’écran. Retours gratuits sous 30 jours.',
+      written: 'une veste dessinée avec les mots de sa fiche produit',
+      cloth: 'Voici la même veste.', clothAlt: 'la veste elle-même, une surchemise bleu marine à trois poches',
+      worn: 'Voici ce que tu voulais savoir.', wornAlt: 'la même veste, portée ouverte sur un pull gris et un pantalon noir',
+    },
     chapters: [
-      { id: 'blogs', title: 'Fait pour les blogs', kicker: 'le problème', lead: `Le web a grandi autour du texte. Une page, un lien, une autre page. Les boutiques sont arrivées ensuite et ont repris la même forme${S}: une grille de photos, un prix, un bouton.`,
-        body: ['Ça marche pour un livre. Pas pour une veste. Tu ne peux pas toucher la matière. Tu ne vois pas comment elle tombe sur toi. Et le mannequin de la photo n’a pas ta silhouette.', 'Alors on devine. On commande deux tailles et on en renvoie une. Parfois les deux. Beaucoup d’entre nous ont un colis de retour qui attend près de la porte en ce moment même.', 'Ce n’est pas une habitude d’achat. C’est un problème de conception, et toute l’industrie a appris à vivre avec.'] },
-      { id: 'intelligence', title: 'Acheter avec intelligence', kicker: 'l’idée', lead: 'Tu devrais savoir à quoi ressemble un article sur toi avant de le payer. Pas sur un mannequin. Sur toi.',
-        body: [`DressYou crée ton jumeau numérique à partir d’une seule photo. Apporte un article de n’importe quelle boutique en ligne et tu le vois sur toi${S}: son style, sa couleur à côté de ta peau, la tenue entière.`] },
-      { id: 'less', title: 'Moins, mais aimé', kicker: 'la planète', lead: 'Chaque retour voyage deux fois. Beaucoup ne reviennent jamais en rayon.',
-        body: ['On préfère que tu achètes moins et que tu gardes tout. C’est mieux pour ton dressing, pour ton argent et pour la planète.', 'Bien acheter du premier coup, c’est la façon la plus simple de moins gaspiller. Tu n’as pas à changer ta vie. Tu arrêtes juste de deviner.'] },
-      { id: 'ocean', title: 'Un océan de vêtements', kicker: 'la recherche', lead: 'Il y a des millions d’articles en ligne. Il t’en faut peut-être vingt.',
-        body: ['La recherche n’aide que si tu sais déjà ce que tu veux, et la plupart du temps, tu ne le sais pas. Tu le sais quand tu le vois.', 'On veut que DressYou apprenne tes goûts à partir de ce que tu essaies, gardes et passes. Puis qu’il t’apporte les quelques articles qui te ressemblent, et laisse le reste de l’océan où il est.'] },
-      { id: 'people', title: 'Inspiré par les gens', kicker: 'les gens', lead: 'On le trouve chez nos amis, dans la rue, chez quelqu’un qu’on suit, dans une photo enregistrée il y a trois ans et à laquelle on pense encore.',
-        body: ['C’est pour ça que DressYou ressemble plus à une app sociale qu’à une boutique. Tu vois ce que portent les gens comme toi, tu l’essaies sur toi, et tu partages ce que tu trouves.'] },
-      { id: 'identity', title: 'Le style, c’est l’identité', kicker: 'l’essentiel', lead: 'Ce que tu portes dit qui tu es avant même que tu parles.',
+      { id: 'blogs', title: 'Fait pour lire', lead: `Le web a grandi autour du texte. Une page, un lien, une autre page. Les boutiques sont arrivées ensuite et ont repris la même forme${S}: une photo, un prix, un bouton.`,
+        body: ['Ça marche pour un livre. Pas pour une veste. Tu ne peux pas la toucher, tu ne la vois pas sur toi, et le mannequin de la photo n’a pas ta silhouette.', 'Alors on devine. On commande deux tailles et on en renvoie une. Parfois les deux. C’est un problème de conception, et toute l’industrie a appris à vivre avec.'] },
+      { id: 'intelligence', title: 'Le voir sur toi d’abord', lead: 'Tu devrais savoir ce que donne un article sur toi avant de le payer. Pas sur un mannequin. Sur toi.',
+        body: [`DressYou crée ton jumeau numérique à partir d’une seule photo. Apporte un article de n’importe quelle boutique en ligne et vois-le sur toi${S}: son style, sa couleur à côté de ta peau, la tenue entière.`] },
+      { id: 'less', title: 'Acheter moins, aimer plus', lead: 'En Europe, un vêtement acheté en ligne sur cinq est renvoyé.', picture: 'cinq articles en rang, le dernier s’en va',
+        body: ['Chaque retour voyage deux fois, et beaucoup ne reviennent jamais en rayon.', 'On préfère que tu achètes moins et que tu gardes tout. C’est mieux pour ton dressing, pour ton argent et pour la planète. Bien acheter du premier coup, c’est la façon la plus simple de moins gaspiller.'] },
+      { id: 'ocean', title: 'Un océan de vêtements', lead: 'Il y a des millions d’articles en ligne. Il t’en faut peut-être vingt.', picture: 'une mer de vêtements pâles, et quelques-uns en couleur',
+        body: ['La recherche n’aide que si tu sais déjà ce que tu veux, et la plupart du temps, tu ne le sais pas. Tu le sais quand tu le vois.', 'On veut que DressYou apprenne tes goûts à partir de ce que tu essaies, gardes ou ignores. Puis qu’il t’apporte les quelques articles qui te ressemblent, et laisse le reste de l’océan où il est.'] },
+      { id: 'people', title: 'Personne ne trouve son style seul', lead: 'On le trouve chez nos amis, dans la rue, chez quelqu’un qu’on suit, dans une photo enregistrée il y a trois ans et à laquelle on pense encore.', picture: 'des looks portés dans la rue et à la maison',
+        body: ['C’est pour ça que DressYou ressemble plus à une app sociale qu’à une boutique. Tu vois ce que portent les gens qui ont tes goûts, tu l’essaies sur toi, et tu partages ce que tu trouves.'] },
+      { id: 'identity', title: 'Le style, c’est l’identité', lead: 'Ce que tu portes dit qui tu es avant même que tu parles.', picture: 'la même personne dans six tenues',
         body: ['Ça marche comme la musique. C’est personnel, ça change avec toi, et c’est comme ça que tu reconnais les tiens de l’autre bout de la salle.', 'On veut que DressYou t’aide à comprendre ton style, puis à trouver les gens qui le partagent.'] },
     ],
-    pulls: [{ after: 'intelligence', text: 'Quand tu achètes, tu achètes ce que tu as vu.', cite: 'chapitre 02' }, { after: 'ocean', text: 'Personne ne trouve son style seul.', cite: 'chapitre 05' }],
-    plates: [
-      { after: 'blogs', fx: 'thread', label: 'un fil traverse le noir et revient', caption: 'chaque retour voyage deux fois.' },
-      { after: 'ocean', fx: 'glyphs', label: 'une mer de tailles qui roule comme des vagues, un seul mot allumé : toi'.replace(' :', `${S}:`), caption: 'des millions d’articles. un seul qui te ressemble.' },
-      { after: 'identity', fx: 'strings', label: 'des cordes qui vibrent quand le pointeur les traverse', caption: 'le style marche comme la musique. passe ton pointeur dessus.' },
-    ],
-    silk: 'de la soie noire en longs plis sous une lumière qui bouge', you: 'toi',
-    closing: { eyebrow: 'en bref', title: 'Voilà DressYou.', lines: ['Un endroit où tu vois avant d’acheter, où tu achètes moins et mieux, et où tu trouves ton style et les tiens en chemin.', `Si ça te semble devoir exister, ${TEAM_ONLINE ? 'viens le construire avec nous' : 'rejoins la liste d’attente'}.`], sign: 'L’équipe DressYou', join: HIRING ? 'rejoindre l’équipe →' : 'voir l’équipe →' },
+    source: 'Agence européenne pour l’environnement, 2024',
+    closing: {
+      title: 'Voici DressYou.',
+      root: 'Texte et textile viennent du même mot latin, texere, tisser. Le web a pris le premier. On construit pour le second.',
+      body: 'Un endroit où tu vois avant d’acheter, où tu achètes moins et mieux, et où tu trouves ton style et les tiens en chemin.',
+      picture: 'de la soie noire en longs plis sous une lumière qui bouge', join: HIRING ? 'rejoindre l’équipe →' : 'voir l’équipe →',
+    },
   },
 };

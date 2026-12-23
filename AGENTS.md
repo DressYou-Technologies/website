@@ -28,7 +28,7 @@ node scripts/brand.mjs <logo kit>   # regenerate the header wordmark and the foo
 - `src/components/` — one component per section, scoped CSS.
 - `src/lib/schema.ts` — every page's JSON-LD.
 - `src/motion/` — one GSAP module per section, started from `index.ts` under `gsap.matchMedia`.
-- `src/assets/{people,feed,garments}/` — image masters; Astro serves AVIF/WebP at each slot's size.
+- `src/assets/{people,feed,garments,company}/` — image masters; Astro serves AVIF/WebP at each slot's size.
 - `src/assets/manifest.json` — provenance of every master (model, prompt). They are generated, temporary placeholders.
 - `public/` — served as-is: fonts with their OFL licences, icons, crawler files, the share image.
 - `tests/` — Node's built-in runner. No framework.

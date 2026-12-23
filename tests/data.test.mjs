@@ -4,7 +4,7 @@ import test from 'node:test';
 import * as site from '../src/data/site.ts';
 
 const ASSETS = new URL('../src/assets/', import.meta.url);
-const GROUPS = ['people', 'feed', 'garments', 'shops'];
+const GROUPS = ['people', 'feed', 'garments', 'shops', 'company'];
 // The product's image model: 2.5 made the first masters, 2.6 the Explore posts and the skirt added on 2026-12-04.
 const MODELS = ['gpt-image-2.5-sunburst', 'gpt-image-2.6-sunburst'];
 const WALL_COLUMNS = 9;
@@ -31,7 +31,7 @@ const manifest = JSON.parse(await readFile(new URL('manifest.json', ASSETS), 'ut
 
 // Every string in the data that names an image: anything shaped like an asset id.
 const ids = (value) => typeof value === 'string'
-  ? (/^(twin|render-|wall-|feed-|g-|shop-)/.test(value) ? [value] : [])
+  ? (/^(twin|render-|wall-|feed-|g-|shop-|jacket-)/.test(value) ? [value] : [])
   : Array.isArray(value) || (value && typeof value === 'object') ? Object.values(value).flatMap(ids) : [];
 
 test('every image id in the data exists as a master', () => {
@@ -57,9 +57,8 @@ test('the wall is 9 columns of 3 different people, none repeated', () => {
   for (const id of wallPeople) assert.ok(seen.has(id), `${id} is not on the wall`);
 });
 
-const WAITING = ['g-black-tee'];   // the guides wear it, in the next pull request
 test('every master is used somewhere on the site', () => {
-  const used = new Set([...ids(site), ...WAITING]);
+  const used = new Set(ids(site));
   for (const id of masters.keys()) assert.ok(used.has(id), `${id} is not used`);
 });
 

@@ -1,73 +1,70 @@
 ---
-// The manifesto, laid out like a printed essay: a page of text that dissolves into black silk, a contents rail, chapters
-// with large numerals, pull quotes (each after its chapter, after any plate), and plates made live (scripts/company/mf-fx.js) under the Team page's light.
+// The manifesto. One jacket opens it: written with the words of its product page, then as cloth, then worn, each state
+// rising over the last while the jacket keeps its place (manifesto.css, no script). Then the words, on white, each with
+// one picture of real clothes, and a night of black silk to end on.
+import { Picture, getImage } from 'astro:assets';
+import AppButton from '../AppButton.astro';
 import Company from '../../layouts/Company.astro';
-import { MANIFESTO_COPY, TEAM_ONLINE } from '../../i18n/company';
+import { MANIFESTO } from '../../data/site';
+import { MANIFESTO_COPY, RETURNS_SOURCE, TEAM_ONLINE } from '../../i18n/company';
 import { localize, type Lang } from '../../i18n/lang';
+import { image } from '../../lib/image';
 import '../../styles/company/manifesto.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = MANIFESTO_COPY[lang];
-const path = '/manifesto';
-const last = t.chapters[t.chapters.length - 1].id;
-const n = (i: number) => String(i + 1).padStart(2, '0');
+const t = MANIFESTO_COPY[lang], { jacket } = t, pictures = MANIFESTO.jacket;
+const light = await getImage({ src: image(pictures.light), format: 'avif', width: 900, quality: 50 });
+const [before, after] = t.closing.root.split('texere');
+const FORMATS = ['avif', 'webp'] as const, QUALITY = 78;
 ---
-<Company lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
-  <canvas class="beam" aria-hidden="true"></canvas>
-  <main id="main" data-tone="dark">
-    <section class="m-hero">
-      <div class="page-of-text" aria-hidden="true"></div>
-      <div class="glow"></div>
-      <canvas class="silk" data-fx="silk" role="img" aria-label={t.silk}></canvas>
-      <div class="inner">
-        <div class="eyebrow">{t.eyebrow.map((e) => <span>{e}</span>)}</div>
-        <h1>{t.title}</h1>
-        <p class="stand">{t.stand}<b>{t.byline}</b></p>
-      </div>
-      <span class="cue">{t.cue}</span>
+<Company lang={lang} path="/manifesto" title={t.meta.title} description={t.meta.description} trail={[]}>
+  <main id="main" class="mf">
+    <section class="scene">
+      <div class="pane written" data-tone="dark"><div class="still">
+        <div class="say"><h1>{t.title}</h1><p>{t.stand}</p></div>
+        <div class="figure"><div class="jacket" role="img" aria-label={jacket.written} data-page={jacket.page} style={`--light: url(${light.src})`}><div class="ghost"></div><div class="rows"><div></div><div></div></div></div></div>
+      </div></div>
+      <div class="pane cloth"><div class="still">
+        <div class="say"><p class="title">{jacket.cloth}</p></div>
+        <div class="figure"><Picture class="jacket" src={image(pictures.cloth)} formats={[...FORMATS]} quality={QUALITY} widths={[480, 720, 960, 1176]} sizes="(min-aspect-ratio: 1/1) 40vw, 88vw" alt={jacket.clothAlt} loading="eager" fetchpriority="low" /></div>
+      </div></div>
+      <div class="pane worn"><div class="still">
+        <div class="say"><p class="title">{jacket.worn}</p></div>
+        <div class="figure"><Picture class="photo" src={image(pictures.worn)} formats={[...FORMATS]} quality={QUALITY} widths={[800, 1152, 1536]} sizes="(min-aspect-ratio: 1/1) 80vw, 178vw" alt={jacket.wornAlt} loading="eager" fetchpriority="low" /></div>
+      </div></div>
     </section>
 
-    <div class="m-body">
-      <div class="rail-wrap"><nav class="rail" aria-label={t.contents}>
-        <div class="eyebrow">{t.contents}</div>
-        <ol>{t.chapters.map((c, i) => <li><a href={`#${c.id}`}><span>{n(i)}</span>{c.title}</a></li>)}</ol>
-        <p class="time">{t.time}</p>
-      </nav></div>
-
-      {t.chapters.map((c, i) => (
-        <Fragment>
-          <section class="chapter" id={c.id}>
-            <span class="num" aria-hidden="true">{n(i)}</span>
-            <div class="kicker">{c.kicker}</div>
-            <h2>{c.title}</h2>
-            <p class="lead">{c.lead}</p>
-            {c.body.map((p) => <p>{p}</p>)}
-          </section>
-          {c.id !== last && t.plates.filter((f) => f.after === c.id).map((f) => (
-            <figure class="plate">
-              <canvas class="img" data-fx={f.fx} data-word={t.you} role="img" aria-label={f.label}></canvas>
-              <figcaption><b>fig. {n(t.plates.indexOf(f))}</b><span>{f.caption}</span></figcaption>
-            </figure>
-          ))}
-          {t.pulls.filter((q) => q.after === c.id).map((q) => <blockquote class="pull"><p>{q.text}</p><cite>{q.cite}</cite></blockquote>)}
-        </Fragment>
+    <div class="words">
+      <p class="byline">{t.byline}</p>
+      {t.chapters.map((c) => (
+        <section class="chapter" id={c.id}>
+          <h2 data-rise>{c.title}</h2>
+          <p class="lead">{c.lead}</p>
+          {c.id === 'less' && (
+            <figure class="five"><div role="img" aria-label={c.picture}>{Array.from({ length: 5 }, () => <span><Picture src={image(pictures.cloth)} formats={[...FORMATS]} quality={QUALITY} widths={[160, 240, 360, 480]} sizes="19vw" alt="" loading="lazy" /></span>)}</div><figcaption><a href={RETURNS_SOURCE} rel="noopener">{t.source}</a></figcaption></figure>
+          )}
+          {c.id === 'ocean' && (
+            <div class="sea" role="img" aria-label={c.picture}><canvas></canvas><div class="sprites">{MANIFESTO.sea.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} width={256} alt="" loading="lazy" data-share={/boots|loafers|sneakers/.test(id) ? .62 : 1} />)}</div></div>
+          )}
+          {c.id === 'people' && (
+            <div class="wall" role="img" aria-label={c.picture}>{MANIFESTO.wall.map((column) => <div>{column.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} widths={[320, 480, 640, 800]} sizes="(min-width: 900px) 25vw, (min-width: 600px) 33vw, 50vw" alt="" loading="lazy" />)}</div>)}</div>
+          )}
+          {c.id === 'identity' && (
+            <div class="looks" role="img" aria-label={c.picture}>{MANIFESTO.looks.map((id) => <Picture src={image(id)} formats={[...FORMATS]} quality={QUALITY} widths={[480, 800, 1152]} sizes="(min-width: 600px) 560px, 100vw" alt="" loading="lazy" />)}</div>
+          )}
+          <div class="more">{c.body.map((p) => <p>{p}</p>)}</div>
+        </section>
       ))}
     </div>
 
-    {t.plates.filter((f) => f.after === last).map((f) => (
-      <figure class="plate">
-        <canvas class="img" data-fx={f.fx} role="img" aria-label={f.label}></canvas>
-        <figcaption><b>fig. {n(t.plates.indexOf(f))}</b><span>{f.caption}</span></figcaption>
-      </figure>
-    ))}
-
-    <section class="closing">
-      <div class="eyebrow">{t.closing.eyebrow}</div>
-      <div class="say">
+    <section class="closing" data-tone="dark">
+      <canvas class="silk" role="img" aria-label={t.closing.picture}></canvas>
+      <div class="end">
         <h2 data-rise>{t.closing.title}</h2>
-        {t.closing.lines.map((l) => <p>{l}</p>)}
-        <p class="sign">{t.closing.sign}</p>
+        <p class="root">{before}<span lang="la">texere</span>{after}</p>
+        <p>{t.closing.body}</p>
+        <AppButton lang={lang} />
         {TEAM_ONLINE && <a class="write" href={localize(lang, '/team')} data-page>{t.closing.join}</a>}
       </div>
     </section>
