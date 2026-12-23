@@ -170,12 +170,5 @@ export const STYLIST: { opinion: ImageId; day: ImageId[]; item: ImageId; goes: I
   event: ['g-taupe-sweater', 'g-black-wide-trousers', 'g-chelsea-boots'],
 };
 
-// The manifesto's pictures (src/components/company/Manifesto.astro): one jacket as a light map, as cloth and worn, the twenty
-// items it says are enough (coats, tops, trousers and a skirt, shoes and a bag), people in the street, and one person's outfits.
-export const MANIFESTO: { jacket: { light: ImageId; cloth: ImageId; worn: ImageId }; twenty: ImageId[]; people: ImageId[]; identity: ImageId[] } = {
-  jacket: { light: 'jacket-light', cloth: 'g-navy-overshirt', worn: 'jacket-worn' },
-  twenty: ['g-navy-overshirt', 'g-trench', 'g-zara-coat', 'g-suede-jacket', 'g-denim-coat', 'g-striped-top', 'g-white-oxford-shirt', 'g-grey-crewneck', 'g-burgundy-cardigan', 'g-white-tank',
-    'g-barrel-jeans', 'g-ecru-trousers', 'g-black-wide-trousers', 'g-pinstripe-trousers', 'g-black-satin-skirt', 'g-white-sneakers', 'g-brown-loafers', 'g-chelsea-boots', 'g-brown-boots', 'g-brown-bag'],
-  people: ['feed-w-market', 'feed-m-bridge', 'feed-w-gallery', 'feed-m-park'],
-  identity: ['render-w-trench', 'render-w-coat', 'render-w-shirt', 'render-w-slipdress'],
-};
+// The manifesto's two pictures (src/components/company/Manifesto.astro): a jacket on its own, then a man who wears one.
+export const MANIFESTO: { cloth: ImageId; worn: ImageId } = { cloth: 'g-navy-overshirt', worn: 'letter-seine' };

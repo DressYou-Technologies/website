@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import sharp from 'sharp';
-import { MANIFESTO } from '../src/data/site.ts';
 import { MANIFESTO_COPY, MANIFESTO_DATE, OPEN, RETURNS_SOURCE, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
@@ -17,7 +16,8 @@ const leaves = (o) => (typeof o === 'string' ? [o] : Object.values(o).flatMap(le
 // The language follows the browser, and only the footer's list links another one's pages (tests/language.test.mjs).
 test('the company pages are built in each language, and link only pages in theirs', async () => {
   const home = Object.fromEntries(await Promise.all(LANGS.map(async (lang) => [lang, await readFile(new URL(lang === 'en' ? 'index.html' : `${lang}.html`, DIST), 'utf8')])));
-  const headerOf = (page) => page.match(/<header class="top"[\s\S]*?<\/header>/)?.[0];
+  // The manifesto opens on white: there the same header starts in ink.
+  const headerOf = (page) => page.match(/<header class="top[\s\S]*?<\/header>/)?.[0].replaceAll(/ (on-)?light\b/g, '');
   for (const lang of LANGS) for (const path of ['/manifesto', ...TEAM_PATHS]) {
     const page = await readFile(new URL(fileOf(lang, path), DIST), 'utf8');
     assert.match(page, new RegExp(`<html lang="${lang}"`), `${lang} ${path}`);
@@ -79,30 +79,32 @@ test('only the roles listed as open are online', async () => {
   if (TEAM_ONLINE) for (const lang of LANGS) assert.ok((await readFile(new URL(fileOf(lang, '/team'), DIST), 'utf8')).includes(TEAM_COPY[lang].none), `${lang}: the team page does not say so`);
 });
 
-// The manifesto, made again for phones first (founder, 2026-12-23). Every word is in the page before any script runs, except the
-// product page its jacket is written with: that one must never be read as the manifesto's own text.
-test('the manifesto is whole without its script, links the number it quotes and ends on the waitlist', async () => {
+// The manifesto is a letter that says the mission (founder, 2026-12-23): nothing in it waits for a script, and it stays simple.
+test('the manifesto is a letter: every line in order, two pictures, a source for its number, then the waitlist', async () => {
   for (const lang of LANGS) {
     const t = MANIFESTO_COPY[lang], page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8');
-    const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = main.replace(/<[^>]*>/g, ' ');
+    const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = main.replace(/<[^>]*>/g, '');
+    const lines = t.letter.flatMap((line) => (typeof line === 'string' ? line.replace(/[[\]]/g, '') : line.mission ?? []));
+    let at = 0;
+    for (const line of [t.date, t.dear, t.title, ...lines, t.bye, t.sign]) {
+      const found = words.indexOf(line, at);
+      assert.ok(found >= 0, `${lang}: "${line}" is missing, or not in its place`);
+      at = found + line.length;
+    }
     assert.equal(main.match(/<h1/g)?.length, 1, `${lang}: one title`);
-    assert.deepEqual([...main.matchAll(/<section class="chapter" id="([a-z]+)"/g)].map((m) => m[1]), t.chapters.map((c) => c.id), `${lang}: the chapters`);
-    for (const line of [t.title, t.stand, t.jacket.cloth, t.jacket.worn, ...t.chapters.flatMap((c) => [c.title, c.lead, ...c.body]), t.closing.title, t.closing.body]) assert.ok(main.includes(`>${line}<`), `${lang}: "${line}" is not in the page`);
-    assert.ok(!words.includes(t.jacket.page.slice(0, 24)), `${lang}: the jacket's words are read as the page's`);
+    assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.letter.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
     assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
-    assert.match(main.slice(main.indexOf('class="closing"')), /class="dock-app/, `${lang}: nothing to do at the end`);
-    // "One in five" and "maybe twenty" are shown, so they must count right.
-    const pictures = (id) => main.match(new RegExp(`id="${id}"[\\s\\S]*?</section>`))[0].match(/<img/g).length;
-    assert.deepEqual([pictures('less'), pictures('ocean'), new Set(MANIFESTO.twenty).size], [5, 20, 20], lang);
+    assert.match(main.slice(main.indexOf('class="sign"')), /class="dock-app/, `${lang}: nothing to do at the end`);
+    assert.match(page, /name="theme-color" content="#ffffff"/, `${lang}: the browser's bar is not white`);
   }
 });
 
 test('the manifesto is an article of its month, with a share image of its own', async () => {
   for (const lang of LANGS) {
-    const page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8'), file = `og/manifesto-${lang}.jpg`;
+    const page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8'), file = 'og/manifesto.jpg';
     const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((node) => node['@type'] === 'Article');
     assert.equal(article?.datePublished, MANIFESTO_DATE, lang);
-    assert.ok(MANIFESTO_COPY[lang].byline.includes(new Date(MANIFESTO_DATE).toLocaleDateString(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' })), `${lang}: the byline names another month`);
+    assert.ok(MANIFESTO_COPY[lang].date.includes(new Date(MANIFESTO_DATE).toLocaleDateString(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' })), `${lang}: the letter names another month`);
     assert.match(page, new RegExp(`<meta property="og:image" content="[^"]*/${file}"`), lang);
     const { width, height } = await sharp(new URL(file, DIST).pathname).metadata().catch(() => assert.fail(`${lang}: no share image, run scripts/og-image.mjs`));
     assert.deepEqual([width, height], [1200, 630], lang);
