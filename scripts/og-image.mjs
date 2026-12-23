@@ -1,10 +1,13 @@
 // Writes the share images: public/og-image.jpg, five wall people above the white logo, and public/og/<page>.jpg, one per
 // information page, its looks or its items side by side with no word on them (Google shows such pictures larger).
+// public/og/manifesto-<lang>.jpg is the manifesto's jacket in its three states: written, as cloth, worn.
 // Also public/email/models.jpg, the banner of the sign-up emails (emails/ in the dressyou repo), four more of the wall.
 // node scripts/og-image.mjs
 import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
-import { WALL } from '../src/data/site.ts';
+import { MANIFESTO, WALL } from '../src/data/site.ts';
+import { MANIFESTO_COPY } from '../src/i18n/company.ts';
+import { LANGS } from '../src/i18n/lang.ts';
 import { GUIDES, PAGES } from '../src/info/index.ts';
 import { slug } from '../src/info/text.ts';
 
@@ -45,6 +48,24 @@ async function looks(file, ids) {
   await canvas(STUDIO).composite(tiles).jpeg(JPEG).toFile(`public/og/${file}.jpg`);
 }
 
+// The same jacket at the same place in each third, as the page has it (its colours and measures: manifesto.css).
+async function manifesto(lang) {
+  const third = WIDTH / 3, width = 344, height = Math.round(width / .98), left = (third - width) / 2, top = 142, ROWS = 44, WORDS = 22;
+  const { light, cloth, worn } = MANIFESTO.jacket, words = MANIFESTO_COPY[lang].jacket.page.split(' ');
+  const rows = Array.from({ length: ROWS }, (_, r) => Array.from({ length: WORDS }, (_, i) => words[(r * 37 + i) % words.length]).join(' '));
+  const text = await sharp({ text: { text: `<span foreground="white">${rows.join('\n')}</span>`, font: 'Helvetica Bold 7', dpi: 72, rgba: true } }).extract({ left: 30, top: 0, width, height }).png().toBuffer();
+  const folds = await sharp(`src/assets/company/${light}.webp`).resize(width, height, { fit: 'fill' }).toBuffer();
+  const written = await sharp({ create: { width, height, channels: 4, background: { r: 170, g: 178, b: 190, alpha: .34 } } })
+    .composite([{ input: text }, { input: folds, blend: 'dest-in' }]).png().toBuffer();
+  const photo = Math.round(width / .4961);
+  const person = await sharp(`src/assets/company/${worn}.jpg`).resize(photo)
+    .extract({ left: Math.round(photo * .5065 - third / 2), top: Math.round(photo * .2259 - top), width: third, height: HEIGHT }).png().toBuffer();
+  const ground = await sharp(person).extract({ left: 0, top: 0, width: 4, height: HEIGHT }).resize(third, HEIGHT, { fit: 'fill' }).blur(12).toBuffer();
+  const item = await sharp(`src/assets/garments/${cloth}.webp`).resize(width, height, { fit: 'fill' }).toBuffer();
+  await canvas('#080c10').composite([{ input: written, left, top }, { input: ground, left: third, top: 0 }, { input: item, left: third + left, top }, { input: person, left: 2 * third, top: 0 }])
+    .jpeg(JPEG).toFile(`public/og/manifesto-${lang}.jpg`);
+}
+
 await mkdir('public/og', { recursive: true });
-await Promise.all([home(), email(), looks('guides', GUIDES.map((page) => page.picture)), ...PAGES.map((page) => looks(slug(page.path), page.share))]);
-console.log(`public/og-image.jpg, public/email/models.jpg and ${PAGES.length + 1} images in public/og/`);
+await Promise.all([home(), email(), ...LANGS.map(manifesto), looks('guides', GUIDES.map((page) => page.picture)), ...PAGES.map((page) => looks(slug(page.path), page.share))]);
+console.log(`public/og-image.jpg, public/email/models.jpg and ${PAGES.length + 1 + LANGS.length} images in public/og/`);

@@ -6,7 +6,7 @@ import { Picture, getImage } from 'astro:assets';
 import AppButton from '../AppButton.astro';
 import Company from '../../layouts/Company.astro';
 import { MANIFESTO } from '../../data/site';
-import { MANIFESTO_COPY, RETURNS_SOURCE, TEAM_ONLINE } from '../../i18n/company';
+import { MANIFESTO_COPY, MANIFESTO_DATE, RETURNS_SOURCE, TEAM_ONLINE } from '../../i18n/company';
 import { localize, type Lang } from '../../i18n/lang';
 import { image } from '../../lib/image';
 import '../../styles/company/manifesto.css';
@@ -18,7 +18,8 @@ const light = await getImage({ src: image(pictures.light), format: 'avif', width
 const [before, after] = t.closing.root.split('texere');
 const FORMATS = ['avif', 'webp'] as const, QUALITY = 78;
 ---
-<Company lang={lang} path="/manifesto" title={t.meta.title} description={t.meta.description} trail={[]}>
+<Company lang={lang} path="/manifesto" title={t.meta.title} description={t.meta.description} heading={t.title} trail={[]} article published={MANIFESTO_DATE}
+  share={{ file: `/og/manifesto-${lang}.jpg`, alt: t.meta.share }}>
   <main id="main" class="mf">
     <section class="scene">
       <div class="pane written" data-tone="dark"><div class="still">

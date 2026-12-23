@@ -1,6 +1,6 @@
 import { SITE } from '../data/site';
 import { LANGS, localize } from '../i18n/lang';
-import { TEAM_PATHS } from '../i18n/company';
+import { MANIFESTO_DATE, TEAM_PATHS } from '../i18n/company';
 import { GUIDES, PAGES as INFO } from '../info';
 
 // Every indexable page, in both languages, each listing its alternates (Google's hreflang sitemap form). `lastmod` only
@@ -10,7 +10,7 @@ export const PAGES: [path: string, lastmod?: string][] = [
   ['/'],
   ...INFO.map((page): [string, string] => [page.path, page.updated]),
   ['/guides', updated(GUIDES)],
-  ['/manifesto'], ...TEAM_PATHS.map((path): [string] => [path]),
+  ['/manifesto', MANIFESTO_DATE], ...TEAM_PATHS.map((path): [string] => [path]),
   ['/support'], ['/bot'], ['/legal'], ['/privacy'],
 ];
 

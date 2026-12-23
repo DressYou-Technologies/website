@@ -137,8 +137,11 @@ export const TEAM_PATHS = TEAM_ONLINE ? ['/team', ...ROLE_PATHS] : [];
 // The manifesto: one jacket, in the words of its product page, as cloth, then worn, and what that changes. Document pages
 // keep their capitals.
 export type ChapterId = 'blogs' | 'intelligence' | 'less' | 'ocean' | 'people' | 'identity';
+// The day it was last rewritten. The byline names its month.
+export const MANIFESTO_DATE = '2026-12-23';
+
 export interface ManifestoCopy {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; share: string };
   title: string; stand: string; byline: string;
   // `page` is what the jacket is written with. The script sets it, so nobody and nothing reads it as the page's own words.
   jacket: { page: string; written: string; cloth: string; clothAlt: string; worn: string; wornAlt: string };
@@ -151,7 +154,7 @@ export const RETURNS_SOURCE = 'https://www.eea.europa.eu/en/analysis/publication
 
 export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
   en: {
-    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. Why we are building DressYou, in two minutes.' },
+    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. Why we are building DressYou, in two minutes.', share: 'the same jacket three times: written with the words of its product page, as cloth, then worn' },
     title: 'The internet wasn’t made for clothes.',
     stand: 'It was made for text. We still choose clothes by reading about them.',
     byline: 'The DressYou team · December 2026 · 2 min read',
@@ -184,7 +187,7 @@ export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
     },
   },
   fr: {
-    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: 'Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. Pourquoi on construit DressYou, en deux minutes.' },
+    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: 'Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. Pourquoi on construit DressYou, en deux minutes.', share: `la même veste trois fois${S}: écrite avec les mots de sa fiche produit, en tissu, puis portée` },
     title: 'Internet n’a pas été fait pour les vêtements.',
     stand: 'Il a été fait pour le texte. On choisit encore nos vêtements en lisant leur fiche.',
     byline: 'L’équipe DressYou · décembre 2026 · 2 min',
