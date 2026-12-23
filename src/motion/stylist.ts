@@ -11,7 +11,7 @@ const PHONE_TOP = 72, PHONE_BOTTOM = 20;  // on phones the header is a single bu
 const CHAT_MAX = 760;
 const TAB_DIM = .45;   // a tab that is not the current one: 3.4:1 on white, above the 3:1 its large text needs (WCAG 1.4.3)
 const STACK_GAP = 16;
-const LABELS = ['opinion', 'day', 'trip', 'find', 'shop'];
+const LABELS = ['opinion', 'day', 'item', 'look', 'event'];
 const POP = .18;                          // one part of the answer arriving
 const CHECKS_AT = .66, CHECK_EACH = .11;  // within a step: the checks card opens, then each check lights up in turn
 const ANSWER_AT = 1.38, LABEL_AT = STEP - .08;  // the answer starts once every check is ticked, then the step's snap point

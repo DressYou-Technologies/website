@@ -8,7 +8,7 @@
     {
       "source": "/",
       "has": [{ "type": "header", "key": "accept-language", "value": { "pre": "fr" } }],
-      "missing": [{ "type": "query", "key": "lang" }],
+      "missing": [{ "type": "query", "key": "lang" }, { "type": "header", "key": "sec-fetch-site", "value": "same-origin" }],
       "destination": "/fr",
       "permanent": false
     },
@@ -47,11 +47,11 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/((?!email/).*)",
+      "source": "/((?!.*\\.(?:avif|webp|jpe?g|png|svg|ico)$).*)",
       "headers": [{ "key": "Cross-Origin-Resource-Policy", "value": "same-site" }]
     },
     {
-      "source": "/email/(.*)",
+      "source": "/(.*\\.(?:avif|webp|jpe?g|png|svg|ico))",
       "headers": [{ "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" }]
     },
     {

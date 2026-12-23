@@ -8,11 +8,12 @@ import Stylist from '../components/Stylist.astro';
 import Finale from '../components/Finale.astro';
 import GetDialog from '../components/GetDialog.astro';
 import type { Lang } from '../i18n/lang';
+import { app } from '../lib/schema';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang} path="/">
+<Base lang={lang} path="/" nodes={[app(lang)]}>
   <Header lang={lang} />
   <main id="main">
     <Hero lang={lang} />
@@ -20,7 +21,7 @@ const { lang } = Astro.props;
     <More lang={lang} />
     <Stylist lang={lang} />
   </main>
-  <Finale lang={lang} />
+  <Finale lang={lang} path="/" />
   <GetDialog lang={lang} />
 </Base>
 

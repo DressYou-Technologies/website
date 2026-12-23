@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import GetLink from './GetLink.astro';
+import { LINKS } from '../data/site';
+import appIcon from '../assets/brand/app-icon.png';
+import { COPY } from '../i18n/copy';
+import type { Lang } from '../i18n/lang';
+
+// The site's main button: the app, or its waitlist until there is a store page. White on a dark ground, ink on a light one.
+// `first`: the one on the page's first screen; the header waits for it to leave before it shows its own (chrome.ts).
+interface Props { lang: Lang; ink?: boolean; first?: boolean }
+const { lang, ink = false, first = false } = Astro.props;
+const t = COPY[lang].get;
+---
+<GetLink kind="app" class={ink ? 'dock-app ink' : 'dock-app'} data-first={first ? '' : undefined}><Image src={appIcon} width={40} height={40} densities={[1, 2]} alt="" loading={first ? 'eager' : 'lazy'} />{LINKS.appUrl ? t.app : t.waitlist}</GetLink>
+
+<style is:global>
+  .dock-app { display: inline-flex; align-items: center; gap: 14px; height: 64px; padding: 0 30px 0 12px; border: 0; border-radius: 22px; background: #fff; color: #0a0a0a; font: inherit; font-weight: 700; font-size: 1rem; white-space: nowrap; cursor: pointer; }
+  @media (max-width: 359.98px) { .dock-app { gap: 8px; padding: 0 12px 0 8px; font-size: .9375rem; } }
+  .dock-app img { width: 40px; height: 40px; flex: none; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  /* The icon's plate is black too, so on ink a hairline draws its edge. */
+  .dock-app.ink { background: #0a0a0a; color: #fff; }
+  .dock-app.ink img { box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
+</style>

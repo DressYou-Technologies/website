@@ -1,6 +1,8 @@
 // Every image slot on the page, by master file stem in src/assets/{people,feed,garments}.
 // The images are temporary generated placeholders; swapping one is a change here and a new master.
 
+import type { Lang } from '../i18n/lang';
+
 export type ImageId = string;
 export interface Post { handle: string; age: string; image: ImageId; liked?: boolean }
 // Piece i comes from WARDROBE_ROWS[i]; the render is the twin wearing all four.
@@ -8,6 +10,13 @@ export interface Outfit { pieces: [ImageId, ImageId, ImageId, ImageId]; render: 
 
 // The name, tagline and descriptions are copy, per language (src/i18n/copy.ts).
 export const SITE = { url: 'https://dressyouapp.com' };
+
+// The company as registered (RCS Paris), the same everywhere it is named: the footer, the legal notice, the JSON-LD, llms.txt.
+export const COMPANY = { legalName: 'DressYou Technologies', siren: '108 706 037', founded: '2026-08-12', street: '47 rue Vivienne', postalCode: '75002', city: 'Paris', country: 'FR' };
+
+// DressYou's own profiles elsewhere (App Store, Instagram, TikTok, LinkedIn…), full addresses. Search engines and
+// assistants use them to tell this DressYou from other apps of the same name, so add each one as it opens.
+export const PROFILES: string[] = [];
 
 // A null store link turns its buttons into the "coming soon." dialog.
 export const LINKS: { appUrl: string | null; extensionUrl: string | null; email: string; support: string } = {
@@ -157,10 +166,16 @@ export const FRIEND_ROUNDS: FriendRound[] = [
 ];
 
 // The stylist's answers show these pieces; its words are copy (src/i18n/copy.ts, stylist).
-export const STYLIST: { opinion: ImageId; dinner: ImageId[]; trip: ImageId[]; find: ImageId; buy: ImageId } = {
+export const STYLIST: { opinion: ImageId; day: ImageId[]; item: ImageId; goes: ImageId[]; look: ImageId; change: ImageId; event: ImageId[] } = {
   opinion: 'g-brown-coat',
-  dinner: ['g-white-oxford-shirt', 'g-black-wide-trousers', 'g-navy-overshirt', 'g-chelsea-boots'],
-  trip: ['g-grey-crewneck', 'g-dark-straight-jeans', 'g-black-tee', 'g-ecru-trousers', 'g-white-sneakers', 'g-chelsea-boots'],
-  find: 'g-black-knit-polo',
-  buy: 'g-taupe-sweater',
+  day: ['g-white-oxford-shirt', 'g-black-wide-trousers', 'g-navy-overshirt', 'g-chelsea-boots'],
+  item: 'g-ecru-trousers',
+  goes: ['g-black-knit-polo', 'g-brown-loafers', 'g-navy-overshirt'],
+  look: 'render-m-crewneck',
+  change: 'g-chelsea-boots',
+  event: ['g-taupe-sweater', 'g-black-wide-trousers', 'g-chelsea-boots'],
 };
+
+// The manifesto's two pictures (src/components/company/Manifesto.astro): a jumper as its shop shows it, then the same one on
+// someone, on the app's try-on screen, in each language.
+export const MANIFESTO: { item: ImageId; app: Record<Lang, ImageId> } = { item: 'manifesto-jumper', app: { en: 'manifesto-app-en', fr: 'manifesto-app-fr' } };

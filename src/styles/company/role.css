@@ -1,0 +1,24 @@
+/* A role's own page: its name and how to apply beside the figure, then what the role is. */
+.role { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); max-width: calc(var(--page-max) + 2 * var(--pad)); margin-inline: auto; padding: clamp(112px, 15vh, 160px) var(--pad) clamp(72px, 12vh, 140px); }
+.role .who { align-self: end; }
+.role .up { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: clamp(16px, 5vh, 56px); font-size: .9375rem; font-weight: 600; color: var(--haze); }
+@media (hover: hover) { .role .up:hover { color: var(--mist); } }
+.role .tagline { margin-top: 18px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; letter-spacing: -.02em; }
+.role .meta { margin-top: 10px; font-size: .9375rem; line-height: 1.6; color: var(--haze); }
+.role .write { margin-top: 28px; }
+.role img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; border-radius: 18px; }
+.role .lists { grid-column: 1 / -1; }
+.role section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px clamp(24px, 4vw, 64px); padding: 32px 0; border-top: 1px solid var(--line); }
+.role section h2 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); letter-spacing: -.035em; line-height: 1.2; }
+.role ul { padding: 0; list-style: none; }
+.role li, .role section p { max-width: 68ch; font-size: 1.0625rem; line-height: 1.55; }
+.role li { position: relative; padding-left: 20px; }
+.role li + li { margin-top: 8px; }
+.role li::before { content: '–'; position: absolute; left: 0; color: var(--slate); }
+.role section .write { grid-column: 2; justify-self: start; margin-top: 8px; }
+@media (max-width: 760px) {
+  .role { grid-template-columns: minmax(0, 1fr); }
+  .role img { aspect-ratio: 1 / 1; object-position: 50% 24%; }
+  .role section { grid-template-columns: minmax(0, 1fr); }
+  .role section .write { grid-column: 1; }
+}

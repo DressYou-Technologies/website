@@ -9,21 +9,24 @@ import { localize, type Lang } from '../i18n/lang';
 import wordWhite from '../assets/brand/wordmark-white.png';
 import wordBlack from '../assets/brand/wordmark-black.png';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
+// `light`: the page opens on white, so what floats over it starts in ink (chrome.ts keeps it right from there) and its two
+// ends stand on the page's own edges.
+interface Props { lang: Lang; light?: boolean }
+const { lang, light = false } = Astro.props;
+const ground = { 'on-light': light };
+const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist, shortLabel = LINKS.appUrl ? t.get.app : t.get.waitlistShort;
 ---
-<header class="top">
-  <a class="brand" href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" loading="eager" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" loading="eager" /></a>
+<header class:list={['top', { light }]}>
+  <a class:list={['brand', ground]} href={localize(lang, '/')} aria-label="DressYou"><Image class="logo white" src={wordWhite} height={22} densities={[1, 2, 3]} alt="" loading="eager" /><Image class="logo black" src={wordBlack} height={22} densities={[1, 2, 3]} alt="" loading="eager" /></a>
   <div class="bar">
-    <GetLink kind="extension" class="hdr-ext"><DownloadIcon size={16} />{t.get.extension}</GetLink>
-    <span class="hdr-app">
-      <GetLink kind="app">{appLabel}</GetLink>
+    <GetLink kind="extension" class={light ? 'hdr-ext on-light' : 'hdr-ext'}><DownloadIcon size={16} />{t.get.extension}</GetLink>
+    <span class:list={['hdr-app', ground]}>
+      <GetLink kind="app"><span class="long">{appLabel}</span><span class="short">{shortLabel}</span></GetLink>
       {LINKS.appUrl && (
         <span class="qr-pop"><span><span class="qr-box" role="img" aria-label={t.get.qr} set:html={qrSvg(LINKS.appUrl)} /></span></span>
       )}
     </span>
-    <button type="button" class="hdr-burger" popovertarget="menu" aria-label={t.menu.label}><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+    <button type="button" class:list={['hdr-burger', ground]} popovertarget="menu" aria-label={t.menu.label}><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
   </div>
   <!-- A popover: the browser opens and closes it, Escape and a click outside included, with or without the page's script. -->
   <div id="menu" class="menu-pop" popover>
@@ -45,16 +48,17 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
       padding .42s cubic-bezier(.32,.94,.3,1), top .42s cubic-bezier(.32,.94,.3,1), border-radius .42s cubic-bezier(.32,.94,.3,1),
       transform .42s cubic-bezier(.32,.94,.3,1), opacity .3s;
   }
+  @media (min-width: 600px) { :global(html.js) .top.light:not(.folded) { padding-inline: calc(clamp(20px, 4vw, 56px) - clamp(16px, 3vw, 32px) + 8px); } }
   .top.folded, :global(html:not(.js)) .top { width: min(560px, calc(100% - 24px)); background-color: rgba(14,14,14,.78); backdrop-filter: blur(14px); box-shadow: 0 12px 32px rgba(0,0,0,.18); }
 
-  /* On the hero, which has its own buttons, the header keeps its logo and menu; the buttons come in after it. */
+  /* While the page's own first button is in sight the header keeps to its logo and menu; its buttons come in after it. */
   :global(html.js) .top:not(.app-shown) .bar :global(.hdr-ext) { opacity: 0; visibility: hidden; }
   /* The wordmark alone, without the symbol (founder, 2026-11-16). The white one and the black one share a place: the black
-     one shows where the menu button turns ink (chrome.ts). */
+     one shows over a light ground (chrome.ts). Without the script the header keeps its dark plate, and the white one. */
   .brand { display: grid; align-items: center; min-height: 44px; text-decoration: none; }
   .brand :global(.logo) { grid-area: 1 / 1; width: auto; height: 22px; transition: opacity .45s ease; }
-  .brand :global(.logo.black), .brand.on-light :global(.logo.white) { opacity: 0; }
-  .brand.on-light :global(.logo.black) { opacity: 1; }
+  .brand :global(.logo.black), :global(html.js) .brand.on-light :global(.logo.white) { opacity: 0; }
+  :global(html.js) .brand.on-light :global(.logo.black) { opacity: 1; }
 
   .bar { display: flex; align-items: center; gap: 4px; }
   .bar :global(.hdr-ext) {
@@ -64,6 +68,8 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
     transition: height .42s cubic-bezier(.32,.94,.3,1), font-size .42s cubic-bezier(.32,.94,.3,1), border-radius .42s cubic-bezier(.32,.94,.3,1), background-color .35s;
   }
   .folded .bar :global(.hdr-ext) { background-color: rgba(255,255,255,0); }
+  :global(html.js) .bar :global(.hdr-ext.on-light) { background-color: rgba(10,10,10,.07); color: #0a0a0a; }
+  :global(html.js) .hdr-app.on-light > :global(button) { background: #0a0a0a; color: #fff; }
 
   .hdr-app { position: relative; display: inline-flex; max-width: 0; margin-left: -4px; opacity: 0; visibility: hidden; overflow: hidden; pointer-events: none; transition: max-width .6s cubic-bezier(.65,0,.35,1), margin-left .6s cubic-bezier(.65,0,.35,1), opacity .6s cubic-bezier(.65,0,.35,1), visibility .6s; }
   .hdr-app > :global(button) {
@@ -72,6 +78,12 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
     transform: translateX(14px) scale(.92);
     transition: transform .55s cubic-bezier(.65,0,.35,1), height .42s cubic-bezier(.32,.94,.3,1), font-size .42s cubic-bezier(.32,.94,.3,1), border-radius .42s cubic-bezier(.32,.94,.3,1);
   }
+
+  /* From then on, the app's button opens at the header's right end. The width is a ceiling for the reveal, above the
+     longest label (the French waitlist one, 223px). */
+  .app-shown .hdr-app { max-width: 260px; margin-left: 0; opacity: 1; visibility: visible; overflow: visible; pointer-events: auto; transition-delay: .08s; }
+  .app-shown .hdr-app > :global(button) { transform: none; transition-delay: .12s; }
+  .short { display: none; }
 
   /* The export's burger, on phones: two bars that cross while the menu is open. 44 px keeps the touch target. */
   .hdr-burger { display: grid; place-items: center; width: 44px; height: 44px; margin-left: 2px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: #fff; cursor: pointer; transition: color .45s ease; }
@@ -94,20 +106,41 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
   /* Phones: the header is the logo and the menu button, and the menu takes the whole screen, dark like the site's cards,
      with its own close button where the menu button was and the page held still behind it. */
   @media (max-width: 599.98px) {
-    /* The logo and the menu button float with no plate: each turns ink over light sections and white over dark ones
-       (chrome.ts). The bar between them lets taps through to the page. Both glyphs sit 20px inside the hero card's sides and
-       18px below its top, clear of its 28px corners (founder, 2026-11-02): the card's 12px margin plus 6px, as each 44px tap
-       area already pads its glyph by 14px.
-       The bar itself has no height: Safari on iOS 26 and later paints a solid strip behind the status bar, in the colour
-       of any fixed box lying across the top of the screen, and grey when that box is clear (founder, 2026-11-16). With no
-       box there the page runs under the status bar. */
-    .top, .top.folded { top: 20px; left: 18px; right: 18px; width: auto; height: 0; align-items: flex-start; margin: 0; padding: 0; border-radius: 16px; background-color: transparent; backdrop-filter: none; box-shadow: none; pointer-events: none; }
+    /* At the top of the page the logo and the menu button float with no plate: each turns ink over light sections and white
+       over dark ones (chrome.ts). Both glyphs sit 20px inside the hero card's sides and 18px below its top, clear of its 28px
+       corners (founder, 2026-11-02): the card's 12px margin plus 6px, as each 44px tap area already pads its glyph by 14px.
+       The white pages have no card: there both stand on the page's own 20px edge.
+       The header's own box is half the screen wide and has no height, and its parts hang out of it: Safari on iOS 26 and
+       later paints a solid strip behind the status bar, in the colour of any fixed box lying across the top of the screen,
+       and grey when that box is clear (founder, 2026-11-16). WebKit takes nine tenths of the width for "across"
+       (LocalFrameView::fixedContainerEdges). With no such box the page runs under the status bar. */
+    .top, .top.folded, :global(html:not(.js)) .top { top: 20px; left: 25%; right: 25%; width: auto; height: 0; align-items: flex-start; margin: 0; padding: 0; background-color: transparent; backdrop-filter: none; box-shadow: none; pointer-events: none; }
     .top > * { pointer-events: auto; }
-    :global(html:not(.js)) .top { height: auto; background-color: rgba(14,14,14,.6); }
-    .hdr-burger.on-light { color: #0a0a0a; }
+    .brand, .bar { transition: opacity .3s, margin .3s cubic-bezier(.32,.94,.3,1); }
+    .brand { margin-left: calc(18px - 50%); }
+    .bar { margin-right: calc(18px - 50%); }
+    :global(html.js) .top.light:not(.folded) .brand { margin-left: calc(6px - 50%); }
+    :global(html.js) .top.light:not(.folded) .bar { margin-right: calc(6px - 50%); }
+    /* Once the page has scrolled the header returns on this plate, so no title runs through the logo (founder, 2026-12-22):
+       the bento's dark glass over dark sections, the demo phone's white one over light ones. */
+    .top::before {
+      content: ''; position: absolute; z-index: -1; top: -8px; left: calc(10px - 50%); right: calc(10px - 50%); height: 60px; border-radius: 22px; opacity: 0;
+      background-color: rgba(18,18,20,.6); backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 32px rgba(0,0,0,.3);
+      transition: opacity .3s, background-color .45s ease, box-shadow .45s ease;
+    }
+    .top.folded::before, :global(html:not(.js)) .top::before { opacity: 1; pointer-events: auto; }
+    .top.on-light::before { background-color: rgba(255,255,255,.78); box-shadow: inset 0 0 0 1px rgba(10,10,11,.08), 0 6px 20px rgba(10,10,11,.1); }
+    :global(html.js) .hdr-burger.on-light { color: #0a0a0a; }
     /* 44 px tall to tap, and inset like the menu button's bars. */
     .brand { height: 44px; padding: 0 14px; }
-    .hdr-app { display: none; }
+    /* Between the two, the app's button turns the other way: white on a dark ground, ink on a light one. It keeps its place
+       while hidden, so it fades in without a move. 40px to the eye, 44px to the finger. */
+    .hdr-app, .app-shown .hdr-app { max-width: none; margin: 0; transition: opacity .3s, visibility .3s; }
+    .hdr-app > :global(button), .app-shown .hdr-app > :global(button) { position: relative; height: 40px; padding: 0 16px; font-size: .875rem; transform: none; transition: background-color .45s ease, color .45s ease; }
+    .hdr-app > :global(button)::after { content: ''; position: absolute; inset: -2px 0; }
+    .long { display: none; }
+    .short { display: inline; }
     .menu-pop { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; padding: calc(env(safe-area-inset-top) + 96px) 28px calc(env(safe-area-inset-bottom) + 28px); border-radius: 0; color: #fff; background: #0a0a0b; box-shadow: none; }
     .menu-pop:popover-open { display: flex; flex-direction: column; }
     .menu-close { position: absolute; top: calc(env(safe-area-inset-top) + 20px); right: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 16px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
@@ -118,19 +151,23 @@ const t = COPY[lang], appLabel = LINKS.appUrl ? t.get.app : t.get.waitlist;
     :global(html:has(.menu-pop:popover-open)) { overflow: hidden; }
   }
 
+  /* No room for it beside the logo: the menu has it. */
+  @media (max-width: 359.98px) { .hdr-app { display: none; } }
+
   /* Phones, upright or sideways: the header leaves while the page scrolls down and returns when it scrolls up (founder,
      2026-11-16), so nothing passes behind it. It stays while it holds the keyboard's focus or its menu is open. */
   @media (max-width: 599.98px), (orientation: landscape) and (max-height: 499.98px) {
-    .top.away:not(:focus-within, :has(.menu-pop:popover-open)), .top.away:not(:focus-within, :has(.menu-pop:popover-open)) > * { pointer-events: none; }
-    .top.away:not(:focus-within, :has(.menu-pop:popover-open)) { transform: translateY(calc(-1 * var(--header-clear))); opacity: 0; }
+    .top.away:not(:has(:focus-visible, .menu-pop:popover-open)), .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) > * { pointer-events: none; }
+    .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) { transform: translateY(calc(-1 * var(--header-clear))); opacity: 0; }
+  }
+  /* Upright, the parts fade and not the header: while a box fades, a plate inside it has no page to blur. */
+  @media (max-width: 599.98px) {
+    .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) { opacity: 1; }
+    .top.away:not(:has(:focus-visible, .menu-pop:popover-open)) > *, .top.away:not(:has(:focus-visible, .menu-pop:popover-open))::before { opacity: 0; pointer-events: none; }
   }
 
-  /* Past the hero, the app's button opens at the header's right end. The width is a ceiling for the reveal, above the
-     longest label (the French waitlist one, 223px). */
-  .app-shown .hdr-app { max-width: 260px; margin-left: 0; opacity: 1; visibility: visible; overflow: visible; pointer-events: auto; transition-delay: .08s; }
   /* Below 600 px the extension buttons fold away (the export's clamp); out of the tab order too. */
   @media (max-width: 599.98px) { .bar :global(.hdr-ext) { display: none; } }
-  .app-shown .hdr-app > :global(button) { transform: none; transition-delay: .12s; }
 
   .qr-pop { position: absolute; top: 100%; left: 50%; z-index: 20; padding-top: 12px; transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
   .qr-pop > span { display: block; padding: 14px; border-radius: 20px; background: #fff; color: #0a0a0a; box-shadow: 0 20px 50px rgba(0,0,0,.22), 0 0 0 1px rgba(10,10,10,.06); }

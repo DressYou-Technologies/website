@@ -1,0 +1,89 @@
+---
+// The team page: a hero of the five teams, a card per team, and each team's view (its hero, its open roles) in the same
+// document, switched by scripts/company/team.js. Without scripts the page shows the five teams and each card links its view.
+import Company from '../../layouts/Company.astro';
+import { LINKS } from '../../data/site';
+import { TEAM_COPY, TEAM_KEYS, openIn, rolePath, rolesOf } from '../../i18n/company';
+import { localize, type Lang } from '../../i18n/lang';
+import '../../styles/company/team.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { jobs: _, ...t } = TEAM_COPY[lang];
+const path = '/team', base = localize(lang, path);
+// the figure on each team's card
+const FACE = { engineering: 'e4', product: 'p1a', marketing: 'm5a', design: 'd1', operations: 'o5' } as const;
+const open = Object.fromEntries(TEAM_KEYS.map((k) => [k, openIn(lang, k)])), all = rolesOf(lang);
+const most = Math.max(...TEAM_KEYS.map((k) => open[k].length));
+const count = (n: number) => (n ? `${n} ${n > 1 ? t.count.many : t.count.one}` : t.count.zero);
+const mail = `mailto:${LINKS.email}?subject=${encodeURIComponent(`${t.sheet.subject}: ${t.application.t}`)}`;
+---
+<Company lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
+  <main id="main" data-tone="dark">
+    <section class="t-hero">
+      <div class="stage">
+        <canvas class="gl" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <canvas class="hud" aria-hidden="true"></canvas>
+      </div>
+      <a class="back" href={base} hidden>{t.back}</a>
+      <div class="copy">
+        <h1>{t.hero[0]}<br>{t.hero[1]}</h1>
+        <p class="tagline" hidden></p>
+        <p class="lede" hidden></p>
+      </div>
+    </section>
+
+    <div class="views">
+      <section class="teams v-home">
+        <h2 data-rise>{t.five}</h2>
+        <div class="grid home">
+          <canvas aria-hidden="true"></canvas>
+          {TEAM_KEYS.map((k, i) => (
+            <a class="card" data-world={k} data-img={FACE[k]} href={`${base}?team=${k}`}>
+              <noscript><img src={`/media/company/${FACE[k]}.webp`} width="1024" height="1536" alt="" loading="lazy" /></noscript>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <div><b class="name">{t.teams[k].name}</b><span class="go">{count(open[k].length)} <i>→</i></span></div>
+            </a>
+          ))}
+        </div>
+        {all.length > 0 && <>
+          <h2 class="all">{t.roles}</h2>
+          <ul class="roles">
+            {all.map(({ team, role }) => <li><a href={localize(lang, rolePath(role))} data-page><b>{role.t}</b><span>{t.teams[team].name} · {t.sheet.where}</span><i aria-hidden="true">→</i></a></li>)}
+          </ul>
+        </>}
+        <p class="any">{all.length ? t.any : t.none} <a class="open-any" href={mail}>{t.anyButton} <i>→</i></a></p>
+      </section>
+
+      <section class="teams v-team" hidden>
+        {most > 0 && (
+          <div class="hiring">
+            <h2>{t.roles}</h2>
+            <div class="grid members">
+              <canvas aria-hidden="true"></canvas>
+              {Array.from({ length: most }, (_, i) => (
+                <button type="button" class="card" data-world="engineering" data-img={all[0].role.img} hidden>
+                  <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                  <div><b class="name"></b><span class="go"><span class="lv"></span> <i>→</i></span></div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <p class="any"><span></span> <a class="open-any" href={mail}>{t.anyButton} <i>→</i></a></p>
+        <nav class="others" aria-label={t.five}></nav>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="sheet" aria-labelledby="sheet-title">
+    <form method="dialog"><button class="close">{t.sheet.close}</button></form>
+    <div class="sheet-body"></div>
+  </dialog>
+  <script type="application/json" id="company-copy" set:html={JSON.stringify({ ...t, open, email: LINKS.email })}></script>
+</Company>
+
+<script>
+  import '../../scripts/company/team.js';
+</script>

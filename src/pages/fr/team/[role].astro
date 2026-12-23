@@ -1,0 +1,7 @@
+---
+import Role from '../../../components/company/Role.astro';
+import { rolesOf } from '../../../i18n/company';
+
+export const getStaticPaths = () => rolesOf('fr').map((open) => ({ params: { role: open.role.slug }, props: open }));
+---
+<Role lang="fr" {...Astro.props} />

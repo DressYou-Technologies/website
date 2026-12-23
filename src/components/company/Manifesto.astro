@@ -1,0 +1,72 @@
+---
+// The manifesto: the mission in plain words, elegant and simple (founder, 2026-12-23). One narrow column on white, as wide as
+// the header's plate, so the two stand on the same lines. No grid, nothing full screen, nothing that moves.
+// Its two pictures are its argument: a jumper as its shop shows it, then the same one on someone, in the app.
+import { Picture } from 'astro:assets';
+import AppButton from '../AppButton.astro';
+import Finale from '../Finale.astro';
+import GetDialog from '../GetDialog.astro';
+import Header from '../Header.astro';
+import Base from '../../layouts/Base.astro';
+import { MANIFESTO } from '../../data/site';
+import { MANIFESTO_COPY, RETURNS_SOURCE } from '../../i18n/company';
+import type { Lang } from '../../i18n/lang';
+import { image } from '../../lib/image';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = MANIFESTO_COPY[lang], path = '/manifesto', LATIN = 'texere';
+const PICTURES = { item: { id: MANIFESTO.item, width: 240 }, app: { id: MANIFESTO.app[lang], width: 300 } };
+---
+<Base light lang={lang} path={path} title={t.meta.title} description={t.meta.description} trail={[]}>
+  <Header lang={lang} light />
+  <main id="main">
+    <article class="manifesto">
+      <p class="name">{t.name}</p>
+      <h1>{t.title}</h1>
+      {t.lines.map((line) => {
+        if (typeof line !== 'string') {
+          if ('mission' in line) return <p class="mission">{line.mission.map((words) => <span>{words} </span>)}</p>;
+          const { id, width } = PICTURES[line.picture];
+          return <Picture class={line.picture} src={image(id)} formats={['avif', 'webp']} quality={80} widths={[width, width * 2, width * 3]} sizes={`${width}px`} alt={line.alt} loading="lazy" />;
+        }
+        const [before, linked, after] = line.split(/[[\]]/), [text, rest] = line.split(LATIN);
+        if (linked) return <p>{before}<a href={RETURNS_SOURCE} rel="noopener">{linked}</a>{after}</p>;
+        return rest ? <p>{text}<span lang="la">{LATIN}</span>{rest}</p> : <p>{line}</p>;
+      })}
+      <AppButton lang={lang} ink />
+    </article>
+  </main>
+  <Finale lang={lang} path={path} />
+  <GetDialog lang={lang} />
+</Base>
+
+<script>
+  import { startChrome } from '../../scripts/chrome';
+  startChrome();
+</script>
+
+<style is:global>
+  .manifesto { width: min(560px, 100% - 40px); margin-inline: auto; padding-block: calc(var(--header-clear) + clamp(36px, 9 * var(--svh), 112px)) clamp(96px, 16 * var(--svh), 176px);
+    font-size: 1.125rem; line-height: 1.68; letter-spacing: -.008em; color: #1b1c1f; }
+  @media (min-width: 600px) { .manifesto { font-size: 1.1875rem; line-height: 1.72; } }
+  .manifesto > * { margin: 0; }
+  .manifesto > * + * { margin-top: 1.4em; }
+  .manifesto .name { font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: #64676d; }
+
+  /* What must be heard, the title and the mission, in one voice. */
+  .manifesto :is(h1, .mission) { font-weight: 600; color: var(--ink); }
+  .manifesto :is(h1, .mission span) { display: block; text-wrap: balance; }
+  .manifesto h1 { margin-top: .4em; font-size: clamp(1.75rem, 9vw, 2.75rem); letter-spacing: -.055em; line-height: 1.08; }
+  .manifesto .mission { margin-block: 2em; font-size: clamp(1.5rem, 6.7vw, 2rem); letter-spacing: -.04em; line-height: 1.28; }
+
+  .manifesto p a { text-decoration-thickness: 1px; text-decoration-color: rgba(10,10,11,.32); text-underline-offset: .24em; }
+  @media (hover: hover) { .manifesto p a:hover { text-decoration-color: currentColor; } }
+
+  .manifesto > picture { display: block; margin-block: 2.75em; }
+  .manifesto picture img { height: auto; margin-inline: auto; }
+  .manifesto .item { width: min(240px, 60%); }
+  .manifesto .app { width: min(300px, 84%); }
+
+  .manifesto > .dock-app { margin-top: 64px; }
+</style>

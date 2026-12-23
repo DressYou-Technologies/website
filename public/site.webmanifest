@@ -1,7 +1,7 @@
 {
   "name": "DressYou",
   "short_name": "DressYou",
-  "description": "DressYou is the social fashion app. Try on clothes from any shop on your twin, style your wardrobe, ask your AI stylist and share looks with friends.",
+  "description": "DressYou is the social fashion app. Try on clothes from any shop on your digital twin, style your wardrobe, ask your AI stylist and share looks with friends.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

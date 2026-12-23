@@ -186,19 +186,6 @@
   },
   "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
  },
- "g-black-tee": {
-  "id": "g-black-tee",
-  "source": {
-   "brand": "Norse Projects",
-   "colour": "Black",
-   "price": "\u00a365",
-   "productUrl": "https://www.norseprojects.com/products/norse-standard-t-shirt-black",
-   "imageUrl": "https://cdn.shopify.com/s/files/1/0960/6738/7723/files/46473_27ed9c2034-n01-0668-9999_01-packshot-original.jpg?v=1790147416",
-   "product": "Norse Standard T-shirt",
-   "retrieved": "2026-11-01"
-  },
-  "made": "cut out with macOS Vision's subject mask, trimmed, alpha WebP"
- },
  "g-black-wide-trousers": {
   "id": "g-black-wide-trousers",
   "source": {
@@ -1456,5 +1443,38 @@
   },
   "prompt": "Product packshot for an online shop: a long black satin slip skirt, bias cut, falling to mid-calf, with a narrow elastic waistband, shown flat-front as on an invisible mannequin, perfectly centred and upright, the whole skirt visible with generous empty margin all around. Soft studio light, gentle sheen on the satin. Transparent background, no hanger, no model, no mannequin visible, no text, no logo, no label.",
   "made": "generated as a packshot on a transparent background, trimmed, alpha WebP"
+ },
+ "manifesto-jumper": {
+  "id": "manifesto-jumper",
+  "source": {
+   "brand": "Asket",
+   "colour": "Light Grey",
+   "price": "190 GBP",
+   "productUrl": "https://www.asket.com/en-gb/mens-recycled-cashmere-sweater-light-grey",
+   "imageUrl": "https://images.asket.com/products/images/76_RCS-MA-LTG-thumbnail-original.jpg",
+   "product": "The Recycled Cashmere Sweater",
+   "retrieved": "2026-12-23"
+  },
+  "made": "lifted off the shop's backdrop with its shadow, its own pixels unchanged (tools/imagery/item.py)"
+ },
+ "manifesto-app-en": {
+  "id": "manifesto-app-en",
+  "model": "gpt-image-2.6-sunburst",
+  "refs": [
+   "render-m-crewneck",
+   "manifesto-jumper",
+   "g-dark-straight-jeans"
+  ],
+  "made": "the app's try-on screen as the site draws it, with the model's try-on on it: a still at three times its size"
+ },
+ "manifesto-app-fr": {
+  "id": "manifesto-app-fr",
+  "model": "gpt-image-2.6-sunburst",
+  "refs": [
+   "render-m-crewneck",
+   "manifesto-jumper",
+   "g-dark-straight-jeans"
+  ],
+  "made": "the app's try-on screen as the site draws it, with the model's try-on on it: a still at three times its size"
  }
 }

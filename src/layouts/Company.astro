@@ -1,0 +1,23 @@
+---
+// The team page and its roles: the site's own header, waitlist and footer around a page on a night ground.
+import type { ComponentProps } from 'astro/types';
+import Base from './Base.astro';
+import Finale from '../components/Finale.astro';
+import GetDialog from '../components/GetDialog.astro';
+import Header from '../components/Header.astro';
+import '../styles/company/base.css';
+
+type Props = ComponentProps<typeof Base>;
+const { lang, path } = Astro.props;
+---
+<Base {...Astro.props}>
+  <Header lang={lang} />
+  <slot />
+  <Finale lang={lang} path={path} />
+  <GetDialog lang={lang} />
+</Base>
+
+<script>
+  import { startChrome } from '../scripts/chrome';
+  startChrome();
+</script>
