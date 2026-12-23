@@ -1,6 +1,8 @@
 // Every image slot on the page, by master file stem in src/assets/{people,feed,garments}.
 // The images are temporary; swapping one is a change here and a new master.
 
+import type { Lang } from '../i18n/lang';
+
 export type ImageId = string;
 export interface Post { handle: string; age: string; image: ImageId; liked?: boolean }
 // Piece i comes from WARDROBE_ROWS[i]; the render is the twin wearing all four.
@@ -170,5 +172,6 @@ export const STYLIST: { opinion: ImageId; day: ImageId[]; item: ImageId; goes: I
   event: ['g-taupe-sweater', 'g-black-wide-trousers', 'g-chelsea-boots'],
 };
 
-// The manifesto's two pictures (src/components/company/Manifesto.astro): a jacket on its own, then a man who wears one.
-export const MANIFESTO: { cloth: ImageId; worn: ImageId } = { cloth: 'g-navy-overshirt', worn: 'letter-seine' };
+// The manifesto's two pictures (src/components/company/Manifesto.astro): a jumper as its shop shows it, then the same one on
+// someone, on the app's try-on screen, in each language.
+export const MANIFESTO: { item: ImageId; app: Record<Lang, ImageId> } = { item: 'manifesto-jumper', app: { en: 'manifesto-app-en', fr: 'manifesto-app-fr' } };

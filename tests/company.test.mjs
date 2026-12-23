@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import sharp from 'sharp';
-import { MANIFESTO_COPY, MANIFESTO_DATE, OPEN, RETURNS_SOURCE, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
+import { MANIFESTO_COPY, OPEN, RETURNS_SOURCE, ROLE_PATHS, TEAM_COPY, TEAM_KEYS, TEAM_ONLINE, TEAM_PATHS, rolePath, rolesOf } from '../src/i18n/company.ts';
 import { LANGS, localize } from '../src/i18n/lang.ts';
 
 // The company pages (founder, 2026-12-20): a team page with five teams and their open roles, and a manifesto, under the
@@ -82,32 +82,32 @@ test('only the roles listed as open are online', async () => {
 // Words alone: a line reads the same whatever word in it is linked or Latin.
 const bare = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, '');
 
-// The manifesto is a letter that says the mission (founder, 2026-12-23): nothing in it waits for a script, and it stays simple.
-test('the manifesto is a letter: every line in order, two pictures, a source for its number, then the waitlist', async () => {
+// The manifesto says the mission in plain words (founder, 2026-12-23): nothing in it waits for a script, and it stays simple.
+test('the manifesto has every line in order, two pictures, a source for its number, then the waitlist', async () => {
   for (const lang of LANGS) {
     const t = MANIFESTO_COPY[lang], page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8');
     const main = page.match(/<main[\s\S]*?<\/main>/)[0], words = bare(main);
-    const lines = t.letter.flatMap((line) => (typeof line === 'string' ? line.replace(/[[\]]/g, '') : line.mission ?? []));
+    const lines = t.lines.flatMap((line) => (typeof line === 'string' ? line.replace(/[[\]]/g, '') : line.mission ?? []));
     let at = 0;
-    for (const line of [t.date, t.dear, t.title, ...lines, t.bye, t.sign]) {
+    for (const line of [t.name, t.title, ...lines]) {
       const found = words.indexOf(bare(line), at);
       assert.ok(found >= 0, `${lang}: "${line}" is missing, or not in its place`);
       at = found + bare(line).length;
     }
     assert.equal(main.match(/<h1/g)?.length, 1, `${lang}: one title`);
-    assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.letter.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
+    assert.deepEqual([...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map(([picture]) => picture.match(/alt="([^"]*)"/)[1]), t.lines.flatMap((line) => line.alt ?? []), `${lang}: the pictures`);
     assert.ok(main.includes(`href="${RETURNS_SOURCE}"`), `${lang}: the return rate has no source`);
-    assert.match(main.slice(main.indexOf('class="sign"')), /class="dock-app/, `${lang}: nothing to do at the end`);
+    assert.match(main.slice(main.lastIndexOf('</p>')), /class="dock-app/, `${lang}: nothing to do at the end`);
     assert.match(page, /name="theme-color" content="#ffffff"/, `${lang}: the browser's bar is not white`);
   }
 });
 
-test('the manifesto is an article of its month, with a share image of its own', async () => {
+test('the manifesto is an article without a date, since it shows none, with a share image of its own', async () => {
   for (const lang of LANGS) {
     const page = await readFile(new URL(fileOf(lang, '/manifesto'), DIST), 'utf8'), file = 'og/manifesto.jpg';
     const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((node) => node['@type'] === 'Article');
-    assert.equal(article?.datePublished, MANIFESTO_DATE, lang);
-    assert.ok(MANIFESTO_COPY[lang].date.includes(new Date(MANIFESTO_DATE).toLocaleDateString(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' })), `${lang}: the letter names another month`);
+    assert.equal(article?.headline, MANIFESTO_COPY[lang].title, lang);
+    assert.doesNotMatch(page, /datePublished|dateModified|article:published_time/, lang);
     assert.match(page, new RegExp(`<meta property="og:image" content="[^"]*/${file}"`), lang);
     const { width, height } = await sharp(new URL(file, DIST).pathname).metadata().catch(() => assert.fail(`${lang}: no share image, run scripts/og-image.mjs`));
     assert.deepEqual([width, height], [1200, 630], lang);

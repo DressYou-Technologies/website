@@ -133,59 +133,52 @@ export const rolePath = (role: Role) => `/team/${role.slug}`;
 export const ROLE_PATHS = rolesOf('en').map(({ role }) => rolePath(role));
 export const TEAM_PATHS = TEAM_ONLINE ? ['/team', ...ROLE_PATHS] : [];
 
-// The manifesto: a letter that says the mission (founder, 2026-12-23). It reads in order here as on the page. A line is a
-// paragraph, [the linked words] lead to RETURNS_SOURCE, and the two objects are the mission and the letter's two pictures.
-// Document pages keep their capitals.
-export type Line = string | { mission: [string, string] } | { picture: 'cloth' | 'worn'; alt: string };
-// The day it was last rewritten. The letter is dated its month.
-export const MANIFESTO_DATE = '2026-12-23';
-
+// The manifesto: the mission in plain words, not a letter, so no greeting, date or signature (founder, 2026-12-23). It reads
+// in order here as on the page. A line is a paragraph, [the linked words] lead to RETURNS_SOURCE, and the objects are the
+// mission and the two pictures. Document pages keep their capitals.
+export type Line = string | { mission: [string, string] } | { picture: 'item' | 'app'; alt: string };
 export interface ManifestoCopy {
   meta: { title: string; description: string; share: string };
-  date: string; dear: string; title: string; letter: Line[]; bye: string; sign: string;
+  name: string; title: string; lines: Line[];
 }
 // The return rate the manifesto quotes.
 export const RETURNS_SOURCE = 'https://www.eea.europa.eu/en/analysis/publications/the-destruction-of-returned-and-unsold-textiles-in-europes-circular-economy';
 
 export const MANIFESTO_COPY: Record<Lang, ManifestoCopy> = {
   en: {
-    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. A letter from the DressYou team on its mission: see clothes on you before you buy them.', share: 'a navy overshirt on its own, beside a man by the Seine who wears one' },
-    date: 'Paris, December 2026', dear: 'Dear you,',
-    title: 'The internet wasn’t made for clothes.',
-    letter: [
+    meta: { title: 'Manifesto: the internet wasn’t made for clothes · DressYou', description: 'The internet was made for text, and we still choose clothes by reading about them. DressYou’s mission is to let you see them on you before you buy them.', share: 'a light grey cashmere jumper on its own, beside the DressYou app, where a man’s digital twin wears it' },
+    name: 'Manifesto', title: 'The internet wasn’t made for clothes.',
+    lines: [
       'It was made for text. A page, a link, another page. Shops came later and borrowed the same shape: a photo, a price, a button.',
-      'That works for a book. It doesn’t work for a jacket. You can’t feel it, you can’t see it on you, and the model in the photo isn’t built like you.',
-      { picture: 'cloth', alt: 'a navy overshirt with three pockets, on its own' },
+      'That works for a book. It doesn’t work for a jumper. You can’t feel it, you can’t see it on you, and the model in the photo isn’t built like you.',
+      { picture: 'item', alt: 'a light grey cashmere jumper, on its own' },
       'So we guess. We order two sizes and send one back. Sometimes both. In Europe, [one in five items of clothing bought online] is returned, and many never reach a shelf again.',
       'That’s a design problem, and the whole industry learned to live with it. We can’t.',
       { mission: ['Our mission is to let you see clothes on you before you buy them.', 'Not on a model. On you.'] },
       'DressYou makes your digital twin from one photo. Bring an item from any online shop and see it on you: its style, its colour next to your skin, the whole outfit.',
-      { picture: 'worn', alt: 'a man by the Seine at sunset, a navy overshirt open over his white T-shirt' },
+      { picture: 'app', alt: 'the DressYou app: a man’s digital twin wears the same grey jumper, with dark jeans' },
       'We’d rather you bought fewer things and kept all of them. There are millions of items online, and you need maybe twenty. We want DressYou to learn your taste from what you try, keep and skip, then bring you the few that feel like you.',
       'Nobody finds their style alone. We find it in friends, in the street, in someone we follow, in a photo we saved three years ago and still think about. That’s why DressYou feels more like a social app than a shop.',
       'What you wear says who you are before you say a word. We want to help you understand your style, then find the people who share it.',
       'Text and textile come from the same Latin word, texere, to weave. The web took the first. We’re building for the second.',
     ],
-    bye: 'Yours,', sign: 'The DressYou team',
   },
   fr: {
-    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: `Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. Une lettre de l’équipe DressYou sur sa mission${S}: que tu les voies sur toi avant de les acheter.`, share: 'une surchemise bleu marine seule, à côté d’un homme au bord de la Seine qui en porte une' },
-    date: 'Paris, décembre 2026', dear: 'À toi,',
-    title: 'Internet n’a pas été fait pour les vêtements.',
-    letter: [
+    meta: { title: `Manifeste${S}: internet n’a pas été fait pour les vêtements · DressYou`, description: `Internet a été fait pour le texte, et on choisit encore nos vêtements en lisant leur fiche. La mission de DressYou${S}: que tu les voies sur toi avant de les acheter.`, share: 'un pull en cachemire gris clair seul, à côté de l’app DressYou, où le jumeau numérique d’un homme le porte' },
+    name: 'Manifeste', title: 'Internet n’a pas été fait pour les vêtements.',
+    lines: [
       `Il a été fait pour le texte. Une page, un lien, une autre page. Les boutiques sont arrivées ensuite et ont repris la même forme${S}: une photo, un prix, un bouton.`,
-      'Ça marche pour un livre. Pas pour une veste. Tu ne peux pas la toucher, tu ne la vois pas sur toi, et le mannequin de la photo n’a pas ta silhouette.',
-      { picture: 'cloth', alt: 'une surchemise bleu marine à trois poches, seule' },
+      'Ça marche pour un livre. Pas pour un pull. Tu ne peux pas le toucher, tu ne le vois pas sur toi, et le mannequin de la photo n’a pas ta silhouette.',
+      { picture: 'item', alt: 'un pull en cachemire gris clair, seul' },
       'Alors on devine. On commande deux tailles et on en renvoie une. Parfois les deux. En Europe, [un vêtement acheté en ligne sur cinq] est renvoyé, et beaucoup ne reviennent jamais en rayon.',
       'C’est un problème de conception, et toute l’industrie a appris à vivre avec. Pas nous.',
       { mission: [`Notre mission${S}: que tu voies les vêtements sur toi avant de les acheter.`, 'Pas sur un mannequin. Sur toi.'] },
       `DressYou crée ton jumeau numérique à partir d’une seule photo. Apporte un article de n’importe quelle boutique en ligne et vois-le sur toi${S}: son style, sa couleur à côté de ta peau, la tenue entière.`,
-      { picture: 'worn', alt: 'un homme au bord de la Seine au coucher du soleil, une surchemise bleu marine ouverte sur son tee-shirt blanc' },
+      { picture: 'app', alt: `l’app DressYou${S}: le jumeau numérique d’un homme porte le même pull gris, avec un jean foncé` },
       'On préfère que tu achètes moins et que tu gardes tout. Il y a des millions d’articles en ligne, et il t’en faut peut-être vingt. On veut que DressYou apprenne tes goûts à partir de ce que tu essaies, gardes ou ignores, puis qu’il t’apporte les quelques-uns qui te ressemblent.',
       'Personne ne trouve son style seul. On le trouve chez nos amis, dans la rue, chez quelqu’un qu’on suit, dans une photo enregistrée il y a trois ans et à laquelle on pense encore. C’est pour ça que DressYou ressemble plus à une app sociale qu’à une boutique.',
       'Ce que tu portes dit qui tu es avant même que tu parles. On veut t’aider à comprendre ton style, puis à trouver les gens qui le partagent.',
       'Texte et textile viennent du même mot latin, texere, tisser. Le web a pris le premier. On construit pour le second.',
     ],
-    bye: 'À bientôt,', sign: 'L’équipe DressYou',
   },
 };

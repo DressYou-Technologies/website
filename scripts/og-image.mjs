@@ -1,6 +1,6 @@
 // Writes the share images: public/og-image.jpg, five wall people above the white logo, and public/og/<page>.jpg, one per
 // information page, its looks or its items side by side with no word on them (Google shows such pictures larger).
-// public/og/manifesto.jpg is the letter's two pictures: the jacket on its own, and the man who wears one.
+// public/og/manifesto.jpg is the manifesto's two pictures: the jumper on its own, then the same one on someone, in the app.
 // Also public/email/models.jpg, the banner of the sign-up emails (emails/ in the dressyou repo), four more of the wall.
 // node scripts/og-image.mjs
 import { mkdir } from 'node:fs/promises';
@@ -47,11 +47,12 @@ async function looks(file, ids) {
 }
 
 async function manifesto() {
-  const half = WIDTH / 2, size = 430;
-  const { data, info } = await sharp(`src/assets/garments/${MANIFESTO.cloth}.webp`).resize(size, size, { fit: 'inside' }).png().toBuffer({ resolveWithObject: true });
-  const worn = await sharp(`src/assets/company/${MANIFESTO.worn}.jpg`).resize(half, HEIGHT, { fit: 'cover', position: 'right' }).toBuffer();
-  await canvas(STUDIO).composite([{ input: data, left: Math.round((half - info.width) / 2), top: Math.round((HEIGHT - info.height) / 2) }, { input: worn, left: half, top: 0 }])
-    .jpeg(JPEG).toFile('public/og/manifesto.jpg');
+  const COLUMN = 450, MARGIN = (WIDTH - 2 * COLUMN) / 2, boxes = [[MANIFESTO.item, 380, 400], [MANIFESTO.app.en, COLUMN, 562]];
+  const tiles = await Promise.all(boxes.map(async ([id, width, height], i) => {
+    const { data, info } = await sharp(`src/assets/company/${id}.webp`).resize(width, height, { fit: 'inside' }).png().toBuffer({ resolveWithObject: true });
+    return { input: data, left: Math.round(MARGIN + i * COLUMN + (COLUMN - info.width) / 2), top: Math.round((HEIGHT - info.height) / 2) };
+  }));
+  await canvas(STUDIO).composite(tiles).jpeg(JPEG).toFile('public/og/manifesto.jpg');
 }
 
 await mkdir('public/og', { recursive: true });

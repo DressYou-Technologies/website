@@ -4281,25 +4281,37 @@
   },
   "made": "a reference for the people who wear it, never shown on its own"
  },
- "letter-seine": {
-  "id": "letter-seine",
-  "model": "gpt-image-2.6-sunburst",
-  "size": "1024x1536",
-  "quality": "high",
-  "usage": {
-   "input_tokens": 161,
-   "input_tokens_details": {
-    "image_tokens": 0,
-    "text_tokens": 161
-   },
-   "output_tokens": 1372,
-   "output_tokens_details": {
-    "image_tokens": 1372,
-    "text_tokens": 0
-   },
-   "total_tokens": 1533
+ "manifesto-jumper": {
+  "id": "manifesto-jumper",
+  "source": {
+   "brand": "Asket",
+   "colour": "Light Grey",
+   "price": "190 GBP",
+   "productUrl": "https://www.asket.com/en-gb/mens-recycled-cashmere-sweater-light-grey",
+   "imageUrl": "https://images.asket.com/products/images/76_RCS-MA-LTG-thumbnail-original.jpg",
+   "product": "The Recycled Cashmere Sweater",
+   "retrieved": "2026-12-23"
   },
-  "prompt": "Casual photo posted on Instagram, taken on an iPhone. Natural light. True-to-life colours, unretouched natural skin with real texture and no airbrushing, normal phone-camera sharpness with a little noise, not HDR, not hyper-detailed. Real and unposed. No text, no logos, no brand labels, no watermark. A photo of an original, fictional adult (not resembling any real person or celebrity): a man in his early thirties, Black, short beard, close-cropped hair. He stands on a stone bridge over the Seine, looking at the river. Outfit: a navy cotton chore jacket over a white tee, olive pleated trousers, brown leather boots. Golden-hour light. The whole outfit shows from head to shoes.",
-  "made": "feed-m-bridge at its full size, cut to 4:3 from 238 px down"
+  "made": "lifted off the shop's backdrop with its shadow, its own pixels unchanged (tools/imagery/item.py)"
+ },
+ "manifesto-app-en": {
+  "id": "manifesto-app-en",
+  "model": "gpt-image-2.6-sunburst",
+  "refs": [
+   "render-m-crewneck",
+   "manifesto-jumper",
+   "g-dark-straight-jeans"
+  ],
+  "made": "the app's try-on screen as the site draws it, with the model's try-on on it: a still at three times its size (scripts/manifesto-phone.mjs)"
+ },
+ "manifesto-app-fr": {
+  "id": "manifesto-app-fr",
+  "model": "gpt-image-2.6-sunburst",
+  "refs": [
+   "render-m-crewneck",
+   "manifesto-jumper",
+   "g-dark-straight-jeans"
+  ],
+  "made": "the app's try-on screen as the site draws it, with the model's try-on on it: a still at three times its size (scripts/manifesto-phone.mjs)"
  }
 }
