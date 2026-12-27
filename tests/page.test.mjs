@@ -168,7 +168,8 @@ test('no page, title, description or llms.txt breaks the copy rules', async () =
   // semicolons) until counsel and the founder settle them.
   const COUNSEL_TEXT = new Set(['privacy-draft.html', 'fr/privacy-draft.html', 'terms-draft.html', 'fr/terms-draft.html',
     'legal/privacy.html', 'fr/legal/privacy.html', 'legal/terms.html', 'fr/legal/terms.html',
-    'legal/2026-12/privacy.html', 'fr/legal/2026-12/privacy.html']);
+    'legal/2026-12/privacy.html', 'fr/legal/2026-12/privacy.html',
+    ...['terms', 'privacy'].flatMap((text) => [`legal/2026-12-28/${text}.html`, `fr/legal/2026-12-28/${text}.html`])]);
   for (const [name, body] of sources) for (const [bad, what] of BANNED) {
     if (bad === ';' && COUNSEL_TEXT.has(name)) continue;
     const at = body.toLowerCase().indexOf(bad);
@@ -609,6 +610,24 @@ test('the app privacy notice serves version 2026-12-22, and version 2026-12 keep
       const article = (await read(fileOf(lang, path))).match(/<article class="doc"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
       assert.equal(decode(text(article.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? '')), line, `${lang} ${path}`);
       assert.match(article, /<h3 id="ai">/, `${lang} ${path}: no #ai`);
+    }
+  }
+});
+
+// The e-mail that tells the accounts of new texts opens them here, before they apply.
+test('the texts of 28 December are readable at their own address, dated and out of search, and /legal still serves those in force', async () => {
+  const TEXTS = {
+    en: { terms: ['Version 2026-12, effective 8 December 2026', 'Version 2026-12-28, effective 28 December 2026'],
+      privacy: ['Version 2026-12-22, effective 22 December 2026', 'Version 2026-12-28, effective 28 December 2026'] },
+    fr: { terms: ['Version 2026-12, en vigueur le 8 décembre 2026', 'Version 2026-12-28, en vigueur le 28 décembre 2026'],
+      privacy: ['Version 2026-12-22, en vigueur le 22 décembre 2026', 'Version 2026-12-28, en vigueur le 28 décembre 2026'] },
+  };
+  for (const [lang, texts] of Object.entries(TEXTS)) for (const [name, [inForce, coming]] of Object.entries(texts)) {
+    for (const [path, line, robots] of [[`/legal/${name}`, inForce, 'index, follow'], [`/legal/2026-12-28/${name}`, coming, 'noindex']]) {
+      const page = await read(fileOf(lang, path));
+      const article = page.match(/<article class="doc"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+      assert.equal(decode(text(article.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? '')), line, `${lang} ${path}`);
+      assert.match(page, new RegExp(`<meta name="robots" content="${robots}`), `${lang} ${path}: search`);
     }
   }
 });
