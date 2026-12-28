@@ -164,13 +164,13 @@ const readable = (page) => [
 
 test('no page, title, description or llms.txt breaks the copy rules', async () => {
   const sources = [...await Promise.all(pages.map(async (page) => [page, readable(await read(page))])), ['llms.txt', await read('llms.txt')]];
-  // The privacy notice and terms, drafts and the published versions, are counsel's text, kept word for word (they use
-  // semicolons) until counsel and the founder settle them.
-  const COUNSEL_TEXT = new Set(['privacy-draft.html', 'fr/privacy-draft.html', 'terms-draft.html', 'fr/terms-draft.html',
+  // Every version of the privacy notice and terms is counsel's text, kept word for word (they use semicolons).
+  const COUNSEL_TEXT = new Set([
     'legal/privacy.html', 'fr/legal/privacy.html', 'legal/terms.html', 'fr/legal/terms.html',
     'legal/2026-12/privacy.html', 'fr/legal/2026-12/privacy.html',
     'legal/2026-12-22/privacy.html', 'fr/legal/2026-12-22/privacy.html', 'legal/2026-12/terms.html', 'fr/legal/2026-12/terms.html',
-    ...['terms', 'privacy'].flatMap((text) => [`legal/2026-12-28/${text}.html`, `fr/legal/2026-12-28/${text}.html`])]);
+    ...['terms', 'privacy'].flatMap((text) => [`legal/2026-12-28/${text}.html`, `fr/legal/2026-12-28/${text}.html`]),
+    'legal/2026-12-30/privacy.html', 'fr/legal/2026-12-30/privacy.html']);
   for (const [name, body] of sources) for (const [bad, what] of BANNED) {
     if (bad === ';' && COUNSEL_TEXT.has(name)) continue;
     const at = body.toLowerCase().indexOf(bad);
@@ -527,87 +527,40 @@ test('the support and legal pages are white from the header to the footer', asyn
   }
 });
 
-// The privacy notice is the counsel draft from the DressYou repository (founder, 2026-11-02, preview first): the app's
-// onboarding links its AI section as #ai, and every point still open shows as a marked note, never as plain text.
-test('the privacy notice gives its AI section the anchor the app links to, and marks every open point', async () => {
-  for (const [lang, title] of [['en', '2.3 AI: OpenAI and TypeSafe'], ['fr', '2.3 IA : OpenAI et TypeSafe']]) {
-    const body = await read(fileOf(lang, '/privacy-draft'));
-    assert.equal(decode(text(body.match(/<h3 id="ai"[^>]*>([\s\S]*?)<\/h3>/)?.[1] ?? '')), title, lang);
-    assert.doesNotMatch(body, /\[\[(FOUNDER|COUNSEL)/, `${lang}: an open point shows as raw text`);
-    assert.ok((body.match(/<mark class="open"/g) ?? []).length >= 41, `${lang}: open points not marked`);
-  }
-});
-
 // DressYou stores data in Stockholm since its move to eu-north-1 (DressYou #490, #504); the notice says so in both
-// languages. The organisation's address in the page's JSON-LD is not a storage claim, so only the notice is read.
-test('the privacy notice names Stockholm, never Paris or France, as where DressYou stores data', async () => {
+// languages.
+test('the app privacy notice names Stockholm as where DressYou stores data', async () => {
   const STORED = {
-    en: ['DressYou stores your data in the EU (Sweden)', 'Everything the service stores and logs Stockholm, Sweden Declared',
-      'verification and reset links Stockholm, Sweden Declared', 'DressYou stores your data in Stockholm, Sweden.'],
-    fr: ['DressYou stocke vos données dans l’UE (Suède)', 'Tout ce que le service conserve et journalise Stockholm, Suède Déclaré',
-      'vérification et de réinitialisation Stockholm, Suède Déclaré', 'DressYou conserve vos données à Stockholm, en Suède.'],
+    en: ['DressYou stores your data in the EU (Sweden)', 'Everything the service stores and logs Stockholm, Sweden',
+      'DressYou stores your data in Stockholm, Sweden.'],
+    fr: ['DressYou stocke vos données dans l’UE (Suède)', 'Tout ce que le service conserve et journalise Stockholm, Suède',
+      'DressYou conserve vos données à Stockholm, en Suède.'],
   };
   for (const [lang, claims] of Object.entries(STORED)) {
-    const notice = decode(text((await read(fileOf(lang, '/privacy-draft'))).match(/<article class="doc"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? ''));
-    assert.doesNotMatch(notice, /\b(Paris|France)\b/, `${lang}: the notice still names Paris or France`);
+    const notice = decode(text((await read(fileOf(lang, '/legal/privacy'))).match(/<article class="doc"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? ''));
     for (const claim of claims) assert.ok(notice.includes(claim), `${lang}: missing "${claim}"`);
   }
 });
 
-// The drafts are for TestFlight only (founder, 2026-11-05): the app's policy bundle links them and no public page does,
-// while /privacy keeps what main shows. The drafts may link each other: the terms cite the draft notice.
-test('the draft privacy notice and terms stay out of search, the sitemap and llms.txt, and no other page links them', async () => {
-  const { headers } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-  for (const path of ['/privacy-draft', '/terms-draft']) {
-    const drafts = LANGS.map((lang) => fileOf(lang, path)), name = new RegExp(path.slice(1));
-    for (const file of drafts) {
-      const body = await read(file);
-      assert.match(body, /<meta name="robots" content="noindex, nofollow">/, file);
-      assert.doesNotMatch(body, /rel="canonical"/, file);
-    }
-    for (const page of pages.filter((page) => !page.endsWith('-draft.html'))) assert.doesNotMatch(await read(page), name, `${page} links ${path}`);
-    for (const file of ['sitemap.xml', 'llms.txt']) assert.doesNotMatch(await read(file), name, `${file} lists ${path}`);
-    for (const lang of LANGS) {
-      const rule = headers.find((h) => h.source === localize(lang, path));
-      assert.ok(rule?.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow'), `${lang}: no X-Robots-Tag on ${path}`);
-    }
+// The first TestFlight builds linked drafts at /privacy-draft and /terms-draft. A link somebody kept opens the text in
+// force, in its language; the browser carries its #ai over.
+test('the old draft addresses lead to the notice and the terms in force, and no draft is left', async () => {
+  const { redirects } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  for (const lang of LANGS) for (const name of ['privacy', 'terms']) {
+    const rule = redirects.find((r) => r.source === localize(lang, `/${name}-draft`));
+    assert.deepEqual(rule, { source: localize(lang, `/${name}-draft`), destination: localize(lang, `/legal/${name}`), permanent: true });
+    await access(new URL(fileOf(lang, `/legal/${name}`), DIST));
   }
-});
-
-// The draft terms are counsel's text (DressYou repository, docs/legal/terms-{en,fr}-draft.md): every open point shows as a
-// marked note, never as raw text, under the draft banner.
-test('the draft terms carry their seventeen sections and mark every open point', async () => {
-  for (const [lang, founder, counsel] of [['en', 'Founder to decide:', 'Counsel to confirm:'], ['fr', 'À trancher\u00a0:', 'À confirmer par le conseil\u00a0:']]) {
-    const article = (await read(fileOf(lang, '/terms-draft'))).match(/<article class="doc"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
-    assert.match(article, /<p class="draft">/, `${lang}: no draft banner`);
-    assert.equal((article.match(/<h2[ >]/g) ?? []).length, 17, `${lang}: sections`);
-    assert.doesNotMatch(article, /\[\[(FOUNDER|COUNSEL)/, `${lang}: an open point shows as raw text`);
-    assert.equal(article.split(`<b>${founder}</b>`).length - 1, 16, `${lang}: founder points`);
-    assert.equal(article.split(`<b>${counsel}</b>`).length - 1, 17, `${lang}: counsel points`);
-  }
-});
-
-// The drafts come from the DressYou repository, whose links name its own files: on the site each must reach a page.
-test('no link on a draft page points at a repository file or at a page the site does not have', async () => {
-  const built = (pathname) => pathname === '/' ? ['index.html'] : [`${pathname.slice(1)}.html`, pathname.slice(1), `${pathname.slice(1)}/index.html`];
-  for (const path of ['/privacy-draft', '/terms-draft']) for (const lang of LANGS) {
-    const file = fileOf(lang, path), base = `${SITE.url}${localize(lang, path)}`;
-    for (const [, href] of (await read(file)).matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
-      assert.doesNotMatch(href, /\.md(#|$)/, `${file} links a repository file: ${href}`);
-      const url = new URL(decode(href), base);
-      if (url.origin !== SITE.url || href.startsWith('#')) continue;
-      const found = await Promise.any(built(decodeURI(url.pathname)).map((name) => access(new URL(name, DIST)))).then(() => true, () => false);
-      assert.ok(found, `${file} links ${href}, which the site does not have`);
-    }
-  }
+  for (const page of pages) assert.doesNotMatch(await read(page), /-draft|not yet approved|pas encore approuvée|class="draft"|<mark class="open"/, page);
 });
 
 // The app links /legal/privacy and /legal/terms, which serve the current version. Each version also has its address,
 // /legal/<version>/: the earlier ones stay there, and the accounts' e-mail opened the current one there before it applied.
-test('the app privacy notice and terms serve version 2026-12-28, and each version keeps its own address', async () => {
+test('the app privacy notice serves version 2026-12-30, the terms 2026-12-28, and each version keeps its own address', async () => {
   const VERSIONS = {
     en: [
-      ['/legal/privacy', 'Version 2026-12-28, effective 28 December 2026'],
+      ['/legal/privacy', 'Version 2026-12-30, effective 30 December 2026'],
+      ['/legal/2026-12-30/privacy', 'Version 2026-12-30, effective 30 December 2026'],
       ['/legal/2026-12-28/privacy', 'Version 2026-12-28, effective 28 December 2026'],
       ['/legal/2026-12-22/privacy', 'Version 2026-12-22, effective 22 December 2026'],
       ['/legal/2026-12/privacy', 'Version 2026-12, effective 8 December 2026'],
@@ -616,7 +569,8 @@ test('the app privacy notice and terms serve version 2026-12-28, and each versio
       ['/legal/2026-12/terms', 'Version 2026-12, effective 8 December 2026'],
     ],
     fr: [
-      ['/legal/privacy', 'Version 2026-12-28, en vigueur le 28 décembre 2026'],
+      ['/legal/privacy', 'Version 2026-12-30, en vigueur le 30 décembre 2026'],
+      ['/legal/2026-12-30/privacy', 'Version 2026-12-30, en vigueur le 30 décembre 2026'],
       ['/legal/2026-12-28/privacy', 'Version 2026-12-28, en vigueur le 28 décembre 2026'],
       ['/legal/2026-12-22/privacy', 'Version 2026-12-22, en vigueur le 22 décembre 2026'],
       ['/legal/2026-12/privacy', 'Version 2026-12, en vigueur le 8 décembre 2026'],
@@ -641,7 +595,7 @@ test('the public privacy notice stays the waitlist notice, in search', async () 
   for (const [lang, opening] of [['en', 'This notice covers this website only.'], ['fr', 'Cette notice couvre uniquement ce site.']]) {
     const body = await read(fileOf(lang, '/privacy'));
     assert.ok(decode(text(body)).includes(opening), `${lang}: /privacy lost the waitlist notice`);
-    assert.doesNotMatch(body, /id="ai"|class="draft"|<mark class="open"/, `${lang}: the draft reached /privacy`);
+    assert.doesNotMatch(body, /id="ai"/, `${lang}: the app's notice reached /privacy`);
     assert.match(body, /<meta name="robots" content="index, follow/, `${lang}: /privacy left search`);
   }
 });
