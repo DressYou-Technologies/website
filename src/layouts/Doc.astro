@@ -64,7 +64,4 @@ const contents = sections.flatMap(([h2]) => { const id = h2.match(/\sid="([^"]+)
   /* Wide tables scroll inside their own box, never the page. */
   .words :global(table) { display: block; overflow-x: auto; margin: 0 0 16px; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
   .words :global(th), .words :global(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(10,10,11,.1); text-align: left; vertical-align: top; }
-  /* A point the draft leaves open: highlighted wherever it sits, wrapped lines included. */
-  .doc :global(mark.open) { padding: 1px 4px; border-radius: 4px; background: #fff1bf; color: #0a0a0a; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .doc :global(p.draft) { padding: 12px 16px; border-radius: 12px; background: #fff1bf; color: #0a0a0a; font-size: 1rem; }
 </style>
