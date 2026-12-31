@@ -170,7 +170,9 @@ test('no page, title, description or llms.txt breaks the copy rules', async () =
     'legal/2026-12/privacy.html', 'fr/legal/2026-12/privacy.html',
     'legal/2026-12-22/privacy.html', 'fr/legal/2026-12-22/privacy.html', 'legal/2026-12/terms.html', 'fr/legal/2026-12/terms.html',
     ...['terms', 'privacy'].flatMap((text) => [`legal/2026-12-28/${text}.html`, `fr/legal/2026-12-28/${text}.html`]),
-    'legal/2026-12-30/privacy.html', 'fr/legal/2026-12-30/privacy.html']);
+    'legal/2026-12-30/privacy.html', 'fr/legal/2026-12-30/privacy.html',
+    'legal/2026-12-31/privacy.html', 'fr/legal/2026-12-31/privacy.html',
+    'legal/2026-12-31/terms.html', 'fr/legal/2026-12-31/terms.html']);
   for (const [name, body] of sources) for (const [bad, what] of BANNED) {
     if (bad === ';' && COUNSEL_TEXT.has(name)) continue;
     const at = body.toLowerCase().indexOf(bad);
@@ -556,25 +558,29 @@ test('the old draft addresses lead to the notice and the terms in force, and no 
 
 // The app links /legal/privacy and /legal/terms, which serve the current version. Each version also has its address,
 // /legal/<version>/: the earlier ones stay there, and the accounts' e-mail opened the current one there before it applied.
-test('the app privacy notice serves version 2026-12-30, the terms 2026-12-28, and each version keeps its own address', async () => {
+test('the app privacy notice and terms serve version 2026-12-31, and each version keeps its own address', async () => {
   const VERSIONS = {
     en: [
-      ['/legal/privacy', 'Version 2026-12-30, effective 30 December 2026'],
+      ['/legal/privacy', 'Version 2026-12-31, effective 31 December 2026'],
+      ['/legal/2026-12-31/privacy', 'Version 2026-12-31, effective 31 December 2026'],
       ['/legal/2026-12-30/privacy', 'Version 2026-12-30, effective 30 December 2026'],
       ['/legal/2026-12-28/privacy', 'Version 2026-12-28, effective 28 December 2026'],
       ['/legal/2026-12-22/privacy', 'Version 2026-12-22, effective 22 December 2026'],
       ['/legal/2026-12/privacy', 'Version 2026-12, effective 8 December 2026'],
-      ['/legal/terms', 'Version 2026-12-28, effective 28 December 2026'],
+      ['/legal/terms', 'Version 2026-12-31, effective 31 December 2026'],
+      ['/legal/2026-12-31/terms', 'Version 2026-12-31, effective 31 December 2026'],
       ['/legal/2026-12-28/terms', 'Version 2026-12-28, effective 28 December 2026'],
       ['/legal/2026-12/terms', 'Version 2026-12, effective 8 December 2026'],
     ],
     fr: [
-      ['/legal/privacy', 'Version 2026-12-30, en vigueur le 30 décembre 2026'],
+      ['/legal/privacy', 'Version 2026-12-31, en vigueur le 31 décembre 2026'],
+      ['/legal/2026-12-31/privacy', 'Version 2026-12-31, en vigueur le 31 décembre 2026'],
       ['/legal/2026-12-30/privacy', 'Version 2026-12-30, en vigueur le 30 décembre 2026'],
       ['/legal/2026-12-28/privacy', 'Version 2026-12-28, en vigueur le 28 décembre 2026'],
       ['/legal/2026-12-22/privacy', 'Version 2026-12-22, en vigueur le 22 décembre 2026'],
       ['/legal/2026-12/privacy', 'Version 2026-12, en vigueur le 8 décembre 2026'],
-      ['/legal/terms', 'Version 2026-12-28, en vigueur le 28 décembre 2026'],
+      ['/legal/terms', 'Version 2026-12-31, en vigueur le 31 décembre 2026'],
+      ['/legal/2026-12-31/terms', 'Version 2026-12-31, en vigueur le 31 décembre 2026'],
       ['/legal/2026-12-28/terms', 'Version 2026-12-28, en vigueur le 28 décembre 2026'],
       ['/legal/2026-12/terms', 'Version 2026-12, en vigueur le 8 décembre 2026'],
     ],
